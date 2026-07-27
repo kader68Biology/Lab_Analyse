@@ -1,48 +1,78 @@
-# Wordpress - ignore core, configuration, examples, uploads and logs.
-# https://github.com/github/gitignore/blob/main/WordPress.gitignore
+# ============================================================
+# Lab_Analyse — Spectrophotométrie (modules 3 et 4)
+# .gitignore adapté au projet Python + génération de livrables
+# ============================================================
 
-# Core
-#
-# Note: if you want to stage/commit WP core files
-# you can delete this whole section/until Configuration.
-/wp-admin/
-/wp-content/index.php
-/wp-content/languages
-/wp-content/plugins/index.php
-/wp-content/themes/index.php
-/wp-includes/
-/index.php
-/license.txt
-/readme.html
-/wp-*.php
-/xmlrpc.php
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
 
-# Configuration
-wp-config.php
+# --- Environnements virtuels ---
+venv/
+env/
+.venv/
+.env
+.ENV
 
-# Example themes
-/wp-content/themes/twenty*/
+# --- IDE / éditeurs ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
 
-# Example plugin
-/wp-content/plugins/hello.php
-
-# Uploads
-/wp-content/uploads/
-
-# Log files
+# --- Logs et fichiers temporaires ---
 *.log
+*.tmp
+*.bak
+*.swp
+.cache/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
 
-# htaccess
-/.htaccess
+# --- Sorties générées (régénérables via build_all.py) ---
+# Les scripts regenerent les figures PNG, docx, pptx, HTML
+# à partir des sources Python. On ne commit que les PDF
+# d'évaluation comme livrables figés.
+modules/*/output/*.docx
+modules/*/output/*.pptx
+modules/*/web/*.html
+modules/*/figures/*.png
+modules/*/evaluation/__pycache__/
+modules/*/scripts/__pycache__/
 
-# All plugins
-#
-# Note: If you wish to whitelist plugins,
-# uncomment the next line
-#/wp-content/plugins
+# --- Fichiers OS ---
+.DS_Store
+Desktop.ini
+ehthumbs.db
+Thumbs.db
 
-# All themes
-#
-# Note: If you wish to whitelist themes,
-# uncomment the next line
-#/wp-content/themes
+# --- Fichiers secrets (au cas où) ---
+.env.local
+secrets.json
+*.key
+*.pem
