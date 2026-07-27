@@ -892,27 +892,30 @@ def fig12_validation(outdir):
     # (a) LOD / LOQ
     ax = fig.add_subplot(gs[0, 0])
     C = np.linspace(0, 12, 300)
-    pente, blanc, sb = 1250.0, 180.0, 42.0
+    pente, blanc, sb = 1250.0, 180.0, 190.0
     ax.plot(C, blanc + pente * C, color=NAVY, lw=2.2)
     ax.axhline(blanc, color=GREY, ls=":", lw=1.4)
-    ax.axhline(blanc + 3 * sb, color=AMBER, ls="--", lw=1.6)
+    ax.axhline(blanc + 3.3 * sb, color=AMBER, ls="--", lw=1.6)
     ax.axhline(blanc + 10 * sb, color=GREEN, ls="--", lw=1.6)
-    lod = 3 * sb / pente
+    lod = 3.3 * sb / pente
     loq = 10 * sb / pente
     ax.axvspan(0, lod, color=LRED, alpha=0.55)
     ax.axvspan(lod, loq, color=LAMBER, alpha=0.65)
     ax.axvspan(loq, 12, color=LGREEN, alpha=0.5)
-    ax.text(lod / 2, 14500, "non\ndétecté", ha="center", fontsize=7.4, color=RED)
-    ax.text((lod + loq) / 2, 14500, "détecté\nnon quantifié", ha="center", fontsize=7.0, color=ORANGE)
-    ax.text(7, 14500, "quantifiable", ha="center", fontsize=7.6, color=GREEN)
-    ax.plot([lod], [blanc + 3 * sb], "o", color=AMBER, ms=8)
+    ax.annotate("non détecté", xy=(lod / 2, 3000), xytext=(0.6, 12800), fontsize=7.6, color=RED,
+                ha="left", arrowprops=dict(arrowstyle="->", color=RED, lw=1.1))
+    ax.annotate("détecté, non quantifié", xy=((lod + loq) / 2, 2000), xytext=(2.4, 10200),
+                fontsize=7.6, color=ORANGE, ha="left",
+                arrowprops=dict(arrowstyle="->", color=ORANGE, lw=1.1))
+    ax.text(8.6, 13200, "quantifiable", ha="center", fontsize=8.2, color=GREEN, fontweight="bold")
+    ax.plot([lod], [blanc + 3.3 * sb], "o", color=AMBER, ms=8)
     ax.plot([loq], [blanc + 10 * sb], "o", color=GREEN, ms=8)
     ax.set_xlabel("Concentration (µg·L$^{-1}$)")
     ax.set_ylabel("Signal (cps)")
-    ax.set_xlim(0, 12); ax.set_ylim(0, 16000)
+    ax.set_xlim(0, 12); ax.set_ylim(0, 17500)
     ax.set_title("(a) LOD et LOQ", color=NAVY, fontsize=10.2)
-    ax.text(0.96, 0.05, f"LOD = 3σ/a = {lod:.2f} µg/L\nLOQ = 10σ/a = {loq:.2f} µg/L",
-            transform=ax.transAxes, ha="right", fontsize=7.8,
+    ax.text(0.96, 0.05, f"LOD = 3,3σ/a = {lod:.2f} µg/L\nLOQ = 10σ/a = {loq:.2f} µg/L",
+            transform=ax.transAxes, ha="right", fontsize=8.0,
             bbox=dict(fc="white", ec=NAVY))
 
     # (b) linearite + residus
@@ -938,30 +941,33 @@ def fig12_validation(outdir):
     # (c) justesse / fidelite
     ax3 = fig.add_subplot(gs[0, 2])
     rng2 = np.random.default_rng(5)
-    cfg = [("Juste et\nfidèle", 0.0, 0.06, GREEN), ("Fidèle non\njuste", 0.30, 0.06, AMBER),
-           ("Juste non\nfidèle", 0.0, 0.26, BLUE), ("Ni juste\nni fidèle", 0.30, 0.26, RED)]
+    cfg = [("Juste et\nfidèle", 0.0, 0.05, GREEN), ("Fidèle non\njuste", 0.34, 0.05, AMBER),
+           ("Juste non\nfidèle", 0.0, 0.20, BLUE), ("Ni juste\nni fidèle", 0.34, 0.20, RED)]
     for i, (lab, biais, sd, c) in enumerate(cfg):
-        cx, cy = (i % 2) * 2.4, -(i // 2) * 2.4
+        cx, cy = (i % 2) * 2.9, -(i // 2) * 3.3
         for r, al in [(1.0, 0.10), (0.66, 0.16), (0.33, 0.26)]:
             ax3.add_patch(Circle((cx, cy), r, fc=GREY, ec=GREY, alpha=al, lw=0.6))
         pts = rng2.normal([cx + biais, cy + biais * 0.4], sd * 3, size=(9, 2))
-        ax3.plot(pts[:, 0], pts[:, 1], "o", color=c, ms=4.2)
-        ax3.text(cx, cy - 1.45, lab, ha="center", fontsize=7.6, color=c, fontweight="bold")
-    ax3.set_xlim(-1.5, 3.9); ax3.set_ylim(-4.2, 1.5)
+        pts[:, 0] = np.clip(pts[:, 0], cx - 1.15, cx + 1.15)
+        pts[:, 1] = np.clip(pts[:, 1], cy - 1.15, cy + 1.15)
+        ax3.plot(pts[:, 0], pts[:, 1], "o", color=c, ms=4.0)
+        ax3.text(cx, cy - 1.62, lab, ha="center", va="top", fontsize=7.6,
+                 color=c, fontweight="bold")
+    ax3.set_xlim(-1.6, 4.5); ax3.set_ylim(-5.6, 1.5)
     ax3.set_aspect("equal"); ax3.axis("off")
     ax3.set_title("(c) Justesse et fidélité", color=NAVY, fontsize=10.2)
 
     # (d) tableau des criteres
     ax4 = fig.add_subplot(gs[1, :])
     head = ["Critère de validation", "Définition opératoire", "Protocole", "Critère d'acceptation"]
-    rows = [["Sélectivité / spécificité", "aptitude à mesurer l'analyte sans interférence",
+    rows = [["Sélectivité", "mesurer l'analyte sans interférence",
              "blancs, matrice dopée, isotopes alternatifs", "écart entre isotopes < 10 %"],
             ["Linéarité", "proportionnalité signal/concentration",
-             "6 à 8 niveaux, 3 répétitions, sur 2–3 décades", "R² ≥ 0,9995 ; résidus < ±15 %"],
+             "6 à 8 niveaux × 3 répétitions, 2–3 décades", "R² ≥ 0,9995 ; résidus < ±15 %"],
             ["LOD", "plus petite teneur détectable",
-             "10 blancs indépendants : LOD = 3·s(blanc)/pente", "confirmée par un étalon à 2–3× LOD"],
+             "10 blancs indép. : LOD = 3,3·s(blanc)/pente", "confirmée par un étalon à 2–3× LOD"],
             ["LOQ", "plus petite teneur quantifiable",
-             "LOQ = 10·s(blanc)/pente", "RSD ≤ 20 % et récupération 80–120 % à la LOQ"],
+             "LOQ = 10·s(blanc)/pente", "RSD ≤ 20 % ; récupération 80–120 %"],
             ["Fidélité — répétabilité", "dispersion, même série, même opérateur",
              "6 répétitions à 3 niveaux, même jour", "RSD ≤ 5 % (ICP-MS) ; ≤ 10 % (ETAAS)"],
             ["Fidélité — intermédiaire", "dispersion inter-jours et inter-opérateurs",
@@ -969,10 +975,10 @@ def fig12_validation(outdir):
             ["Justesse (exactitude)", "écart à la valeur vraie",
              "matériau de référence certifié + ajouts dosés", "récupération 90–110 % ; z-score |z| < 2"],
             ["Robustesse", "insensibilité aux petites variations",
-             "plan de Plackett-Burman (puissance RF, débit, HNO₃)", "variation du résultat < 10 %"],
+             "plan de Plackett-Burman (RF, débit, HNO₃)", "variation du résultat < 10 %"],
             ["Incertitude élargie", "intervalle de confiance du résultat",
              "approche GUM ou intra-laboratoire", "U (k = 2) documentée sur le rapport d'essai"]]
-    _mktable(ax4, head, rows, [0.19, 0.26, 0.29, 0.26], 7.6,
+    _mktable(ax4, head, rows, [0.15, 0.27, 0.31, 0.27], 7.4,
              "(d) Plan de validation d'une méthode élémentaire (ISO/IEC 17025, ICH Q2(R2))")
 
     fig.suptitle("Figure 12 — Validation analytique : LOD, LOQ, linéarité, fidélité et justesse",
