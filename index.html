@@ -32,6 +32,8 @@ h2.sec{font-size:1.25rem;margin:8px 0 18px;color:var(--navy);
 .card.m3 .top{background:var(--navy)}
 .card.m4 .top{background:var(--brown)}
 .card.m5 .top{background:var(--green)}
+.card.m1 .top{background:#7A3E9D}
+.card.m2 .top{background:#0B6E4F}
 .card .top .num{font-size:.75rem;letter-spacing:1.4px;text-transform:uppercase;opacity:.85}
 .card .top h3{font-size:1.16rem;margin-top:4px;font-weight:700}
 .card .top .vol{font-size:.85rem;opacity:.9;margin-top:6px}
@@ -46,6 +48,8 @@ h2.sec{font-size:1.25rem;margin:8px 0 18px;color:var(--navy);
 .card.m3 .btn.primary{background:var(--navy)}
 .card.m4 .btn.primary{background:var(--brown)}
 .card.m5 .btn.primary{background:var(--green)}
+.card.m1 .btn.primary{background:#7A3E9D}
+.card.m2 .btn.primary{background:#0B6E4F}
 .tag{display:inline-block;background:#eef2f6;border-radius:12px;padding:2px 10px;
   font-size:.73rem;color:var(--muted);margin:2px 4px 2px 0}
 table{border-collapse:collapse;width:100%;font-size:.88rem;background:var(--card);
@@ -72,6 +76,64 @@ footer{text-align:center;padding:26px 20px 40px;color:var(--muted);font-size:.83
 
   <h2 class="sec">Modules disponibles</h2>
   <div class="grid">
+
+    <!-- ---------------------------------------------------------- MODULE 1 -->
+    <div class="card m1">
+      <div class="top">
+        <div class="num">Module 1</div>
+        <h3>Sécurité au laboratoire, métrologie, solutions et dilutions</h3>
+        <div class="vol">16 h — 6 h CM · 4 h TD · 6 h TP · 2 ECTS</div>
+      </div>
+      <div class="body">
+        <ul>
+          <li>Sécurité : risques, CLP, EPI, FDS, conduite à tenir, PUI</li>
+          <li>Zonage, hotte à gaz, flux laminaire et tri des déchets</li>
+          <li>Métrologie : justesse, fidélité, incertitude combinée</li>
+          <li>Molarité, pourcentages, dilutions C1V1=C2V2</li>
+          <li>Étalonnage, Beer-Lambert, BPL et traçabilité</li>
+        </ul>
+        <div style="margin-top:12px">
+          <span class="tag">8 chapitres</span><span class="tag">12 figures</span>
+          <span class="tag">20 QCM</span><span class="tag">3 TP</span>
+          <span class="tag">75 diapositives</span><span class="tag">4 calculateurs</span>
+        </div>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="modules/module01_Laboratoire/web/M1_Cours_Interactif.html">Cours interactif</a>
+        <a class="btn" href="modules/module01_Laboratoire/output/">Polycopiés</a>
+        <a class="btn" href="modules/module01_Laboratoire/eval/">Évaluations</a>
+        <a class="btn" href="modules/module01_Laboratoire/README.md">Documentation</a>
+      </div>
+    </div>
+
+    <!-- ---------------------------------------------------------- MODULE 2 -->
+    <div class="card m2">
+      <div class="top">
+        <div class="num">Module 2</div>
+        <h3>Centrifugation et fractionnement cellulaire</h3>
+        <div class="vol">20 h — 8 h CM · 4 h TD · 8 h TP · 2 ECTS</div>
+      </div>
+      <div class="body">
+        <ul>
+          <li>Principes : F = m·ω²·r, RCF, facteur k</li>
+          <li>Classification des centrifugeuses et des rotors</li>
+          <li>Gradients de densité (saccharose, CsCl, Percoll, iodixanol)</li>
+          <li>Sédimentation différentielle vs isopycnique</li>
+          <li>Protocole de fractionnement d'hépatocytes et sécurité</li>
+        </ul>
+        <div style="margin-top:12px">
+          <span class="tag">8 chapitres</span><span class="tag">12 figures</span>
+          <span class="tag">20 QCM</span><span class="tag">3 TP</span>
+          <span class="tag">71 diapositives</span><span class="tag">4 calculateurs</span>
+        </div>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="modules/module02_centrifugation/web/M2_Cours_Interactif.html">Cours interactif</a>
+        <a class="btn" href="modules/module02_centrifugation/output/">Polycopiés</a>
+        <a class="btn" href="modules/module02_centrifugation/eval/">Évaluations</a>
+        <a class="btn" href="modules/module02_centrifugation/README.md">Documentation</a>
+      </div>
+    </div>
 
     <!-- ---------------------------------------------------------- MODULE 3 -->
     <div class="card m3">
@@ -164,6 +226,10 @@ footer{text-align:center;padding:26px 20px 40px;color:var(--muted);font-size:.83
       <tr><th>Module</th><th>Contrôle continu</th><th>Examen final</th><th>Pondération</th></tr>
     </thead>
     <tbody>
+      <tr><td>Module 1 — Sécurité, métrologie, solutions</td><td>CC1, 1 h 30 (chap. 1–8)</td>
+          <td>2 h</td><td>CC1 20 % · TP 30 % · Examen 50 %</td></tr>
+      <tr><td>Module 2 — Centrifugation et fractionnement cellulaire</td><td>CC1, 1 h 30 (chap. 1–8)</td>
+          <td>2 h</td><td>CC1 20 % · TP 30 % · Examen 50 %</td></tr>
       <tr><td>Module 3 — Spectrophotométrie moléculaire</td><td>CC1 et CC2</td><td>2 h</td>
           <td>CC 20 % · TP 30 % · Examen 50 %</td></tr>
       <tr><td>Module 4 — Spectrophotométrie atomique</td><td>CC1, 1 h</td><td>1 h 30</td>
@@ -179,7 +245,7 @@ footer{text-align:center;padding:26px 20px 40px;color:var(--muted);font-size:.83
     version web interactive autonome et l'audit technique. Modifier le seul fichier
     <code>contenu_*.py</code> puis relancer <code>build_all.py</code> met à jour tous les formats,
     sans aucune ressaisie. Chaque module est accompagné d'un audit programmatique de ses livrables
-    (44 critères) et d'un audit de son dispositif d'évaluation (24 critères).
+    (44 critères) et d'un audit de son dispositif d'évaluation (25 critères).
   </div>
 
 </main>
