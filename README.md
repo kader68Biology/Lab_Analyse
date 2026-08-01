@@ -6,8 +6,8 @@ Projet d'analyse de laboratoire — Licence 3 Techniques de laboratoire en bioch
 
 | Module | Titre | Volume horaire | ECTS | Statut |
 |--------|-------|----------------|------|--------|
-| **Module 1** | Sécurité au laboratoire, métrologie, préparation des solutions et dilutions | 20 h — 8 h CM · 6 h TD · 6 h TP | 2 | 📋 Planifié |
-| **Module 2** | Techniques de séparation de base | 20 h — 8 h CM · 6 h TD · 6 h TP | 2 | 📋 Planifié |
+| **Module 1** | Sécurité au laboratoire, métrologie, préparation des solutions et dilutions | 20 h — 8 h CM · 6 h TD · 6 h TP | 2 | ✅ Disponible |
+| **Module 2** | Techniques de séparation de base | 20 h — 8 h CM · 6 h TD · 6 h TP | 2 | ✅ Disponible |
 | **Module 3** | Spectrophotométrie moléculaire | 30 h — 12 h CM · 9 h TD · 9 h TP | 3 | ✅ Disponible |
 | **Module 4** | Spectrophotométrie atomique | 16 h — 7 h CM · 4 h TD · 5 h TP | 2 | ✅ Disponible |
 | **Module 5** | Techniques de chromatographie | 20 h — 8 h CM · 6 h TD · 6 h TP | 2 | ✅ Disponible |
@@ -23,8 +23,8 @@ Projet d'analyse de laboratoire — Licence 3 Techniques de laboratoire en bioch
 Lab_Analyse/
 ├── .github/workflows/     # Workflows CI/CD (Jekyll Pages)
 ├── modules/
-│   ├── module01_Sécurité_laboratoire/         # Module 1 (planifié)
-│   ├── module02_separation_base/              # Module 2 (planifié)
+│   ├── module01_Sécurité_laboratoire/         # Module 1
+│   ├── module02_separation_base/              # Module 2
 │   ├── module03_spectrophotometrie/           # Module 3
 │   ├── module04_spectro_atomique/             # Module 4
 │   ├── module05_chromatographie/              # Module 5
@@ -40,7 +40,7 @@ Lab_Analyse/
 
 ## Livrables par module
 
-Chaque module (3 à 6) contient :
+Chaque module (1 à 6) contient :
 
 - **Polycopié Cours** (`.docx`) — chapitres complets avec figures, tableaux, glossaire, bibliographie APA
 - **Polycopié TD** (`.docx`) — questions de synthèse, exercices de calcul, QCM avec corrigés détaillés
