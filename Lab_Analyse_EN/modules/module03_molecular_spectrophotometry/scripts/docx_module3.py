@@ -1,24 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-=============================================================================
- MODULE 3 — SPECTROPHOTOMETRIE MOLECULAIRE  (L3 Techniques de laboratoire)
- Script 2/4 : GENERATEUR DE POLYCOPIES .DOCX (Cours, TD, TP)
------------------------------------------------------------------------------
- Charte imposee :
-   * A4, marges 2,5 cm, Times New Roman 12 pt, interligne 1,5
-   * Titre 14 pt gras centre / Module 13 pt gras majuscules /
-     Section 13 pt gras / Sous-section 12 pt gras italique
-   * Tableaux bordures fines, en-tetes #003366 texte blanc
-   * Encadres : Points cles (#E8F4FD), Protocoles (#FFF8E1),
-                A retenir (#E8F5E9), Attention (#FDECEA)
- Sorties :
-   M3_Cours_Spectrophotometrie.docx
-   M3_TD_Spectrophotometrie.docx
-   M3_TP_Spectrophotometrie.docx
- Usage : python3 docx_module3.py [--outdir ../output]
-=============================================================================
-"""
+'\n=============================================================================\n MODULE 3 — MOLECULAR SPECTROPHOTOMETRY  (L3 Laboratory Techniques)\n Script 2/4 : .DOCX HANDBOOK GENERATOR (Course, Tutorials, Lab manual)\n-----------------------------------------------------------------------------\n Required charter :\n   * A4, 2.5 cm margins, Times New Roman 12 pt, 1.5 line spacing\n   * Title 14 pt bold centred / Module 13 pt bold uppercase /\n     Section 13 pt bold / Subsection 12 pt bold italic\n   * Tables with thin borders, #003366 headers with white text\n   * Callouts : Key points (#E8F4FD), Protocols (#FFF8E1),\n                Take-home message (#E8F5E9), Caution (#FDECEA)\n Outputs :\n   M3_Course_Spectrophotometry.docx\n   M3_Tutorials_Spectrophotometry.docx\n   M3_LabManual_Spectrophotometry.docx\n Usage : python3 docx_module3.py [--outdir ../output]\n=============================================================================\n'
 from __future__ import annotations
 
 import argparse
@@ -53,22 +35,19 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FIGDIR = os.path.abspath(os.path.join(HERE, "..", "figures"))
 
 FIG_CAPTIONS = {
-    "fig01_spectre_em": "Spectre électromagnétique, transitions électroniques et chromophores biologiques.",
-    "fig02_architecture": "Architecture instrumentale d'un spectrophotomètre UV-visible : montages "
-                          "monofaisceau et double faisceau.",
-    "fig03_beer_lambert": "Loi de Beer-Lambert : atténuation du faisceau, domaine de linéarité et erreur "
-                          "photométrique.",
-    "fig04_etalonnage": "Étalonnage externe : régression linéaire, analyse des résidus, limites de "
-                        "détection et de quantification.",
-    "fig05_adn": "Dosage des acides nucléiques : spectres UV et grille d'interprétation des ratios.",
-    "fig06_proteines": "Dosage des protéines : comparaison de A₂₈₀, Bradford, Lowry et BCA.",
-    "fig07_jablonski": "Diagramme de Jablonski et décalage de Stokes.",
-    "fig08_fluorophores": "Marqueurs fluorescents usuels en biochimie-génétique.",
-    "fig09_fret": "FRET : théorie de Förster et applications aux interactions protéine-protéine.",
-    "fig10_cd": "Dichroïsme circulaire : signatures structurales et stabilité thermique.",
-    "fig11_spr": "Résonance plasmonique de surface : dispositif et analyse cinétique.",
-    "fig12_arbre": "Arbre décisionnel : du problème analytique à la technique spectrale.",
-    "fig13_synthese": "Synthèse critique des méthodes spectrales moléculaires.",
+    "fig01_spectre_em": 'Electromagnetic spectrum, electronic transitions and biological chromophores.',
+    "fig02_architecture": 'Instrument architecture of a UV–visible spectrophotometer: single-beam and double-beam layouts.',
+    "fig03_beer_lambert": 'Beer–Lambert law: attenuation of the beam, linear range and photometric error.',
+    "fig04_etalonnage": 'External calibration: linear regression, residual analysis, limits of detection and quantification.',
+    "fig05_adn": 'Nucleic acid quantification: UV spectra and ratio interpretation chart.',
+    "fig06_proteines": 'Protein quantification: comparison of A₂₈₀, Bradford, Lowry and BCA.',
+    "fig07_jablonski": 'Jablonski diagram and Stokes shift.',
+    "fig08_fluorophores": 'Common fluorescent labels in biochemistry and genetics.',
+    "fig09_fret": 'FRET: Förster theory and applications to protein–protein interactions.',
+    "fig10_cd": 'Circular dichroism: structural signatures and thermal stability.',
+    "fig11_spr": 'Surface plasmon resonance: setup and kinetic analysis.',
+    "fig12_arbre": 'Decision tree: from the analytical problem to the spectral technique.',
+    "fig13_synthese": 'Critical synthesis of molecular spectral methods.',
 }
 
 
@@ -76,7 +55,7 @@ FIG_CAPTIONS = {
 # HELPERS BAS NIVEAU
 # ===========================================================================
 def _shade(el, color: str) -> None:
-    """Applique une trame de fond a un paragraphe ou une cellule."""
+    'Applies a background shading to a paragraph or a cell.'
     sh = OxmlElement("w:shd")
     sh.set(qn("w:val"), "clear")
     sh.set(qn("w:color"), "auto")
@@ -128,7 +107,7 @@ def _repeat_header(row) -> None:
 # CLASSE DE CONSTRUCTION
 # ===========================================================================
 class PolyBuilder:
-    """Construit un document A4 conforme a la charte du module."""
+    'Builds an A4 document conforming to the module charter.'
 
     def __init__(self, titre_doc: str, sous_titre: str):
         self.doc = Document()
@@ -177,7 +156,7 @@ class PolyBuilder:
 
     @staticmethod
     def _page_field(p):
-        """Insere un champ Word { PAGE } correctement forme."""
+        'Inserts a correctly formed Word { PAGE } field.'
         r1 = p.add_run()
         fc = OxmlElement("w:fldChar"); fc.set(qn("w:fldCharType"), "begin")
         r1._r.append(fc)
@@ -256,7 +235,7 @@ class PolyBuilder:
         return p
 
     def equation(self, txt: str):
-        """Bloc d'equation centre, monospace-like, sur fond neutre."""
+        'Centred equation block, monospace-like, on a neutral background.'
         for line in txt.split("\n"):
             p = self.doc.add_paragraph()
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -290,10 +269,10 @@ class PolyBuilder:
     def encadre(self, kind: str, texte: str, titre: str | None = None):
         """kind ∈ {cle, protocole, retenir, attention}"""
         conf = {
-            "cle":       (C_CLE, "1F4E79", "POINTS CLÉS"),
+            "cle":       (C_CLE, "1F4E79", 'KEY POINTS'),
             "protocole": (C_PROT, "8D6E00", "PROTOCOLE"),
-            "retenir":   (C_RET, "1B5E20", "À RETENIR"),
-            "attention": (C_ATT, "B71C1C", "ATTENTION"),
+            "retenir":   (C_RET, "1B5E20", 'TAKE-HOME MESSAGE'),
+            "attention": (C_ATT, "B71C1C", "CAUTION"),
         }[kind]
         fill, border, deftitle = conf
         tbl = self.doc.add_table(rows=1, cols=1)
@@ -380,7 +359,7 @@ class PolyBuilder:
     def figure(self, key: str, width_cm: float = 15.5):
         path = os.path.join(FIGDIR, f"{key}.png")
         if not os.path.exists(path):
-            self.para(f"[Figure manquante : {key}.png — exécuter figures_module3.py]", italic=True)
+            self.para('.png — run figures_module3.py]', italic=True)
             return
         self.n_fig += 1
         p = self.doc.add_paragraph()
@@ -417,9 +396,9 @@ class PolyBuilder:
         self.doc.add_paragraph().paragraph_format.space_after = Pt(30)
         self.para(META["volume"], align=WD_ALIGN_PARAGRAPH.CENTER, bold=True)
         self.doc.add_paragraph().paragraph_format.space_after = Pt(40)
-        self.encadre("cle", mention, "PRÉSENTATION DU DOCUMENT")
+        self.encadre("cle", mention, 'ABOUT THIS DOCUMENT')
         self.doc.add_paragraph().paragraph_format.space_after = Pt(30)
-        self.para("Document pédagogique — reproduction autorisée dans le cadre de l'enseignement.",
+        self.para('Teaching document — reproduction permitted for educational purposes.',
                   align=WD_ALIGN_PARAGRAPH.CENTER, italic=True, size=10)
         self.saut_page()
 
@@ -432,36 +411,32 @@ class PolyBuilder:
 # DOCUMENT 1 — COURS MAGISTRAL
 # ===========================================================================
 def build_cours(outdir: str) -> str:
-    b = PolyBuilder("Cours magistral", "Spectrophotométrie moléculaire")
+    b = PolyBuilder("Lecture course", 'Molecular spectrophotometry')
     b.page_garde(
-        "POLYCOPIÉ DE COURS MAGISTRAL",
-        "Absorption UV-visible · Fluorescence · FRET · Dichroïsme circulaire · SPR",
-        "Ce polycopié couvre les 12 heures de cours magistral du module. Il est structuré en neuf "
-        "chapitres progressifs, illustrés de treize planches figuratives et de dix-neuf tableaux de "
-        "synthèse. Les encadrés colorés signalent les points clés (bleu), les protocoles (jaune), les "
-        "éléments à mémoriser (vert) et les pièges à éviter (rouge). Il est complété par un fascicule "
-        "de travaux dirigés et un fascicule de travaux pratiques.")
+        'LECTURE COURSE HANDBOOK',
+        'UV–visible absorption · Fluorescence · FRET · Circular dichroism · SPR',
+        'This handbook covers the 12 hours of lectures of the module. It is structured into nine progressive chapters, illustrated by thirteen figure plates and nineteen summary tables. The coloured callouts mark key points (blue), protocols (yellow), items to memorize (green) and pitfalls to avoid (red). It is complemented by a tutorial handbook and a laboratory manual.')
 
     # --- objectifs
-    b.section("Objectifs pédagogiques du module")
-    b.para("À l'issue de ce module, l'étudiant sera capable de :")
+    b.section('Learning objectives of the module')
+    b.para('On completion of this module, the student will be able to:')
     b.puces(META["objectifs"], numerote=True)
-    b.sous_section("Compétences visées")
+    b.sous_section('Target competencies')
     b.puces(META["competences"])
-    b.sous_section("Prérequis")
+    b.sous_section('Prerequisites')
     b.para(META["prerequis"])
-    b.encadre("cle", META["evaluation"], "MODALITÉS D'ÉVALUATION")
+    b.encadre("cle", META["evaluation"], 'ASSESSMENT ARRANGEMENTS')
 
-    b.section("Progression pédagogique")
-    b.tableau("Tableau 0.1 — Répartition horaire du module (30 h)",
-              ["Séance", "Contenu", "Support"],
+    b.section('Teaching schedule')
+    b.tableau('Table 0.1 — Distribution of teaching hours for the module (30 h)',
+              ['Session', "Contenu", "Support"],
               [[a, c, d] for a, c, d in PROGRESSION],
               widths=[4.0, 8.5, 3.5], fontsize=10)
     b.saut_page()
 
     # --- chapitres
     for num, titre, blocs in COURS:
-        b.section(f"Chapitre {num} — {titre}")
+        b.section(f"Chapter {num} — {titre}")
         for kind, payload in blocs:
             if kind == "h3":
                 b.sous_section(payload)
@@ -492,14 +467,14 @@ def build_cours(outdir: str) -> str:
         b.saut_page()
 
     # --- glossaire
-    b.section("Glossaire des termes techniques")
-    b.tableau("Tableau final — Glossaire du module", ["Terme", "Définition"],
+    b.section('Glossary of technical terms')
+    b.tableau('Final table — Module glossary', ["Term", 'Definition'],
               [[a, d] for a, d in GLOSSAIRE], widths=[4.5, 11.5], fontsize=10)
     b.saut_page()
 
     # --- bibliographie
-    b.section("Bibliographie")
-    b.para("Références citées et recommandées, présentées selon la norme APA (7ᵉ édition).", italic=True)
+    b.section("Bibliography")
+    b.para('References cited and recommended, presented according to APA style (7th edition).', italic=True)
     for ref in BIBLIO:
         p = b.doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
@@ -511,7 +486,7 @@ def build_cours(outdir: str) -> str:
         r.font.size = Pt(11)
         r.font.name = FONT
 
-    out = os.path.join(outdir, "M3_Cours_Spectrophotometrie.docx")
+    out = os.path.join(outdir, "M3_Course_Spectrophotometry.docx")
     b.save(out)
     return out
 
@@ -520,36 +495,31 @@ def build_cours(outdir: str) -> str:
 # DOCUMENT 2 — TRAVAUX DIRIGES
 # ===========================================================================
 def build_td(outdir: str) -> str:
-    b = PolyBuilder("Travaux dirigés", "Spectrophotométrie moléculaire")
+    b = PolyBuilder('Tutorials', 'Molecular spectrophotometry')
     b.page_garde(
-        "FASCICULE DE TRAVAUX DIRIGÉS",
-        "10 questions de synthèse · 10 exercices de calcul · 20 QCM",
-        "Ce fascicule couvre les 9 heures de travaux dirigés. Il comprend trois parties : des questions "
-        "de synthèse mobilisant le raisonnement scientifique, des exercices de calcul entièrement "
-        "corrigés avec le détail du raisonnement, et un questionnaire à choix multiples de vingt items. "
-        "Le barème détaillé et les corrections figurent à la fin de chaque partie.")
+        'TUTORIAL HANDBOOK',
+        '10 synthesis questions · 10 calculation exercises · 20 MCQ items',
+        'This handbook covers the 9 hours of tutorials. It comprises three parts: synthesis questions calling on scientific reasoning, fully worked calculation exercises with the reasoning set out in detail, and a twenty-item multiple-choice questionnaire. The detailed marking scheme and the answer keys appear at the end of each part.')
 
-    b.section("Barème général du module de travaux dirigés")
-    b.tableau("Tableau TD.1 — Barème détaillé",
-              ["Partie", "Décompte", "Total", "Critères de notation"],
+    b.section('Overall marking scheme for the tutorial module')
+    b.tableau('Table T.1 — Detailed marking scheme',
+              ["Partie", 'Count', "Total", 'Marking criteria'],
               [[a, c, d, e] for a, c, d, e in BAREME_TD],
               widths=[4.0, 3.5, 2.0, 6.5], fontsize=9.5)
-    b.encadre("cle", BAREME_QCM, "BARÈME DU QCM")
+    b.encadre("cle", BAREME_QCM, 'MCQ MARKING SCHEME')
     b.saut_page()
 
     # ------------------------------------------------- Partie A : ENONCES
-    b.titre_module("Partie A — Questions de synthèse (énoncés)")
-    b.para("Chaque question est notée sur 2 points. Réponse attendue : 15 à 25 lignes structurées, avec "
-           "vocabulaire normalisé et unités SI.", italic=True)
+    b.titre_module('Part A — Synthesis questions (statements)')
+    b.para('Each question is marked out of 2 points. Expected answer: 15 to 25 structured lines, using standardized vocabulary and SI units.', italic=True)
     for i, (q, _) in enumerate(TD_SYNTHESE, 1):
         b.sous_section(f"Question {i}")
         b.para(q)
     b.saut_page()
 
     # ------------------------------------------------- Partie B : ENONCES
-    b.titre_module("Partie B — Exercices de calcul (énoncés)")
-    b.para("Chaque exercice est noté sur 4 points. Toute valeur numérique doit être accompagnée de son "
-           "unité et d'un nombre de chiffres significatifs cohérent avec les données.", italic=True)
+    b.titre_module('Part B — Calculation exercises (statements)')
+    b.para('Each exercise is marked out of 4 points. Every numerical value must be given with its unit and with a number of significant figures consistent with the data.', italic=True)
     for titre, enonce, _ in TD_EXOS:
         b.sous_section(titre)
         for line in enonce.split("\n"):
@@ -557,9 +527,8 @@ def build_td(outdir: str) -> str:
     b.saut_page()
 
     # ------------------------------------------------- Partie C : QCM
-    b.titre_module("Partie C — Questionnaire à choix multiples (20 items)")
-    b.para("Une seule proposition est exacte par question. Cochez la lettre correspondante sur la grille "
-           "de réponse. Barème : +1 / −0,25 / 0.", italic=True)
+    b.titre_module('Part C — Multiple-choice questionnaire (20 items)')
+    b.para('Exactly one option is correct per question. Tick the corresponding letter on the answer grid. Marking scheme: +1 / −0.25 / 0.', italic=True)
     letters = "ABCDE"
     for i, (q, props, _, _) in enumerate(QCM, 1):
         b.sous_section(f"QCM {i}")
@@ -580,31 +549,30 @@ def build_td(outdir: str) -> str:
     b.saut_page()
 
     # grille de reponse
-    b.section("Grille de réponse à rendre")
+    b.section('Answer grid to be handed in')
     rows = []
     for start in (1, 11):
         rows.append([str(k) for k in range(start, start + 10)])
         rows.append([""] * 10)
-    b.tableau("Tableau TD.2 — Grille de réponse (une lettre par case)",
+    b.tableau('Table T.2 — Answer grid (one letter per box)',
               [f"Q{k}" for k in range(1, 11)],
               [[""] * 10, [str(k) for k in range(11, 21)], [""] * 10],
               widths=[1.6] * 10, fontsize=10)
     b.saut_page()
 
     # ------------------------------------------------- CORRECTIONS
-    b.titre_module("Corrigé détaillé — Partie A")
+    b.titre_module('Detailed answer key — Part A')
     for i, (q, rep) in enumerate(TD_SYNTHESE, 1):
-        b.sous_section(f"Question {i} — corrigé (2 points)")
+        b.sous_section(' — worked answer (2 points)')
         b.para(q, italic=True)
         b.para(rep)
     b.saut_page()
 
-    b.titre_module("Corrigé détaillé — Partie B")
-    b.para("Chaque correction expose la formule littérale, l'application numérique commentée et "
-           "l'interprétation critique du résultat.", italic=True)
+    b.titre_module('Detailed answer key — Part B')
+    b.para('Each worked answer sets out the symbolic formula, the annotated numerical application and the critical interpretation of the result.', italic=True)
     for titre, enonce, corr in TD_EXOS:
-        b.sous_section(f"{titre} — corrigé (4 points)")
-        b.encadre("protocole", enonce.replace("\n", "  "), "ÉNONCÉ")
+        b.sous_section(' — worked answer (4 points)')
+        b.encadre("protocole", enonce.replace("\n", "  "), 'STATEMENT')
         for line in corr.split("\n"):
             if line.strip().startswith(("a)", "b)", "c)", "d)", "e)")):
                 p = b.doc.add_paragraph()
@@ -623,26 +591,26 @@ def build_td(outdir: str) -> str:
                 b.para(line)
     b.saut_page()
 
-    b.titre_module("Corrigé et justification — Partie C (QCM)")
-    b.tableau("Tableau TD.3 — Corrigé synthétique du QCM",
-              ["N°", "Réponse", "N°", "Réponse", "N°", "Réponse", "N°", "Réponse"],
+    b.titre_module('Answer key and justification — Part C (MCQ)')
+    b.tableau('Table T.3 — Summary answer key for the MCQ',
+              ["N°", 'Answer', "N°", 'Answer', "N°", 'Answer', "N°", 'Answer'],
               [[str(k), letters[QCM[k - 1][2]], str(k + 5), letters[QCM[k + 4][2]],
                 str(k + 10), letters[QCM[k + 9][2]], str(k + 15), letters[QCM[k + 14][2]]]
                for k in range(1, 6)],
               widths=[1.4, 2.6] * 4, fontsize=10)
     b.para("")
     for i, (q, props, ok, just) in enumerate(QCM, 1):
-        b.sous_section(f"QCM {i} — réponse {letters[ok]}")
+        b.sous_section(' — answer ')
         b.para(q, italic=True)
         p = b.doc.add_paragraph()
         p.paragraph_format.left_indent = Cm(0.6)
-        r = p.add_run(f"Réponse exacte : {letters[ok]}. {props[ok]}")
+        r = p.add_run('Correct answer: ')
         r.bold = True
         r.font.size = Pt(11)
         r.font.name = FONT
         b.para(f"Justification : {just}")
 
-    out = os.path.join(outdir, "M3_TD_Spectrophotometrie.docx")
+    out = os.path.join(outdir, "M3_Tutorials_Spectrophotometry.docx")
     b.save(out)
     return out
 
@@ -651,60 +619,49 @@ def build_td(outdir: str) -> str:
 # DOCUMENT 3 — TRAVAUX PRATIQUES
 # ===========================================================================
 def build_tp(outdir: str) -> str:
-    b = PolyBuilder("Travaux pratiques", "Spectrophotométrie moléculaire")
+    b = PolyBuilder("Travaux pratiques", 'Molecular spectrophotometry')
     b.page_garde(
-        "FASCICULE DE TRAVAUX PRATIQUES",
-        "3 séances de 3 heures — dimensionnement pour 5 binômes (10 étudiants)",
-        "Ce fascicule décrit trois travaux pratiques de 3 heures. Chaque TP précise les objectifs "
-        "pédagogiques, le matériel de paillasse et les réactifs quantifiés pour cinq binômes, les "
-        "consignes de sécurité, le mode opératoire détaillé étape par étape, les résultats attendus, "
-        "les questions du compte rendu et l'organisation logistique de la séance. La grille "
-        "d'évaluation commune figure en fin de fascicule.")
+        "LABORATORY MANUAL",
+        '3 sessions of 3 hours — sized for 5 pairs (10 students)',
+        'This handbook describes three 3-hour laboratory sessions. Each session states the learning objectives, the bench equipment and the reagents quantified for five pairs, the safety instructions, the step-by-step procedure, the expected results, the report questions and the logistical organization of the session. The common assessment grid appears at the end of the handbook.')
 
-    b.section("Consignes générales et organisation")
+    b.section('General instructions and organization')
     b.puces([
-        "Effectif : 10 étudiants organisés en 5 binômes, un poste de paillasse par binôme.",
-        "Blouse en coton fermée, cheveux attachés, chaussures fermées et lunettes de protection "
-        "obligatoires dès l'entrée dans la salle.",
-        "Le cahier de laboratoire est renseigné en temps réel, à l'encre indélébile : date, opérateurs, "
-        "numéros de lot, numéros de série des appareils, observations et anomalies.",
-        "Chaque binôme lit intégralement le protocole avant la séance ; une interrogation orale d'entrée "
-        "de cinq minutes conditionne l'accès à la paillasse.",
-        "Les déchets sont triés selon la filière indiquée dans chaque TP : aucun rejet à l'évier sans "
-        "validation de l'enseignant.",
-        "Le compte rendu est rendu au format IMRaD dans les huit jours ; il comporte au maximum six pages "
-        "hors annexes.",
+        'Class: 10 students organized into 5 pairs, one bench station per pair.',
+        'A closed cotton lab coat, tied-back hair, closed shoes and safety glasses are mandatory from the moment you enter the room.',
+        'The laboratory notebook is filled in in real time, in indelible ink: date, operators, batch numbers, instrument serial numbers, observations and anomalies.',
+        'Each pair must read the protocol in full before the session; a five-minute oral entry test conditions access to the bench.',
+        'Waste is sorted according to the stream indicated in each laboratory session: nothing may be poured down the sink without the instructor’s approval.',
+        'The report is submitted in IMRaD format within eight days; it must not exceed six pages excluding appendices.',
     ])
-    b.encadre("attention", "Toute manipulation réalisée sans avoir pris connaissance de la fiche de "
-              "données de sécurité (FDS) des produits utilisés est proscrite. Les FDS sont consultables "
-              "dans le classeur de la salle et sur le serveur pédagogique.")
+    b.encadre("attention", 'Carrying out any manipulation without having read the safety data sheet (SDS) of the products used is prohibited. The SDSs can be consulted in the room binder and on the teaching server.')
     b.saut_page()
 
     for tp in TP:
-        b.titre_module(f"TP {tp['num']} — {tp['titre']}")
-        b.para(f"Durée : {tp['duree']}   |   Effectif : 5 binômes   |   Salle de spectrophotométrie",
+        b.titre_module(f"Lab {tp['num']} — {tp['titre']}")
+        b.para('Duration: ',
                italic=True, align=WD_ALIGN_PARAGRAPH.CENTER)
 
-        b.sous_section("1. Objectifs pédagogiques")
+        b.sous_section('1. Learning objectives')
         b.puces(tp["objectifs"], numerote=True)
 
-        b.sous_section("2. Matériel de paillasse")
-        b.tableau(f"Tableau TP{tp['num']}.1 — Matériel et dotation",
-                  ["Équipement", "Dotation"],
+        b.sous_section('2. Bench equipment')
+        b.tableau(f"Table L{tp['num']}.1 — Equipment and allocation",
+                  ['Equipment', 'Allocation'],
                   [[a, c] for a, c in tp["materiel_commun"]],
                   widths=[10.5, 5.5], fontsize=10)
 
-        b.sous_section("3. Réactifs et solutions")
-        b.tableau(f"Tableau TP{tp['num']}.2 — Réactifs (quantités pour 5 binômes)",
-                  ["Réactif / solution", "Par binôme", "Total à préparer"],
+        b.sous_section('3. Reagents and solutions')
+        b.tableau(f"Table L{tp['num']}.2 — Reagents (quantities for 5 pairs)",
+                  ['Reagent / solution', 'Per pair', 'Total to prepare'],
                   [[a, c, d] for a, c, d in tp["reactifs"]],
                   widths=[8.0, 4.0, 4.0], fontsize=9.5)
 
-        b.sous_section("4. Hygiène, sécurité et gestion des déchets")
+        b.sous_section('4. Health, safety and waste management')
         for s in tp["securite"]:
             b.encadre("attention", s)
 
-        b.sous_section("5. Mode opératoire")
+        b.sous_section('5. Procedure')
         for etape, actions in tp["protocole"]:
             p = b.doc.add_paragraph()
             p.paragraph_format.space_before = Pt(8)
@@ -715,56 +672,54 @@ def build_tp(outdir: str) -> str:
             r.font.name = FONT
             r.font.color.rgb = RGBColor(0x8D, 0x6E, 0x00)
             b.encadre("protocole", "\n".join(f"{i}. {a}" for i, a in enumerate(actions, 1)),
-                      "MODE OPÉRATOIRE DE PAILLASSE")
+                      'BENCH PROCEDURE')
 
-        b.sous_section("6. Résultats attendus et exploitation")
+        b.sous_section('6. Expected results and interpretation')
         b.puces(tp["resultats"])
 
-        b.sous_section("7. Questions du compte rendu")
+        b.sous_section('7. Report questions')
         b.puces(tp["questions"], numerote=True)
 
-        b.sous_section("8. Organisation de la séance pour 5 binômes")
-        b.encadre("cle", tp["organisation"], "LOGISTIQUE ET ROTATION DES POSTES")
+        b.sous_section('8. Organization of the session for 5 pairs')
+        b.encadre("cle", tp["organisation"], "LOGISTICS AND STATION ROTATION")
         b.saut_page()
 
-    b.section("Grille d'évaluation commune aux trois travaux pratiques")
-    b.tableau("Tableau TP.F — Grille de notation (sur 20 points)",
-              ["Critère évalué", "Points"],
+    b.section('Assessment grid common to the three laboratory sessions')
+    b.tableau('Table L.F — Marking grid (out of 20 points)',
+              ['Criterion assessed', "Points"],
               [[a, c] for a, c in GRILLE_TP], widths=[12.5, 3.5], fontsize=10.5)
-    b.encadre("retenir", "La note de TP compte pour 30 % de la note finale du module. Un binôme absent "
-              "sans justificatif à une séance obtient la note de 0 pour cette séance ; une séance de "
-              "rattrapage est organisée en fin de semestre pour les absences justifiées.")
+    b.encadre("retenir", 'The laboratory mark counts for 30% of the final module mark. A pair absent without justification from a session receives a mark of 0 for that session; a catch-up session is organized at the end of the semester for justified absences.')
 
-    b.section("Modèle de cahier de laboratoire")
-    b.tableau("Tableau TP.G — En-tête normalisé du cahier de laboratoire",
-              ["Rubrique", "Contenu à renseigner"],
-              [["Date et horaires", "jour, heure de début et de fin de séance"],
-               ["Opérateurs", "noms des deux membres du binôme, numéro de binôme"],
-               ["Objectif", "une phrase décrivant le but de la manipulation"],
-               ["Appareils", "type, marque, numéro de série, date du dernier étalonnage"],
-               ["Réactifs", "nom, fournisseur, numéro de lot, date de péremption, concentration"],
-               ["Mode opératoire", "écarts éventuels au protocole, dûment justifiés"],
-               ["Données brutes", "valeurs non retraitées, avec unités, à l'encre indélébile"],
+    b.section('Laboratory notebook template')
+    b.tableau('Table L.G — Standardized laboratory notebook header',
+              ["Rubrique", 'Content to be entered'],
+              [['Date and times', 'day, start and end time of the session'],
+               ['Operators', 'names of both members of the pair, pair number'],
+               ["Objectif", 'one sentence describing the purpose of the experiment'],
+               ["Appareils", 'type, make, serial number, date of last calibration'],
+               ['Reagents', 'name, supplier, batch number, expiry date, concentration'],
+               ['Procedure', 'any deviations from the protocol, duly justified'],
+               ['Raw data', 'unprocessed values, with units, in indelible ink'],
                ["Observations", "anomalies, aspects visuels, incidents"],
-               ["Calculs", "formules posées puis application numérique"],
-               ["Conclusion", "réponse à l'objectif en deux à trois phrases"],
-               ["Signature", "des deux opérateurs et visa de l'enseignant"]],
+               ["Calculs", 'formulas stated then numerical application'],
+               ["Conclusion", 'answer to the objective in two or three sentences'],
+               ["Signature", 'of both operators and the instructor’s signature']],
               widths=[4.5, 11.5], fontsize=10)
 
-    out = os.path.join(outdir, "M3_TP_Spectrophotometrie.docx")
+    out = os.path.join(outdir, "M3_LabManual_Spectrophotometry.docx")
     b.save(out)
     return out
 
 
 # ===========================================================================
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description="Génération des polycopiés DOCX du Module 3")
+    ap = argparse.ArgumentParser(description='Generation of the Module 3 DOCX handbooks')
     ap.add_argument("--outdir", default=os.path.join(HERE, "..", "output"))
     a = ap.parse_args()
     od = os.path.abspath(a.outdir)
     os.makedirs(od, exist_ok=True)
-    print(f"[Module 3] Génération des documents Word dans {od}")
+    print('[Module 3] Generating Word documents in ')
     build_cours(od)
     build_td(od)
     build_tp(od)
-    print("[Module 3] Documents Word terminés.")
+    print('[Module 3] Word documents completed.')
