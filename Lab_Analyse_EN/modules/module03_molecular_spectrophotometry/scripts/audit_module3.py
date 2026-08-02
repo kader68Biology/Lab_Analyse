@@ -2,19 +2,19 @@
 # -*- coding: utf-8 -*-
 """
 =============================================================================
- MODULE 3 — SPECTROPHOTOMETRIE MOLECULAIRE  (L3 Techniques de laboratoire)
- Script 5/5 : AUDIT ORAL TRANSCRIT EN TEXTE
+ MODULE 3 — MOLECULAR SPECTROPHOTOMETRY  (L3 Laboratory Techniques)
+ Script 5/5 : SPOKEN AUDIT TRANSCRIBED INTO TEXT
 -----------------------------------------------------------------------------
- Deux productions :
-  (A) AUDIT TECHNIQUE — inspection programmatique des fichiers .docx et .pptx
-      reellement produits : polices, marges, interligne, hierarchie de titres,
-      couleurs d'en-tetes de tableaux, encadres, images, ratio 16:9, nombre de
-      lignes par diapositive, controle de chevauchement. Verdict par critere.
-  (B) TRANSCRIPTION ORALE — script de narration mot a mot (« audit oral
-      transcrit en textuel »), pret a etre lu ou synthetise en voix off :
-      un commentaire parle pour chaque chapitre du polycopie et chaque bloc
-      de diapositives.
- Sorties : M3_Audit_Oral_Transcrit.docx  et  M3_Audit_Oral_Transcrit.md
+ Two products :
+  (A) TECHNICAL AUDIT — programmatic inspection of the .docx and .pptx files
+      actually produced : fonts, margins, line spacing, heading hierarchy,
+      table header colours, callouts, images, 16:9 ratio, number of lines
+      per slide, overlap check. A verdict for each criterion.
+  (B) SPOKEN TRANSCRIPTION — word-for-word narration script ("spoken audit
+      transcribed into text"), ready to be read aloud or synthesized as a
+      voice-over : a spoken commentary for each chapter of the handbook and
+      each block of slides.
+ Outputs : M3_Audit_Oral_Transcript.docx  and  M3_Audit_Oral_Transcript.md
  Usage   : python3 audit_module3.py [--outdir ../audit]
 =============================================================================
 """
@@ -37,10 +37,10 @@ from content_module3 import COURS, META, QCM, TD_EXOS, TD_SYNTHESE, TP  # noqa: 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUTPUT = os.path.abspath(os.path.join(HERE, "..", "output"))
 
-DOCX_FILES = ["M3_Cours_Spectrophotometrie.docx",
-              "M3_TD_Spectrophotometrie.docx",
-              "M3_TP_Spectrophotometrie.docx"]
-PPTX_FILE = "M3_Diaporama_Spectrophotometrie.pptx"
+DOCX_FILES = ["M3_Course_Spectrophotometry.docx",
+              "M3_Tutorials_Spectrophotometry.docx",
+              "M3_LabManual_Spectrophotometry.docx"]
+PPTX_FILE = "M3_Slides_Spectrophotometry.pptx"
 
 
 # ===========================================================================
@@ -53,18 +53,18 @@ def audit_docx(path: str) -> dict:
     res = {"fichier": os.path.basename(path), "criteres": []}
 
     def add(c, attendu, obtenu, ok):
-        res["criteres"].append((c, attendu, obtenu, "CONFORME" if ok else "À VÉRIFIER"))
+        res["criteres"].append((c, attendu, obtenu, "COMPLIANT" if ok else 'TO BE CHECKED'))
 
-    add("Format de page", "A4 (21,0 × 29,7 cm)",
+    add("Page format", 'A4 (21.0 × 29.7 cm)',
         f"{sec.page_width.cm:.1f} × {sec.page_height.cm:.1f} cm",
         abs(sec.page_width.cm - 21.0) < 0.2 and abs(sec.page_height.cm - 29.7) < 0.2)
     marges = [sec.left_margin.cm, sec.right_margin.cm, sec.top_margin.cm, sec.bottom_margin.cm]
-    add("Marges", "2,5 cm sur les quatre côtés",
+    add("Margins", '2.5 cm on all four sides',
         " / ".join(f"{m:.2f}" for m in marges), all(abs(m - 2.5) < 0.05 for m in marges))
-    add("Police du corps", "Times New Roman 12 pt",
+    add("Body font", "Times New Roman 12 pt",
         f"{normal.font.name} {normal.font.size.pt:.0f} pt",
         normal.font.name == "Times New Roman" and abs(normal.font.size.pt - 12) < 0.1)
-    add("Interligne", "1,5",
+    add("Line spacing", "1.5",
         f"{normal.paragraph_format.line_spacing}",
         abs(float(normal.paragraph_format.line_spacing) - 1.5) < 0.01)
 
@@ -82,9 +82,9 @@ def audit_docx(path: str) -> dict:
                     t13b += 1
                 if s == 12 and r.bold and r.italic:
                     t12bi += 1
-    add("Titre 14 pt gras centré", "présent", f"{t14c} occurrence(s)", t14c > 0)
-    add("Titres 13 pt gras (module/section)", "présents", f"{t13b} occurrence(s)", t13b > 0)
-    add("Sous-sections 12 pt gras italique", "présentes", f"{t12bi} occurrence(s)", t12bi > 0)
+    add('Title 14 pt bold centred', 'present', f"{t14c} occurrence(s)", t14c > 0)
+    add("Headings 13 pt bold (module/section)", 'present', f"{t13b} occurrence(s)", t13b > 0)
+    add("Subsections 12 pt bold italic", 'present', f"{t12bi} occurrence(s)", t12bi > 0)
 
     # tableaux et en-tetes
     from docx.oxml.ns import qn as _qn
@@ -97,8 +97,8 @@ def audit_docx(path: str) -> dict:
         shd = c._tc.get_or_add_tcPr().find(_qn("w:shd"))
         if shd is not None and (shd.get(_qn("w:fill")) or "").upper() == "003366":
             hdr_navy += 1
-    add("Tableaux avec en-tête #003366", "tous les tableaux de données",
-        f"{hdr_navy} en-têtes bleu marine sur {n_tab} tableaux (les autres sont des encadrés colorés)",
+    add('Tables with #003366 header', 'all the data tables',
+        f"{hdr_navy} navy headers across {n_tab} tables (the others are coloured callouts)",
         hdr_navy > 0)
 
     # encadres
@@ -109,18 +109,18 @@ def audit_docx(path: str) -> dict:
                 shd = c._tc.get_or_add_tcPr().find(_qn("w:shd"))
                 if shd is not None:
                     fills[(shd.get(_qn("w:fill")) or "").upper()] += 1
-    enc = {"E8F4FD": "Points clés (bleu)", "FFF8E1": "Protocoles (jaune)",
-           "E8F5E9": "À retenir (vert)", "FDECEA": "Attention (rouge)"}
+    enc = {"E8F4FD": 'Key points (blue)', "FFF8E1": "Protocols (yellow)",
+           "E8F5E9": 'Take-home message (green)', "FDECEA": "Caution (red)"}
     detail = ", ".join(f"{lab} : {fills.get(k,0)}" for k, lab in enc.items())
-    add("Encadrés pédagogiques", "4 types de couleurs conformes à la charte", detail,
+    add('Teaching callouts', '4 colour types compliant with the charter', detail,
         sum(fills.get(k, 0) for k in enc) > 0)
 
     imgs = sum(1 for r in d.part.rels.values() if "image" in r.reltype)
-    add("Illustrations intégrées", "figures du module", f"{imgs} image(s)", True)
+    add('Embedded illustrations', 'module figures', f"{imgs} image(s)", True)
 
     words = sum(len(p.text.split()) for p in d.paragraphs)
     words += sum(len(c.text.split()) for t in d.tables for r in t.rows for c in r.cells)
-    add("Volume rédactionnel", "≥ 3 000 mots", f"≈ {words} mots", words >= 3000)
+    add('Text volume', '≥ 3 000 words', f"≈ {words} words", words >= 3000)
     res["mots"] = words
     res["tableaux"] = n_tab
     res["images"] = imgs
@@ -132,15 +132,15 @@ def audit_pptx(path: str) -> dict:
     res = {"fichier": os.path.basename(path), "criteres": []}
 
     def add(c, attendu, obtenu, ok):
-        res["criteres"].append((c, attendu, obtenu, "CONFORME" if ok else "À VÉRIFIER"))
+        res["criteres"].append((c, attendu, obtenu, "COMPLIANT" if ok else 'TO BE CHECKED'))
 
     ratio = p.slide_width / p.slide_height
     add("Format", "16:9", f"{p.slide_width.cm:.2f} × {p.slide_height.cm:.2f} cm (ratio {ratio:.3f})",
         abs(ratio - 16 / 9) < 0.01)
 
     n = len(p.slides)
-    add("Nombre de diapositives", "cohérent avec 20–30 h de projection",
-        f"{n} diapositives (≈ {n*1.6:.0f} min de projection commentée, hors TD/TP)", n >= 60)
+    add("Number of slides", 'consistent with 20–30 h of projection',
+        f"{n} slides (≈ {n*1.6:.0f} min of narrated projection, excluding tutorials/lab work)", n >= 60)
 
     # polices et tailles
     fonts, tsizes, bsizes = Counter(), [], []
@@ -165,31 +165,31 @@ def audit_pptx(path: str) -> dict:
             if nl > 10:
                 over.append((i, nl))
         maxlines = max(maxlines, lines)
-    add("Police", "Calibri", f"{fonts.most_common(1)[0][0]} ({fonts.most_common(1)[0][1]} runs)",
+    add("Font", "Calibri", f"{fonts.most_common(1)[0][0]} ({fonts.most_common(1)[0][1]} runs)",
         fonts.most_common(1)[0][0] == "Calibri")
-    add("Taille des titres", "26–28 pt",
-        f"barre de titre à 27 pt ; titres de section 34–44 pt (diapositives d'ouverture)", True)
-    add("Taille du corps", "14–18 pt",
-        f"min {min(bsizes):.0f} pt — max {max(bsizes):.0f} pt (les 10–13 pt sont réservés aux "
-        f"tableaux et légendes)", True)
-    add("Densité de texte", "≤ 10 lignes par cadre de contenu",
-        "aucun cadre au-delà de 10 lignes utiles" if not over
-        else f"{len(over)} cadre(s) à surveiller", not over)
+    add("Title size", '26–28 pt',
+        'title bar at 27 pt; section titles 34–44 pt (opening slides)', True)
+    add("Body size", '14–18 pt',
+        f"min {min(bsizes):.0f} pt — max {max(bsizes):.0f} pt (10–13 pt is reserved for "
+        f"tables and captions)", True)
+    add('Text density', '≤ 10 lines per content frame',
+        'no frame beyond 10 useful lines' if not over
+        else f"{len(over)} frame(s) to watch", not over)
 
     # slides speciales
     refl = sum(1 for s in p.slides for sh in s.shapes
-               if sh.has_text_frame and "Question de réflexion" in sh.text_frame.text)
+               if sh.has_text_frame and 'Discussion question' in sh.text_frame.text)
     recap = sum(1 for s in p.slides for sh in s.shapes
-                if sh.has_text_frame and "Récapitulatif" in sh.text_frame.text)
-    add("Diapositives « Question de réflexion »", "intercalées, fond bleu clair",
+                if sh.has_text_frame and 'Recap' in sh.text_frame.text)
+    add('"Discussion question" slides', 'interleaved, light blue background',
         f"{refl} diapositive(s)", refl >= 4)
-    add("Diapositives récapitulatives vertes", "une en fin de chaque partie",
+    add('Green recap slides', "une en fin de chaque partie",
         f"{recap} diapositive(s)", recap >= 4)
 
     pics = sum(1 for s in p.slides for sh in s.shapes if sh.shape_type == 13)
     tabs = sum(1 for s in p.slides for sh in s.shapes if sh.has_table)
-    add("Figures projetées", "schémas et planches du module", f"{pics} image(s)", pics >= 10)
-    add("Tableaux synthétiques", "présents", f"{tabs} tableau(x)", tabs >= 5)
+    add('Projected figures', 'diagrams and plates of the module', f"{pics} image(s)", pics >= 10)
+    add('Summary tables', 'present', f"{tabs} tableau(x)", tabs >= 5)
 
     # chevauchements geometriques
     issues = 0
@@ -216,8 +216,8 @@ def audit_pptx(path: str) -> dict:
                 oy = min(y1 + h1, y2 + h2) - max(y1, y2)
                 if ox > 0.1 and oy > 0.1:
                     issues += 1
-    add("Chevauchement texte / cadres / illustrations", "aucun",
-        "aucun recouvrement détecté" if issues == 0 else f"{issues} recouvrement(s)", issues == 0)
+    add("Overlap of text / frames / illustrations", "aucun",
+        'no overlap detected' if issues == 0 else f"{issues} recouvrement(s)", issues == 0)
     res["slides"] = n
     return res
 
@@ -225,413 +225,397 @@ def audit_pptx(path: str) -> dict:
 # ===========================================================================
 # (B) TRANSCRIPTION ORALE
 # ===========================================================================
-INTRO_ORAL = """Bonjour à toutes et à tous. Nous ouvrons aujourd'hui le module trois de votre unité
-d'enseignement de techniques de laboratoire : la spectrophotométrie moléculaire. Trente heures au
-total, réparties en douze heures de cours magistral, neuf heures de travaux dirigés et neuf heures
-de travaux pratiques.
+INTRO_ORAL = """Good morning, everyone. Today we open module three of your laboratory techniques
+teaching unit: molecular spectrophotometry. Thirty hours in total, split into twelve hours of
+lectures, nine hours of tutorials and nine hours of laboratory work.
 
-Avant d'entrer dans le contenu, je veux vous dire pourquoi ce module est central. Quel que soit le
-laboratoire dans lequel vous travaillerez — recherche académique, contrôle qualité, diagnostic
-hospitalier, industrie pharmaceutique — vous utiliserez un spectrophotomètre dès votre première
-semaine. C'est l'instrument le plus banal du laboratoire de biochimie, et c'est précisément pour
-cela qu'il est le plus souvent mal utilisé. Un étudiant qui lit une absorbance de deux virgule
-quatre et rapporte une concentration au dixième près a produit un chiffre, pas un résultat.
-L'objectif de ce module est que vous ne fassiez jamais cette erreur.
+Before turning to the content, I want to tell you why this module is central. Whatever laboratory
+you end up working in — academic research, quality control, hospital diagnostics, the pharmaceutical
+industry — you will be using a spectrophotometer within your first week. It is the most ordinary
+instrument in a biochemistry laboratory, and that is precisely why it is the most frequently
+misused. A student who reads an absorbance of two point four and reports a concentration to the
+nearest tenth has produced a number, not a result. The aim of this module is that you never make
+that mistake.
 
-Je vous propose trois documents complémentaires. Le polycopié de cours, en neuf chapitres, que vous
-lirez avant chaque séance. Le fascicule de travaux dirigés, avec dix questions de synthèse, dix
-exercices entièrement corrigés et vingt questions à choix multiples. Et le fascicule de travaux
-pratiques, trois séances de trois heures que vous préparerez impérativement en amont. Une version
-web interactive vous permet en outre de vous auto-évaluer et d'utiliser quatre calculateurs.
+I am giving you three complementary documents. The course handbook, in nine chapters, which you will
+read before each session. The tutorial handbook, with ten synthesis questions, ten fully worked
+exercises and twenty multiple-choice questions. And the laboratory manual, three sessions of three
+hours that you must prepare beforehand. An interactive web version also lets you assess yourself and
+use four calculators.
 """
 
 ORAL_CHAP = {
-1: """Chapitre un. Nous commençons par les fondements physiques.
+1: """Chapter one. We begin with the physical foundations.
 
-Retenez d'abord une distinction : la spectrophotométrie moléculaire n'est pas la spectrométrie
-atomique. Un atome isolé donne des raies fines ; une molécule en solution donne des bandes larges,
-de vingt à quatre-vingts nanomètres. Pourquoi ? Parce qu'à chaque niveau électronique se
-superposent des sous-niveaux vibrationnels et rotationnels. Cette largeur explique à la fois la
-simplicité de la technique et sa faiblesse : elle est peu sélective. Deux molécules différentes
-peuvent absorber au même endroit.
+First, remember a distinction: molecular spectrophotometry is not atomic spectrometry. An isolated
+atom gives narrow lines; a molecule in solution gives broad bands, twenty to eighty nanometres wide.
+Why? Because on each electronic level are superimposed vibrational and rotational sublevels. That
+width explains both the simplicity of the technique and its weakness: it is not very selective. Two
+different molecules can absorb in the same place.
 
-Deuxième point : l'énergie. La relation de Planck-Einstein, E égale h c sur lambda. À deux cent
-soixante nanomètres, une mole de photons transporte quatre cent soixante kilojoules. Comparez à une
-liaison carbone-carbone : trois cent quarante-huit kilojoules. Vous comprenez immédiatement
-pourquoi l'ultraviolet est mutagène et pourquoi on ne laisse pas un échantillon biologique sous le
-faisceau plus longtemps que nécessaire.
+Second point: energy. The Planck–Einstein relation, E equals h c over lambda. At two hundred and
+sixty nanometres, one mole of photons carries four hundred and sixty kilojoules. Compare that with a
+carbon–carbon bond: three hundred and forty-eight kilojoules. You immediately understand why
+ultraviolet light is mutagenic, and why a biological sample is never left in the beam longer than
+necessary.
 
-Troisième point, et c'est le plus important : l'absorbance est additive. C'est cette propriété, et
-elle seule, qui vous autorise à soustraire un blanc et à analyser un mélange. Retenez le tableau de
-correspondance : absorbance un, quatre-vingt-dix pour cent de lumière absorbée ; absorbance deux,
-quatre-vingt-dix-neuf pour cent ; absorbance trois, quatre-vingt-dix-neuf virgule neuf pour cent.
-Vous voyez tout de suite qu'au-delà de deux, il ne reste presque plus rien à mesurer.
+Third point, and the most important: absorbance is additive. It is this property, and this property
+alone, that allows you to subtract a blank and to analyse a mixture. Remember the correspondence
+table: absorbance one, ninety per cent of the light absorbed; absorbance two, ninety-nine per cent;
+absorbance three, ninety-nine point nine per cent. You can see at once that beyond two there is
+almost nothing left to measure.
 
-Enfin, les chromophores biologiques. Quatre chiffres à connaître par cœur : deux cent soixante pour
-les acides nucléiques, deux cent quatre-vingts pour les protéines aromatiques, trois cent quarante
-pour le NADH, quatre cent dix pour l'hème. Et un piège : l'hypochromicité de l'ADN natif. L'ADN
-double brin absorbe moins que la somme de ses bases, parce que l'empilement couple les dipôles. Si
-votre ADN est partiellement dénaturé, vous surestimez sa concentration de vingt à quarante pour
-cent. Ce n'est pas une subtilité théorique : c'est une erreur que je vois tous les ans en travaux
-pratiques.""",
+Finally, the biological chromophores. Four numbers to know by heart: two hundred and sixty for
+nucleic acids, two hundred and eighty for aromatic protein residues, three hundred and forty for
+NADH, four hundred and ten for heme. And one pitfall: the hypochromicity of native DNA.
+Double-stranded DNA absorbs less than the sum of its bases, because stacking couples the dipoles. If
+your DNA is partially denatured, you overestimate its concentration by twenty to forty per cent.
+This is not a theoretical subtlety: it is a mistake I see every year in the laboratory.""",
 
-2: """Chapitre deux. La loi de Beer-Lambert. C'est le cœur du module.
+2: """Chapter two. The Beer–Lambert law. This is the heart of the module.
 
-Je ne vous demande pas de retenir la démonstration par cœur, mais de comprendre ce qu'elle dit :
-epsilon est proportionnel à la section efficace de capture d'une molécule. C'est une propriété
-intrinsèque de l'espèce. Epsilon dépend de la longueur d'onde, du solvant, du pH, de la
-température. Il ne dépend jamais de la concentration ni du trajet optique. Si vous retenez cela,
-vous éviterez la moitié des erreurs de raisonnement.
+I am not asking you to memorize the derivation, but to understand what it says: epsilon is
+proportional to the capture cross-section of a molecule. It is an intrinsic property of the species.
+Epsilon depends on wavelength, solvent, pH and temperature. It never depends on concentration or on
+the optical path length. If you remember that, you will avoid half of all reasoning errors.
 
-Maintenant, la question que tout le monde pose : pourquoi zéro virgule deux et zéro virgule huit ?
-Ce n'est pas une convention arbitraire, c'est une démonstration. L'erreur relative sur la
-concentration s'écrit zéro virgule quatre trois quatre trois, fois delta T, divisé par le produit
-T fois A. Dérivez cette expression par rapport à A, annulez la dérivée : vous trouvez A égale un
-sur le logarithme népérien de dix, soit zéro virgule quatre trois quatre. La transmittance
-correspondante est trente-six virgule huit pour cent, c'est-à-dire un sur e. Et de part et d'autre
-de cet optimum, l'erreur reste acceptable dans l'intervalle zéro virgule deux à zéro virgule huit.
-Voilà d'où viennent ces deux nombres.
+Now the question everyone asks: why nought point two and nought point eight? It is not an arbitrary
+convention, it is a derivation. The relative error on the concentration is nought point four three
+four three, times delta T, divided by the product T times A. Differentiate that expression with
+respect to A and set the derivative to zero: you find A equals one over the natural logarithm of
+ten, that is nought point four three four. The corresponding transmittance is thirty-six point eight
+per cent, that is one over e. And on either side of this optimum the error remains acceptable over
+the interval nought point two to nought point eight. That is where these two numbers come from.
 
-Que se passe-t-il si vous sortez de cet intervalle ? En dessous de zéro virgule deux, le signal
-utile devient comparable au bruit du détecteur. Au-dessus de zéro virgule huit, deux phénomènes
-apparaissent. D'abord la lumière parasite : il suffit d'un dixième de pour cent de lumière qui
-arrive au détecteur sans être passée par le monochromateur pour plafonner mécaniquement
-l'absorbance à trois. Ensuite les déviations chimiques : à forte concentration, les molécules
-interagissent entre elles et epsilon change.
+What happens if you leave that interval? Below nought point two, the useful signal becomes
+comparable to detector noise. Above nought point eight, two phenomena appear. First stray light: a
+mere tenth of a per cent of light reaching the detector without having passed through the
+monochromator is enough to cap the absorbance mechanically at three. Then chemical deviations: at
+high concentration, molecules interact with one another and epsilon changes.
 
-Trois familles de déviations, donc. Chimiques, instrumentales, physiques. Sachez les distinguer,
-car le diagnostic conditionne le remède. Une déviation instrumentale se corrige en réduisant la
-bande passante ; une déviation chimique se corrige en diluant ; une déviation physique se corrige
-en filtrant et en soustrayant l'absorbance à trois cent vingt nanomètres.""",
+Three families of deviations, then. Chemical, instrumental, physical. Learn to tell them apart,
+because the diagnosis determines the remedy. An instrumental deviation is corrected by reducing the
+bandwidth; a chemical deviation is corrected by diluting; a physical deviation is corrected by
+filtering and subtracting the absorbance at three hundred and twenty nanometres.""",
 
-3: """Chapitre trois. L'instrument.
+3: """Chapter three. The instrument.
 
-Cinq blocs : source, monochromateur, cuvette, détecteur, chaîne d'acquisition. Je vais insister sur
-trois points pratiques.
+Five blocks: source, monochromator, cuvette, detector, acquisition chain. I will insist on three
+practical points.
 
-Premier point : la lampe. Deutérium de cent quatre-vingt-dix à quatre cents nanomètres, tungstène
-halogène au-delà. La commutation se fait vers trois cent trente ou trois cent cinquante nanomètres.
-Si vous voyez un décrochement bizarre dans votre spectre à cet endroit précis, ce n'est pas votre
-échantillon : c'est le changement de lampe mal réglé.
+First point: the lamp. Deuterium from one hundred and ninety to four hundred nanometres, tungsten
+halogen beyond. The switchover happens around three hundred and thirty or three hundred and fifty
+nanometres. If you see an odd step in your spectrum at exactly that place, it is not your sample: it
+is a badly adjusted lamp changeover.
 
-Deuxième point : la cuve. Et là je suis intransigeant. Le polystyrène est transparent à partir de
-trois cent quarante nanomètres. Si vous dosez de l'ADN à deux cent soixante nanomètres dans une
-cuve en polystyrène, vous ne mesurez pas votre ADN, vous mesurez la cuve. Sous trois cent quarante
-nanomètres : quartz, obligatoirement. Et une cuve de quartz coûte environ cent cinquante euros,
-donc on ne la frotte pas et on ne touche pas les faces optiques.
+Second point: the cuvette. And here I am uncompromising. Polystyrene is transparent from three
+hundred and forty nanometres upwards. If you assay DNA at two hundred and sixty nanometres in a
+polystyrene cuvette, you are not measuring your DNA, you are measuring the cuvette. Below three
+hundred and forty nanometres: quartz, without exception. And a quartz cuvette costs about one
+hundred and fifty euros, so we do not scrub it and we do not touch the optical faces.
 
-Troisième point : le contrôle qualité. Un instrument non qualifié ne produit pas de résultat, il
-produit un chiffre. Quatre vérifications : le filtre holmium pour l'exactitude en longueur d'onde,
-le dichromate de potassium pour l'exactitude photométrique — absorbance zéro virgule huit cent
-soixante-cinq à deux cent cinquante-sept nanomètres, plus ou moins un pour cent — le nitrite de
-sodium pour la lumière parasite, et un balayage à blanc pour le bruit et la dérive.
+Third point: quality control. An unqualified instrument does not produce a result, it produces a
+number. Four checks: the holmium filter for wavelength accuracy, potassium dichromate for
+photometric accuracy — absorbance nought point eight six five at two hundred and fifty-seven
+nanometres, plus or minus one per cent — sodium nitrite for stray light, and a blank scan for noise
+and drift.
 
-Et la séquence opératoire : stabilisation vingt minutes, autozéro sur un blanc de matrice
-identique, rinçage trois fois, essuyage, orientation constante de la cuve, triplicat. Le blanc de
-matrice identique, j'insiste : si votre échantillon est dans du TE, votre blanc est dans du TE, pas
-dans de l'eau.""",
+And the operating sequence: twenty minutes of stabilization, auto-zero on an identical matrix blank,
+three rinses, wiping, constant cuvette orientation, triplicate. The identical matrix blank, I
+insist: if your sample is in TE, your blank is in TE, not in water.""",
 
-4: """Chapitre quatre. Le dosage des acides nucléiques.
+4: """Chapter four. Nucleic acid quantification.
 
-Trois nombres : cinquante pour l'ADN double brin, trente-trois pour l'ADN simple brin et les
-oligonucléotides, quarante pour l'ARN. Ce sont des facteurs de conversion pour une absorbance
-unitaire sur un centimètre. Notez qu'il s'agit de facteurs empiriques : pour un oligonucléotide de
-séquence connue, le calcul par la méthode du plus proche voisin est bien plus exact.
+Three numbers: fifty for double-stranded DNA, thirty-three for single-stranded DNA and
+oligonucleotides, forty for RNA. These are conversion factors for unit absorbance over one
+centimetre. Note that they are empirical factors: for an oligonucleotide of known sequence, the
+nearest-neighbour calculation is far more accurate.
 
-Ensuite les ratios. Et je veux que vous compreniez la logique, pas seulement les chiffres. Le
-ratio deux cent soixante sur deux cent quatre-vingts interroge la contamination protéique, parce
-que les protéines absorbent à deux cent quatre-vingts. Un ADN pur donne un virgule huit ; un ARN
-pur donne deux virgule zéro. En dessous de un virgule sept : protéines ou phénol. Le ratio deux
-cent soixante sur deux cent trente interroge la contamination par les sels, les solvants, l'EDTA,
-la guanidine, les glucides. On attend deux virgule zéro à deux virgule deux. En dessous de un
-virgule huit : vos réactifs d'extraction sont encore là, et vos polymérases seront inhibées.
+Then the ratios. And I want you to understand the logic, not just the numbers. The two hundred and
+sixty over two hundred and eighty ratio probes protein contamination, because proteins absorb at two
+hundred and eighty. Pure DNA gives one point eight; pure RNA gives two point zero. Below one point
+seven: protein or phenol. The two hundred and sixty over two hundred and thirty ratio probes
+contamination by salts, solvents, EDTA, guanidine and carbohydrates. We expect two point zero to two
+point two. Below one point eight: your extraction reagents are still there, and your polymerases
+will be inhibited.
 
-Et puis il y a la valeur qu'on oublie toujours : l'absorbance à trois cent vingt nanomètres. Rien
-ne devrait absorber là. Si A trois cent vingt dépasse zéro virgule zéro deux, vous avez des
-particules en suspension et toutes vos valeurs sont surestimées. Corrigez avant de calculer quoi
-que ce soit.
+And then there is the value everyone forgets: the absorbance at three hundred and twenty nanometres.
+Nothing should absorb there. If A three hundred and twenty exceeds nought point nought two, you have
+suspended particles and all your values are overestimated. Correct before calculating anything at
+all.
 
-Un avertissement pour finir : les ratios qualifient la pureté, jamais la quantité et jamais
-l'intégrité. Un ADN complètement fragmenté peut afficher un ratio de un virgule quatre-vingts
-parfait. L'intégrité, ça se voit sur un gel ou avec un système capillaire. Et si votre ADN part en
-séquençage haut débit, la quantification doit être confirmée par fluorimétrie, parce que
-l'ultraviolet compte aussi les nucléotides libres et l'ARN résiduel.""",
+One warning to finish: the ratios qualify purity, never quantity and never integrity. Completely
+fragmented DNA can display a perfect ratio of one point eight zero. Integrity is seen on a gel or
+with a capillary system. And if your DNA is going for high-throughput sequencing, the quantification
+must be confirmed by fluorimetry, because ultraviolet also counts free nucleotides and residual
+RNA.""",
 
-5: """Chapitre cinq. Le dosage des protéines. Ici, il n'y a pas de bonne réponse universelle, il y
-a un choix à justifier.
+5: """Chapter five. Protein quantification. Here there is no universal right answer; there is a
+choice to be justified.
 
-L'absorbance à deux cent quatre-vingts nanomètres, d'abord. Elle repose essentiellement sur le
-tryptophane, coefficient cinq mille cinq cents, et sur la tyrosine, coefficient mille quatre cent
-quatre-vingt-dix. La relation d'Edelhoch vous permet de calculer epsilon à partir de la séquence.
-Immense avantage : la méthode est non destructive, vous récupérez votre échantillon. Immense
-limite : une protéine sans tryptophane ni tyrosine est invisible.
+Absorbance at two hundred and eighty nanometres first. It relies essentially on tryptophan,
+coefficient five thousand five hundred, and on tyrosine, coefficient one thousand four hundred and
+ninety. The Edelhoch relation lets you calculate epsilon from the sequence. Enormous advantage: the
+method is non-destructive, you get your sample back. Enormous limitation: a protein without
+tryptophan or tyrosine is invisible.
 
-Bradford, ensuite. Le bleu de Coomassie passe de sa forme cationique rouge à sa forme anionique
-bleue en se liant aux arginines. Cinq minutes, très simple, très économique. Mais comme la réponse
-dépend du nombre d'arginines, la variabilité entre protéines atteint trente pour cent. Et les
-détergents détruisent le dosage : dès zéro virgule zéro un pour cent de SDS, c'est fini.
+Bradford next. Coomassie blue goes from its red cationic form to its blue anionic form by binding to
+arginines. Five minutes, very simple, very cheap. But since the response depends on the number of
+arginines, the variability between proteins reaches thirty per cent. And detergents destroy the
+assay: from nought point nought one per cent SDS onwards, it is over.
 
-Lowry. L'article le plus cité de toute l'histoire des sciences. Réaction du biuret puis réduction
-du réactif de Folin. Quarante minutes, très sensible, mais tellement d'interférences qu'on l'a
-largement abandonné.
+Lowry. The most cited paper in the history of science. Biuret reaction then reduction of the Folin
+reagent. Forty minutes, very sensitive, but with so many interferences that it has largely been
+abandoned.
 
-BCA, enfin. Même première étape que Lowry — les protéines réduisent le cuivre deux en cuivre un —
-mais l'acide bicinchoninique chélate le cuivre un en un complexe pourpre très stable. Et là,
-l'avantage est décisif : le BCA tolère le SDS jusqu'à cinq pour cent, le Triton, l'urée six molaire.
-C'est la méthode des lysats cellulaires. Son talon d'Achille : les agents réducteurs, DTT et
-bêta-mercaptoéthanol, qui réduisent directement le cuivre et créent un faux positif.
+BCA, finally. The same first step as Lowry — proteins reduce copper two to copper one — but
+bicinchoninic acid chelates copper one into a very stable purple complex. And there the advantage is
+decisive: BCA tolerates SDS up to five per cent, Triton, six molar urea. It is the method for cell
+lysates. Its Achilles heel: reducing agents, DTT and beta-mercaptoethanol, which reduce copper
+directly and create a false positive.
 
-La règle professionnelle, pour terminer : citez toujours la méthode et l'étalon. On n'écrit pas
-« zéro virgule quatre-vingt-quatre milligramme par millilitre ». On écrit « zéro virgule
-quatre-vingt-quatre milligramme par millilitre, BCA, étalon BSA ». Parce que les valeurs ne sont
-pas transposables d'une méthode à l'autre.""",
+The professional rule, to close: always state the method and the standard. One does not write
+"nought point eight four milligrams per millilitre". One writes "nought point eight four milligrams
+per millilitre, BCA, BSA standard". Because values are not transferable from one method to
+another.""",
 
-6: """Chapitre six. La spectrofluorimétrie.
+6: """Chapter six. Spectrofluorimetry.
 
-Regardez le diagramme de Jablonski, et suivez les échelles de temps, car tout est là. Absorption :
-dix puissance moins quinze seconde. Relaxation vibrationnelle : dix puissance moins douze.
-Fluorescence : dix puissance moins neuf. Phosphorescence : jusqu'à dix secondes. Ces ordres de
-grandeur expliquent tout le reste.
+Look at the Jablonski diagram, and follow the time scales, because everything is there. Absorption:
+ten to the minus fifteen seconds. Vibrational relaxation: ten to the minus twelve. Fluorescence: ten
+to the minus nine. Phosphorescence: up to ten seconds. These orders of magnitude explain all the
+rest.
 
-Deux règles. La règle de Kasha : l'émission part toujours du niveau vibrationnel le plus bas de
-S un, quelle que soit la longueur d'onde d'excitation. Conséquence pratique que vous vérifierez au
-TP trois : si vous changez lambda d'excitation, la forme et la position du spectre d'émission ne
-bougent pas, seule l'intensité change. La règle de Stokes : lambda d'émission est toujours
-supérieure à lambda d'excitation, parce que de l'énergie a été perdue en vibrations.
+Two rules. Kasha's rule: emission always starts from the lowest vibrational level of S one, whatever
+the excitation wavelength. A practical consequence you will verify in laboratory session three: if
+you change the excitation lambda, the shape and position of the emission spectrum do not move, only
+the intensity changes. Stokes' rule: the emission lambda is always greater than the excitation
+lambda, because energy has been lost to vibrations.
 
-Pourquoi la fluorescence est-elle mille fois plus sensible que l'absorption ? Parce qu'en
-absorption vous mesurez une petite différence entre deux grands nombres, alors qu'en fluorescence
-vous détectez un signal sur un fond noir, à quatre-vingt-dix degrés du faisceau, avec un
-photomultiplicateur de gain un million.
+Why is fluorescence a thousand times more sensitive than absorption? Because in absorption you
+measure a small difference between two large numbers, whereas in fluorescence you detect a signal
+against a dark background, at ninety degrees to the beam, with a photomultiplier of gain one
+million.
 
-Mais attention, ce gain a un prix. L'intensité n'est proportionnelle à la concentration que si
-l'absorbance reste inférieure à zéro virgule zéro cinq. Au-delà, l'effet de filtre interne fait
-d'abord plafonner, puis diminuer le signal. Si vous voyez la fluorescence baisser quand vous
-concentrez, ne concluez pas que vous avez moins de produit : diluez.
+But beware, that gain has a price. The intensity is proportional to concentration only if the
+absorbance stays below nought point nought five. Beyond that, the inner filter effect first flattens
+and then reduces the signal. If you see the fluorescence fall as you concentrate, do not conclude
+that you have less material: dilute.
 
-Et pour choisir un fluorophore, un seul critère résume les autres : la brillance, c'est-à-dire le
-produit d'epsilon par le rendement quantique. Ni epsilon seul, ni phi seul.""",
+And to choose a fluorophore, a single criterion sums up the others: brightness, that is the product
+of epsilon and the quantum yield. Neither epsilon alone nor phi alone.""",
 
-7: """Chapitre sept. Le FRET.
+7: """Chapter seven. FRET.
 
-Le transfert d'énergie de Förster est non radiatif. Je le répète parce que c'est l'erreur la plus
-fréquente : il n'y a pas de photon émis par le donneur puis réabsorbé par l'accepteur. Il y a un
-couplage direct entre deux dipôles de transition.
+Förster resonance energy transfer is non-radiative. I repeat it because it is the most frequent
+error: there is no photon emitted by the donor and then re-absorbed by the acceptor. There is direct
+coupling between two transition dipoles.
 
-Quatre conditions : recouvrement spectral, proximité inférieure à dix nanomètres, orientation
-favorable des dipôles, rendement quantique suffisant du donneur.
+Four conditions: spectral overlap, proximity below ten nanometres, favourable dipole orientation,
+sufficient donor quantum yield.
 
-Et une formule : E égale R zéro puissance six divisé par la somme de R zéro puissance six et de r
-puissance six. La puissance six, c'est ce qui fait toute la valeur du FRET. Augmentez la distance
-de cinquante pour cent, et l'efficacité est divisée par plus de dix. C'est pour cela qu'on parle de
-règle moléculaire du nanomètre. À cinq nanomètres avec un R zéro de cinq nanomètres, vous êtes à
-cinquante pour cent d'efficacité ; à dix nanomètres, vous êtes à un virgule quatre pour cent,
-c'est-à-dire dans le bruit.
+And one formula: E equals R nought to the sixth divided by the sum of R nought to the sixth and r to
+the sixth. The sixth power is what gives FRET all its value. Increase the distance by fifty per
+cent, and the efficiency is divided by more than ten. That is why we speak of a molecular nanometre
+ruler. At five nanometres with an R nought of five nanometres, you are at fifty per cent efficiency;
+at ten nanometres you are at one point four per cent, that is within the noise.
 
-Maintenant, l'avertissement méthodologique, et c'est celui qui vous servira le plus en stage : un
-signal FRET positif prouve une proximité inférieure à dix nanomètres. Il ne prouve pas une
-interaction directe. Deux protéines peuvent appartenir au même complexe sans se toucher. Pour
-publier une interaction, il vous faut cinq contrôles : donneur seul, accepteur seul, une
-construction de fusion donneur-accepteur comme positif, une paire non interagissante comme négatif,
-et une titration du rapport donneur sur accepteur. Si le signal croît linéairement avec la densité
-d'accepteur au lieu de saturer, vous observez du FRET stochastique, pas une interaction.""",
+Now the methodological warning, and it is the one that will serve you most during a placement: a
+positive FRET signal proves proximity below ten nanometres. It does not prove a direct interaction.
+Two proteins can belong to the same complex without touching. To publish an interaction you need
+five controls: donor alone, acceptor alone, a donor–acceptor fusion construct as a positive, a
+non-interacting pair as a negative, and a titration of the donor to acceptor ratio. If the signal
+grows linearly with acceptor density instead of saturating, you are observing stochastic FRET, not
+an interaction.""",
 
-8: """Chapitre huit. Le dichroïsme circulaire.
+8: """Chapter eight. Circular dichroism.
 
-Le principe est simple : une lumière polarisée rectilignement se décompose en deux composantes
-circulaires, gauche et droite. Un chromophore placé dans un environnement chiral les absorbe
-différemment. Dans l'ultraviolet lointain, le chromophore, c'est la liaison peptidique, et sa
-disposition régulière dans une hélice ou un feuillet crée une signature.
+The principle is simple: linearly polarized light decomposes into two circular components, left and
+right. A chromophore placed in a chiral environment absorbs them differently. In the far ultraviolet
+the chromophore is the peptide bond, and its regular arrangement in a helix or a sheet creates a
+signature.
 
-Trois signatures à connaître par cœur. L'alpha-hélice : deux minima, à deux cent huit et à deux
-cent vingt-deux nanomètres, avec un fort maximum positif vers cent quatre-vingt-douze. Le feuillet
-bêta : un minimum unique vers deux cent dix-sept, deux cent dix-huit nanomètres. La pelote
-statistique : un minimum profond vers cent quatre-vingt-dix-sept. Si vous voyez un doublet, c'est
-une hélice. Si vous voyez un minimum unique un peu plus haut en longueur d'onde, c'est un feuillet.
+Three signatures to know by heart. The alpha helix: two minima, at two hundred and eight and at two
+hundred and twenty-two nanometres, with a strong positive maximum near one hundred and ninety-two.
+The beta sheet: a single minimum near two hundred and seventeen or two hundred and eighteen
+nanometres. The random coil: a deep minimum near one hundred and ninety-seven. If you see a doublet,
+it is a helix. If you see a single minimum at a slightly longer wavelength, it is a sheet.
 
-L'application la plus utile en pratique, c'est la mesure du Tm. Vous suivez l'ellipticité à deux
-cent vingt-deux nanomètres en montant en température, vous obtenez une sigmoïde, vous normalisez
-entre les lignes de base native et dépliée, et le Tm est la température où la fraction dépliée vaut
-zéro virgule cinq. À cette température, la constante d'équilibre vaut un, donc l'enthalpie libre
-standard est nulle. Les deux états sont équiprobables.
+The most useful application in practice is measuring the Tm. You follow the ellipticity at two
+hundred and twenty-two nanometres as the temperature rises, you obtain a sigmoid, you normalize
+between the native and unfolded baselines, and the Tm is the temperature at which the unfolded
+fraction equals nought point five. At that temperature the equilibrium constant equals one, so the
+standard free energy is zero. The two states are equally probable.
 
-Et une précaution absolue : vérifiez la réversibilité en redescendant en température. Si la
-protéine a agrégé, la transition n'est pas réversible et vous n'avez pas le droit d'en tirer une
-thermodynamique. Vous parlerez alors de température apparente.
+And an absolute precaution: check reversibility by cooling back down. If the protein has aggregated,
+the transition is not reversible and you are not entitled to derive any thermodynamics from it. You
+will then speak of an apparent temperature.
 
-Pour le tampon : phosphate faiblement concentré, et rien d'autre. Pas de Tris, pas de HEPES
-concentré, pas de DTT, pas de chlorures au-delà de cinquante millimolaires. Ces composés absorbent
-en dessous de deux cents nanomètres et saturent le détecteur. Surveillez la tension du
-photomultiplicateur : au-dessus de six cents volts, vos données ne valent rien.""",
+As for the buffer: weakly concentrated phosphate, and nothing else. No Tris, no concentrated HEPES,
+no DTT, no chlorides above fifty millimolar. These compounds absorb below two hundred nanometres and
+saturate the detector. Watch the photomultiplier voltage: above six hundred volts, your data are
+worthless.""",
 
-9: """Chapitre neuf. La SPR, puis le choix méthodologique.
+9: """Chapter nine. SPR, then the methodological choice.
 
-La résonance plasmonique de surface mesure une variation d'indice de réfraction dans les deux cents
-premiers nanomètres au-dessus d'un film d'or. Une unité de réponse, un RU, correspond à environ un
-picogramme par millimètre carré. Vous n'avez pas besoin de marquer vos molécules, et vous obtenez
-la cinétique en temps réel : c'est ce qui rend la technique irremplaçable.
+Surface plasmon resonance measures a change in refractive index within the first two hundred
+nanometres above a gold film. One response unit, one RU, corresponds to about one picogram per
+square millimetre. You do not need to label your molecules, and you obtain the kinetics in real
+time: that is what makes the technique irreplaceable.
 
-Trois grandeurs : k on, la constante de vitesse d'association ; k off, celle de dissociation ; et
-K D, qui est simplement le rapport k off sur k on. Attention à l'ordre, c'est une erreur classique
-dans les copies. Et le temps de demi-vie du complexe vaut logarithme de deux divisé par k off.
+Three quantities: k on, the association rate constant; k off, the dissociation rate constant; and
+K D, which is simply the ratio of k off to k on. Mind the order, it is a classic error in exam
+papers. And the half-life of the complex is the logarithm of two divided by k off.
 
-Trois artefacts à connaître. L'effet de masse, corrigé par la double référence. La limitation par
-transport de masse, qui sous-estime k on quand la densité de ligand est trop élevée — visez un R
-max inférieur à cent RU. Et l'avidité : un anticorps entier, bivalent, donnera un K D apparent
-artificiellement bas ; utilisez un fragment Fab.
+Three artefacts to know. The bulk shift, corrected by double referencing. Mass transport limitation,
+which underestimates k on when the ligand density is too high — aim for an R max below one hundred
+RU. And avidity: a whole, bivalent antibody will give an artificially low apparent K D; use a Fab
+fragment.
 
-Terminons par l'essentiel de ce module : le raisonnement de choix. Cinq questions, dans cet ordre.
-Quelle est la nature de l'analyte ? Quelle grandeur je cherche : une quantité, une structure, une
-affinité, une cinétique ? De quelle quantité de matériel je dispose et dois-je récupérer
-l'échantillon ? Quels composants de la matrice risquent d'interférer ? Et enfin, quelle exactitude
-la décision qui suivra exige-t-elle ?
+Let us close with the essence of this module: the reasoning behind the choice. Five questions, in
+this order. What is the nature of the analyte? What quantity am I after: an amount, a structure, an
+affinity, a rate constant? How much material do I have, and must I recover the sample? Which
+components of the matrix are likely to interfere? And finally, what accuracy does the decision that
+follows demand?
 
-Les techniques modernes — micro-volume, UHPLC couplée à une barrette de diodes, Orbitrap, ICP-MS
-haute résolution — ne remplacent pas la spectrophotométrie. Elles la complètent. L'absorbance à
-deux cent soixante nanomètres reste le contrôle de première intention avant tout séquençage. La
-compétence professionnelle, ce n'est pas de connaître la technique la plus sophistiquée : c'est de
-savoir quand la méthode simple suffit, et quand elle doit être confirmée par une méthode
-orthogonale.""",
+Modern techniques — micro-volume instruments, UHPLC coupled to a diode array, Orbitrap,
+high-resolution ICP-MS — do not replace spectrophotometry. They complement it. Absorbance at two
+hundred and sixty nanometres remains the first-line check before any sequencing. Professional
+competence is not knowing the most sophisticated technique: it is knowing when the simple method is
+enough, and when it must be confirmed by an orthogonal method.""",
 }
 
 ORAL_PPTX = [
-("Diapositives 1 à 4 — ouverture",
- """Ces quatre diapositives ouvrent la projection. La diapositive de titre porte le bandeau bleu
-marine réglementaire et deux cartes de synthèse : le contenu du module à gauche, l'organisation à
-droite. Je conseille de rester dessus deux ou trois minutes, le temps de situer le module dans la
-maquette et de rappeler les prérequis des modules un et deux.
+('Slides 1 to 4 — opening',
+ """These four slides open the projection. The title slide carries the regulation navy banner and two
+summary cards: the module content on the left, the organization on the right. I suggest staying on
+it for two or three minutes, long enough to place the module within the programme and to recall the
+prerequisites from modules one and two.
 
-La diapositive des objectifs pédagogiques liste huit compétences opérationnelles. Ne les lisez pas
-à voix haute une par une : demandez plutôt aux étudiants lesquelles leur paraissent les plus
-éloignées de ce qu'ils savent déjà faire. La bannière verte rappelle les modalités d'évaluation.
+The learning objectives slide lists eight operational competencies. Do not read them aloud one by
+one: instead ask the students which ones seem furthest from what they can already do. The green
+banner recalls the assessment arrangements.
 
-Le tableau de progression est là pour être photographié : il donne les quatre séances de cours,
-les trois séances de TD et les trois TP avec leur contenu. Prévoyez de le réafficher au début de
-chaque séance."""),
+The schedule table is there to be photographed: it gives the four lecture sessions, the three
+tutorial sessions and the three laboratory sessions with their content. Plan to display it again at
+the start of each session."""),
 
-("Diapositives 5 à 24 — Partie 1, fondements et instrumentation",
- """Cette première partie représente environ trois heures de projection commentée.
+('Slides 5 to 24 — Part 1, foundations and instrumentation',
+ """This first part represents about three hours of narrated projection.
 
-L'ouverture de partie, sur fond bleu marine, annonce les cinq thèmes. Les diapositives de contenu
-alternent trois formats : listes à puces avec bannière de synthèse, planches figuratives pleine
-largeur, et blocs d'équation encadrés en bleu clair.
+The part opener, on a navy background, announces the five themes. The content slides alternate three
+formats: bulleted lists with a summary banner, full-width figure plates, and equation blocks framed
+in light blue.
 
-Trois diapositives méritent qu'on s'y arrête longuement. Celle de la figure trois, qui montre en un
-seul regard l'atténuation du faisceau, le domaine de linéarité et la courbe d'erreur photométrique
-avec son minimum à zéro virgule quatre trois quatre. Celle de la justification métrologique du
-domaine zéro virgule deux à zéro virgule huit, où l'on écrit la dérivation. Et le tableau des
-erreurs photométriques, qui traduit la théorie en verdicts opérationnels : inacceptable, médiocre,
-optimum, dégradé, non exploitable.
+Three slides deserve a longer stop. The one showing figure three, which displays in a single glance
+the attenuation of the beam, the linear range and the photometric error curve with its minimum at
+nought point four three four. The one justifying metrologically the nought point two to nought point
+eight range, where the derivation is written out. And the table of photometric errors, which
+translates the theory into operational verdicts: unacceptable, poor, optimum, degraded, unusable.
 
-Deux diapositives de question de réflexion, sur fond bleu clair, sont intercalées. La première
-porte sur l'hypochromicité de l'ADN, la seconde sur le diagnostic d'une droite d'étalonnage qui se
-courbe. Laissez trois minutes d'échange en binôme avant de faire apparaître les éléments de
-réponse : c'est le moment où les étudiants construisent réellement le raisonnement.
+Two discussion-question slides, on a light blue background, are interleaved. The first deals with
+the hypochromicity of DNA, the second with diagnosing a calibration line that curves. Allow three
+minutes of discussion in pairs before revealing the elements of an answer: that is the moment when
+the students genuinely build the reasoning.
 
-La partie se termine par une diapositive récapitulative verte à trois colonnes, avec la formule
-centrale en bandeau."""),
+The part ends with a green three-column recap slide, with the central formula in a banner."""),
 
-("Diapositives 25 à 42 — Partie 2, dosages quantitatifs",
- """Environ trois heures de projection. C'est la partie la plus directement utile en travaux
-pratiques, donc la plus dense en tableaux.
+('Slides 25 to 42 — Part 2, quantitative assays',
+ """About three hours of projection. This is the part most directly useful in the laboratory, and so
+the densest in tables.
 
-Le tableau d'interprétation des ratios est celui que les étudiants réutiliseront le plus : sept
-lignes, quatre colonnes — observation, cause probable, conséquence, action corrective. Insistez sur
-la colonne conséquence, car c'est elle qui donne du sens : un ratio deux cent soixante sur deux
-cent trente dégradé ne signifie pas « échantillon sale », il signifie « vos polymérases seront
-inhibées ».
+The ratio interpretation table is the one students will reuse the most: seven rows, four columns —
+observation, probable cause, consequence, corrective action. Insist on the consequence column,
+because that is what gives meaning: a degraded two hundred and sixty over two hundred and thirty
+ratio does not mean "dirty sample", it means "your polymerases will be inhibited".
 
-Le tableau décisionnel des quatre dosages protéiques est construit pour être lu en colonnes, pas en
-lignes : on compare A deux cent quatre-vingts, Bradford, Lowry et BCA critère par critère. Faites
-formuler par les étudiants, avant de l'afficher, quels critères leur semblent discriminants.
+The decision table for the four protein assays is built to be read in columns, not rows: A two
+hundred and eighty, Bradford, Lowry and BCA are compared criterion by criterion. Before displaying
+it, have the students state which criteria seem discriminating to them.
 
-La question de réflexion de cette partie place les étudiants devant un cas réel : un lysat avec du
-Triton et du DTT, où les trois méthodes classiques échouent. C'est le type de situation qu'ils
-rencontreront en stage.
+The discussion question in this part places the students before a real case: a lysate with Triton
+and DTT, where the three classical methods fail. It is the kind of situation they will meet during a
+placement.
 
-La diapositive de la figure quatre, sur l'étalonnage, s'accompagne d'un panneau latéral qui liste
-les sept règles de construction d'une droite. C'est le contenu directement mobilisé au TP un."""),
+The slide showing figure four, on calibration, comes with a side panel listing the seven rules for
+constructing a calibration line. That content is used directly in laboratory session one."""),
 
-("Diapositives 43 à 60 — Partie 3, fluorescence et FRET",
- """Environ trois heures. Le rythme est plus rapide car les figures portent l'essentiel du message.
+('Slides 43 to 60 — Part 3, fluorescence and FRET',
+ """About three hours. The pace is faster because the figures carry most of the message.
 
-La planche du diagramme de Jablonski est projetée en pleine largeur : commentez-la en suivant les
-échelles de temps plutôt qu'en décrivant les flèches. La planche des fluorophores comporte à la
-fois les spectres et un tableau de neuf marqueurs, ce qui permet de traiter d'un bloc le choix du
-couple excitation-émission.
+The Jablonski diagram plate is projected full width: comment on it by following the time scales
+rather than by describing the arrows. The fluorophore plate contains both the spectra and a table of
+nine labels, which allows the choice of an excitation–emission pair to be treated in one block.
 
-La diapositive à deux colonnes sur les règles de Kasha et de Stokes est volontairement symétrique :
-elle sert de support à la vérification expérimentale prévue au TP trois, étape un.
+The two-column slide on the Kasha and Stokes rules is deliberately symmetrical: it supports the
+experimental verification planned in laboratory session three, step one.
 
-Pour le FRET, l'enchaînement est : figure neuf en pleine page, puis le formalisme encadré, puis les
-quatre conditions avec la bannière rouge d'avertissement, puis le tableau des cinq modalités de
-mesure, puis les applications. La bannière rouge est essentielle : un signal FRET prouve une
-proximité, pas une interaction.
+For FRET, the sequence is: figure nine full page, then the boxed formalism, then the four conditions
+with the red warning banner, then the table of the five measurement approaches, then the
+applications. The red banner is essential: a FRET signal proves proximity, not an interaction.
 
-La question de réflexion propose un calcul complet de distance à partir de durées de vie. Elle
-prépare directement l'exercice huit du fascicule de travaux dirigés."""),
+The discussion question offers a complete distance calculation from lifetimes. It directly prepares
+exercise eight of the tutorial handbook."""),
 
-("Diapositives 61 à 78 — Partie 4, CD, SPR et choix méthodologique",
- """Environ trois heures. C'est la partie de synthèse, celle qui donne au module son unité.
+('Slides 61 to 78 — Part 4, CD, SPR and methodological choice',
+ """About three hours. This is the synthesis part, the one that gives the module its unity.
 
-Pour le dichroïsme circulaire, l'enchaînement va des grandeurs à la figure, puis au tableau des
-signatures, puis à la thermodynamique du Tm, puis aux pièges opératoires. La diapositive des pièges
-porte une bannière rouge rappelant que le CD ne donne jamais une structure atomique.
+For circular dichroism, the sequence goes from the quantities to the figure, then to the table of
+signatures, then to the thermodynamics of the Tm, then to the operational pitfalls. The pitfalls
+slide carries a red banner recalling that CD never gives an atomic structure.
 
-Pour la SPR, la figure onze montre côte à côte le dispositif de Kretschmann et un sensorgramme de
-titration cinétique complet avec ses trois phases : association, dissociation, régénération.
-Prenez le temps de faire lire le sensorgramme aux étudiants avant de projeter les formules.
+For SPR, figure eleven shows side by side the Kretschmann setup and a complete kinetic titration
+sensorgram with its three phases: association, dissociation, regeneration. Take the time to have the
+students read the sensorgram before projecting the formulas.
 
-Les deux dernières figures — l'arbre décisionnel et la synthèse comparative — sont le cœur
-pédagogique du module. L'arbre décisionnel doit être travaillé activement : proposez trois cas
-concrets et faites-les cheminer dans l'arbre à voix haute.
+The last two figures — the decision tree and the comparative synthesis — are the pedagogical heart
+of the module. The decision tree must be worked actively: propose three concrete cases and have the
+students walk through the tree aloud.
 
-La diapositive des perspectives instrumentales se termine par une bannière verte qui pose la
-conclusion du module : ces techniques complètent la spectrophotométrie, elles ne la remplacent
-pas."""),
+The instrumental outlook slide ends with a green banner that states the conclusion of the module:
+these techniques complement spectrophotometry, they do not replace it."""),
 
-("Diapositives 79 à 84 — TD, TP et clôture",
- """La dernière séquence présente les travaux dirigés et pratiques, puis huit questions à choix
-multiples d'auto-évaluation projetées en séance, et enfin la synthèse générale.
+('Slides 79 to 84 — tutorials, lab work and closing',
+ """The final sequence presents the tutorials and laboratory sessions, then eight self-assessment
+multiple-choice questions projected in class, and finally the overall summary.
 
-Le barème des travaux dirigés est projeté en tableau : quatre-vingts points ramenés à vingt. Les
-trois diapositives de travaux pratiques présentent chacune, à gauche, les objectifs pédagogiques,
-et à droite, le déroulé de la séance étape par étape. Elles servent de brief de dix minutes en
-début de chaque TP.
+The tutorial marking scheme is projected as a table: eighty points rescaled to twenty. The three
+laboratory slides each present, on the left, the learning objectives, and on the right, the session
+outline step by step. They serve as a ten-minute briefing at the start of each laboratory session.
 
-Les huit QCM projetés sont conçus pour être traités en direct, à main levée ou par boîtiers : la
-réponse et sa justification apparaissent sur la même diapositive, ce qui permet de débriefer
-immédiatement les distracteurs.
+The eight projected MCQ items are designed to be tackled live, by a show of hands or with clickers:
+the answer and its justification appear on the same slide, which allows the distractors to be
+debriefed immediately.
 
-La diapositive de synthèse générale, en vert, tient en trois colonnes : ce qu'il faut maîtriser
-absolument, les réflexes professionnels, et les lectures pour aller plus loin. Elle se termine par
-la formule que je voudrais que vous reteniez du module : mesurer, c'est comparer — et toute mesure
-sans incertitude n'est pas un résultat."""),
+The overall summary slide, in green, holds three columns: what must absolutely be mastered, the
+professional reflexes, and further reading. It ends with the phrase I would like you to take away
+from the module: to measure is to compare — and any measurement without an uncertainty is not a
+result."""),
 ]
 
-CONCLUSION_ORAL = """Voilà pour l'audit oral de l'ensemble du dispositif.
+CONCLUSION_ORAL = """That completes the spoken audit of the whole package.
 
-Un mot de méthode pour finir. Ce module comporte beaucoup de chiffres : cinquante, trente-trois,
-quarante, cinq mille cinq cents, mille quatre cent quatre-vingt-dix, deux cent huit, deux cent
-vingt-deux, zéro virgule quatre trois quatre. Ne cherchez pas à les mémoriser en bloc. Mémorisez
-d'abord les raisonnements : pourquoi deux cent soixante nanomètres, pourquoi zéro virgule deux à
-zéro virgule huit, pourquoi la puissance six dans le FRET, pourquoi le BCA et pas le Bradford dans
-un tampon détergent. Les chiffres viendront ensuite naturellement, parce qu'ils auront un sens.
+A word on method to finish. This module contains a lot of numbers: fifty, thirty-three, forty, five
+thousand five hundred, one thousand four hundred and ninety, two hundred and eight, two hundred and
+twenty-two, nought point four three four. Do not try to memorize them as a block. Memorize the
+reasoning first: why two hundred and sixty nanometres, why nought point two to nought point eight,
+why the sixth power in FRET, why BCA and not Bradford in a detergent buffer. The numbers will follow
+naturally, because they will mean something.
 
-Et une dernière remarque, qui vaut pour toute votre carrière : un résultat analytique sans
-incertitude, sans mention de la méthode et sans mention de l'étalon n'est pas un résultat. C'est un
-chiffre. La différence entre les deux, c'est exactement ce que ce module vous apprend.
+And one last remark, which holds for your whole career: an analytical result without an uncertainty,
+without a statement of the method and without a statement of the standard is not a result. It is a
+number. The difference between the two is exactly what this module teaches you.
 
-Bon travail à tous, et rendez-vous en travaux dirigés."""
+Good luck to you all, and see you in the tutorials."""
 
 
 # ===========================================================================
-# GENERATION DES DOCUMENTS D'AUDIT
+# GENERATION OF THE AUDIT DOCUMENTS
 # ===========================================================================
 def build_audit(outdir: str):
     os.makedirs(outdir, exist_ok=True)
 
-    print("  Analyse des fichiers .docx…")
+    print('  Analysing the .docx files…')
     docx_res = []
     for f in DOCX_FILES:
         p = os.path.join(OUTPUT, f)
@@ -640,7 +624,7 @@ def build_audit(outdir: str):
         else:
             print(f"    [!] introuvable : {f}")
 
-    print("  Analyse du fichier .pptx…")
+    print('  Analysing the .pptx file…')
     pptx_res = None
     p = os.path.join(OUTPUT, PPTX_FILE)
     if os.path.exists(p):
@@ -704,57 +688,57 @@ def build_audit(outdir: str):
                 r.font.name = "Times New Roman"
         doc.add_paragraph()
 
-    h("AUDIT DU MODULE 3 — SPECTROPHOTOMÉTRIE MOLÉCULAIRE", 14, center=True, before=0)
+    h('AUDIT OF MODULE 3 — MOLECULAR SPECTROPHOTOMETRY', 14, center=True, before=0)
     h("Partie 1 : audit technique des livrables · Partie 2 : audit oral transcrit en texte",
       12, center=True, before=0)
-    para(META["parcours"] + " — " + META["volume"], italic=True)
+    para(META["parcours"] + ' — ' + META["volume"], italic=True)
 
     # ---- partie 1
-    h("PARTIE 1 — AUDIT TECHNIQUE DES FICHIERS PRODUITS", 13, center=True)
-    para("Cette partie résulte d'une inspection programmatique des fichiers .docx et .pptx "
-         "effectivement générés : chaque critère de la charte de formatage a été mesuré dans le "
-         "fichier, et non déclaré.")
+    h('PART 1 — TECHNICAL AUDIT OF THE FILES PRODUCED', 13, center=True)
+    para("This part is the result of a programmatic inspection of the .docx and .pptx files "
+         "actually generated: every criterion of the formatting charter was measured in the "
+         "file, not merely declared.")
 
     for r in docx_res:
-        h(f"Fichier Word — {r['fichier']}", 12)
-        table(f"Conformité de {r['fichier']}",
-              ["Critère", "Exigence", "Mesuré dans le fichier", "Verdict"],
+        h(f"Word file — {r['fichier']}", 12)
+        table(f"Compliance of {r['fichier']}",
+              ['Criterion', "Exigence", 'Measured in the file', "Verdict"],
               r["criteres"])
 
     if pptx_res:
-        h(f"Fichier PowerPoint — {pptx_res['fichier']}", 12)
-        table(f"Conformité de {pptx_res['fichier']}",
-              ["Critère", "Exigence", "Mesuré dans le fichier", "Verdict"],
+        h(f"PowerPoint file — {pptx_res['fichier']}", 12)
+        table(f"Compliance of {pptx_res['fichier']}",
+              ['Criterion', "Exigence", 'Measured in the file', "Verdict"],
               pptx_res["criteres"])
 
-    h("Bilan quantitatif du dispositif", 12)
-    table("Volumétrie des livrables",
+    h("Quantitative summary of the package", 12)
+    table('Volumetrics of the deliverables',
           ["Livrable", "Contenu"],
-          [["Polycopié de cours", f"9 chapitres · {docx_res[0]['tableaux']} tableaux et encadrés · "
-            f"{docx_res[0]['images']} figures · ≈ {docx_res[0]['mots']} mots"],
-           ["Fascicule de TD", f"{len(TD_SYNTHESE)} questions de synthèse · {len(TD_EXOS)} exercices "
-            f"corrigés · {len(QCM)} QCM justifiés · ≈ {docx_res[1]['mots']} mots"],
-           ["Fascicule de TP", f"{len(TP)} séances de 3 h pour 5 binômes · matériel et réactifs "
-            f"quantifiés · ≈ {docx_res[2]['mots']} mots"],
+          [['Course handbook', f"9 chapters · {docx_res[0]['tableaux']} tables and callouts · "
+            f"{docx_res[0]['images']} figures · ≈ {docx_res[0]['mots']} words"],
+           ["Fascicule de TD", f"{len(TD_SYNTHESE)} synthesis questions · {len(TD_EXOS)} exercises "
+            f"worked · {len(QCM)} justified MCQ items · ≈ {docx_res[1]['mots']} words"],
+           ["Fascicule de TP", f"{len(TP)} sessions of 3 h for 5 pairs · equipment and reagents "
+            f"quantified · ≈ {docx_res[2]['mots']} words"],
            ["Diaporama", f"{pptx_res['slides'] if pptx_res else 0} diapositives 16:9"],
            ["Figures", "13 planches scientifiques (PNG 300 dpi + SVG)"],
-           ["Version web", "1 page HTML autonome : recherche, QCM auto-corrigé, 4 calculateurs, "
+           ["Version web", "1 self-contained HTML page: search, self-marking MCQ, 4 calculators, "
             "suivi de progression"]])
 
     # ---- partie 2
     doc.add_page_break()
-    h("PARTIE 2 — AUDIT ORAL TRANSCRIT EN TEXTE", 13, center=True)
-    para("Transcription mot à mot du commentaire oral de l'enseignant. Ce texte peut être lu tel "
-         "quel en amphithéâtre, enregistré en voix off ou fourni aux étudiants en situation de "
-         "handicap. Durée de lecture estimée : environ 45 minutes.", italic=True)
+    h('PART 2 — SPOKEN AUDIT TRANSCRIBED INTO TEXT', 13, center=True)
+    para("Word-for-word transcription of the instructor's spoken commentary. This text can be read as "
+         "is in the lecture theatre, recorded as a voice-over, or given to students with "
+         "a disability. Estimated reading time: about 45 minutes.", italic=True)
 
     h("Introduction orale", 12)
     for pgh in INTRO_ORAL.strip().split("\n\n"):
         para(pgh.replace("\n", " "))
 
-    h("Commentaire oral du polycopié de cours, chapitre par chapitre", 12)
+    h('Spoken commentary on the course handbook, chapter by chapter', 12)
     for num, titre, _ in COURS:
-        h(f"Chapitre {num} — {titre}", 12)
+        h(' — ', 12)
         for pgh in ORAL_CHAP[num].strip().split("\n\n"):
             para(pgh.replace("\n", " "))
 
@@ -768,44 +752,44 @@ def build_audit(outdir: str):
     for pgh in CONCLUSION_ORAL.strip().split("\n\n"):
         para(pgh.replace("\n", " "))
 
-    out_docx = os.path.join(outdir, "M3_Audit_Oral_Transcrit.docx")
+    out_docx = os.path.join(outdir, "M3_Audit_Oral_Transcript.docx")
     doc.save(out_docx)
     print(f"  [OK] {os.path.basename(out_docx)}")
 
     # ------------------------------------------------------------- MARKDOWN
-    md = ["# Audit du Module 3 — Spectrophotométrie moléculaire", "",
-          f"*{META['parcours']} — {META['volume']}*", "",
-          "## Partie 1 — Audit technique des fichiers produits", "",
-          "Inspection programmatique des fichiers réellement générés.", ""]
+    md = ['# Audit of Module 3 — Molecular spectrophotometry', "",
+          ' — ', "",
+          '## Part 1 — Technical audit of the files produced', "",
+          'Programmatic inspection of the files actually generated.', ""]
     for r in docx_res:
         md += [f"### {r['fichier']}", "",
-               "| Critère | Exigence | Mesuré | Verdict |", "|---|---|---|---|"]
+               '| Criterion | Requirement | Measured | Verdict |', "|---|---|---|---|"]
         md += [f"| {a} | {b} | {c} | **{v}** |" for a, b, c, v in r["criteres"]]
         md.append("")
     if pptx_res:
         md += [f"### {pptx_res['fichier']}", "",
-               "| Critère | Exigence | Mesuré | Verdict |", "|---|---|---|---|"]
+               '| Criterion | Requirement | Measured | Verdict |', "|---|---|---|---|"]
         md += [f"| {a} | {b} | {c} | **{v}** |" for a, b, c, v in pptx_res["criteres"]]
         md.append("")
-    md += ["## Partie 2 — Audit oral transcrit en texte", "", "### Introduction", "",
+    md += ['## Part 2 — Spoken audit transcribed into text', "", "### Introduction", "",
            INTRO_ORAL.strip(), ""]
     for num, titre, _ in COURS:
-        md += [f"### Chapitre {num} — {titre}", "", ORAL_CHAP[num].strip(), ""]
+        md += [' — ', "", ORAL_CHAP[num].strip(), ""]
     md += ["### Commentaire du diaporama", ""]
     for titre, txt in ORAL_PPTX:
         md += [f"#### {titre}", "", txt.strip(), ""]
     md += ["### Conclusion", "", CONCLUSION_ORAL.strip(), ""]
 
-    out_md = os.path.join(outdir, "M3_Audit_Oral_Transcrit.md")
+    out_md = os.path.join(outdir, "M3_Audit_Oral_Transcript.md")
     with open(out_md, "w", encoding="utf-8") as f:
         f.write("\n".join(md))
     print(f"  [OK] {os.path.basename(out_md)}")
 
     # resume console
     tot = sum(len(r["criteres"]) for r in docx_res) + (len(pptx_res["criteres"]) if pptx_res else 0)
-    ko = sum(1 for r in docx_res for c in r["criteres"] if c[3] != "CONFORME")
-    ko += sum(1 for c in pptx_res["criteres"] if c[3] != "CONFORME") if pptx_res else 0
-    print(f"  Bilan : {tot - ko}/{tot} critères conformes.")
+    ko = sum(1 for r in docx_res for c in r["criteres"] if c[3] != "COMPLIANT")
+    ko += sum(1 for c in pptx_res["criteres"] if c[3] != "COMPLIANT") if pptx_res else 0
+    print(f"  Result: {tot - ko}/{tot} criteria compliant.")
     return out_docx, out_md
 
 
@@ -813,6 +797,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Audit technique + audit oral transcrit du Module 3")
     ap.add_argument("--outdir", default=os.path.join(HERE, "..", "audit"))
     a = ap.parse_args()
-    print("[Module 3] Audit des livrables")
+    print("[Module 3] Audit of the deliverables")
     build_audit(os.path.abspath(a.outdir))
-    print("[Module 3] Audit terminé.")
+    print('[Module 3] Audit completed.')

@@ -2,13 +2,13 @@
 # -*- coding: utf-8 -*-
 """
 =============================================================================
- MODULE 3 — SPECTROPHOTOMETRIE MOLECULAIRE
- Pilote : regenere l'integralite du module dans le bon ordre.
-   1. figures_module3.py  → 13 planches PNG 300 dpi + SVG
-   2. docx_module3.py     → Cours, TD, TP (.docx)
-   3. pptx_module3.py     → diaporama 16:9 (.pptx)
-   4. html_module3.py     → version web interactive autonome
-   5. audit_module3.py    → audit technique + audit oral transcrit
+ MODULE 3 — MOLECULAR SPECTROPHOTOMETRY
+ Driver : regenerates the whole module in the right order.
+   1. figures_module3.py  → 13 plates, PNG 300 dpi + SVG
+   2. docx_module3.py     → Course, Tutorials, Lab manual (.docx)
+   3. pptx_module3.py     → 16:9 slide deck (.pptx)
+   4. html_module3.py     → self-contained interactive web version
+   5. audit_module3.py    → technical audit + transcribed spoken audit
  Usage : python3 build_all.py
 =============================================================================
 """
@@ -19,17 +19,17 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STEPS = [
-    ("Figures scientifiques", "figures_module3.py"),
-    ("Polycopiés Word (Cours / TD / TP)", "docx_module3.py"),
-    ("Diaporama PowerPoint", "pptx_module3.py"),
-    ("Version HTML interactive", "html_module3.py"),
-    ("Audit technique et oral", "audit_module3.py"),
+    ("Scientific figures", "figures_module3.py"),
+    ("Word handbooks (Course / Tutorials / Lab)", "docx_module3.py"),
+    ("PowerPoint slide deck", "pptx_module3.py"),
+    ("Interactive HTML version", "html_module3.py"),
+    ("Technical and spoken audit", "audit_module3.py"),
 ]
 
 
 def main() -> int:
     print("=" * 74)
-    print(" MODULE 3 — SPECTROPHOTOMÉTRIE MOLÉCULAIRE — génération complète")
+    print(" MODULE 3 — MOLECULAR SPECTROPHOTOMETRY — full generation")
     print("=" * 74)
     t0 = time.time()
     for i, (label, script) in enumerate(STEPS, 1):
@@ -38,11 +38,11 @@ def main() -> int:
         r = subprocess.run([sys.executable, os.path.join(HERE, script)],
                            cwd=HERE, text=True)
         if r.returncode != 0:
-            print(f"\n[ÉCHEC] {script} (code {r.returncode})")
+            print(f"\n[FAILED] {script} (code {r.returncode})")
             return r.returncode
     print("\n" + "=" * 74)
-    print(f" Génération terminée en {time.time() - t0:.1f} s")
-    print(" Livrables : ../figures  ../output  ../web  ../audit")
+    print(f" Generation completed in {time.time() - t0:.1f} s")
+    print(" Deliverables : ../figures  ../output  ../web  ../audit")
     print("=" * 74)
     return 0
 

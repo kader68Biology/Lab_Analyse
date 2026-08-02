@@ -2,18 +2,18 @@
 # -*- coding: utf-8 -*-
 """
 =============================================================================
- MODULE 3 — SPECTROPHOTOMETRIE MOLECULAIRE  (L3 Techniques de laboratoire)
- Script 4/4 : GENERATEUR DE LA VERSION HTML INTERACTIVE
+ MODULE 3 — MOLECULAR SPECTROPHOTOMETRY  (L3 Laboratory Techniques)
+ Script 4/4 : INTERACTIVE HTML VERSION GENERATOR
 -----------------------------------------------------------------------------
- Produit un fichier autonome (figures en base64) offrant :
-   * navigation laterale par chapitre, TD, TP, biblio
-   * recherche plein texte instantanee
-   * QCM interactif auto-corrige avec score et barème -0,25
-   * corrections d'exercices repliables
-   * calculateurs : Beer-Lambert, ADN/ratios, FRET, SPR
-   * suivi de progression persistant (localStorage)
-   * mode impression et mode sombre
- Sortie : M3_Cours_Interactif.html
+ Produces a self-contained file (base64 figures) offering:
+   * side navigation by chapter, tutorials, lab work, bibliography
+   * instant full-text search
+   * interactive self-marking MCQ with score and the -0.25 penalty
+   * collapsible exercise solutions
+   * calculators: Beer-Lambert, DNA/ratios, FRET, SPR
+   * persistent progress tracking (localStorage)
+   * print mode and dark mode
+ Output : M3_Interactive_Course.html
  Usage  : python3 html_module3.py [--outdir ../web]
 =============================================================================
 """
@@ -35,19 +35,19 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FIGDIR = os.path.abspath(os.path.join(HERE, "..", "figures"))
 
 CAP = {
-    "fig01_spectre_em": "Spectre électromagnétique, transitions électroniques et chromophores biologiques.",
-    "fig02_architecture": "Architecture instrumentale : montages monofaisceau et double faisceau.",
-    "fig03_beer_lambert": "Loi de Beer-Lambert : atténuation, linéarité et erreur photométrique.",
-    "fig04_etalonnage": "Étalonnage externe : régression, résidus, LD et LQ.",
-    "fig05_adn": "Dosage des acides nucléiques : spectres et ratios de pureté.",
-    "fig06_proteines": "Dosage des protéines : A₂₈₀, Bradford, Lowry et BCA.",
-    "fig07_jablonski": "Diagramme de Jablonski et décalage de Stokes.",
+    "fig01_spectre_em": "Electromagnetic spectrum, electronic transitions and biological chromophores.",
+    "fig02_architecture": "Instrument architecture: single-beam and double-beam layouts.",
+    "fig03_beer_lambert": "Beer–Lambert law: attenuation, linearity and photometric error.",
+    "fig04_etalonnage": "External calibration: regression, residuals, LOD and LOQ.",
+    "fig05_adn": "Nucleic acid quantification: spectra and purity ratios.",
+    "fig06_proteines": "Protein quantification: A₂₈₀, Bradford, Lowry and BCA.",
+    "fig07_jablonski": "Jablonski diagram and Stokes shift.",
     "fig08_fluorophores": "Marqueurs fluorescents usuels.",
-    "fig09_fret": "FRET : théorie de Förster et applications.",
-    "fig10_cd": "Dichroïsme circulaire : signatures structurales et stabilité.",
-    "fig11_spr": "SPR : dispositif de Kretschmann et sensorgramme.",
-    "fig12_arbre": "Arbre décisionnel analyte → technique.",
-    "fig13_synthese": "Synthèse critique des méthodes spectrales.",
+    "fig09_fret": "FRET: Förster theory and applications.",
+    "fig10_cd": "Circular dichroism: structural signatures and stability.",
+    "fig11_spr": "SPR: Kretschmann setup and sensorgram.",
+    "fig12_arbre": "Decision tree: analyte → technique.",
+    "fig13_synthese": "Critical synthesis of the spectral methods.",
 }
 
 
@@ -277,7 +277,7 @@ function refreshProgress(){
   const tot=document.querySelectorAll('.chk').length||1;
   const p=Math.round(100*state.done.length/tot);
   document.querySelector('.progbar>div').style.width=p+'%';
-  document.getElementById('ptxt').textContent=state.done.length+' / '+tot+' sections validées ('+p+' %)';
+  document.getElementById('ptxt').textContent=state.done.length+' / '+tot+' sections completed ('+p+' %)';
 }
 
 /* ---------------- QCM ---------------- */
@@ -302,7 +302,7 @@ function refreshScore(){
   const good=Object.values(state.qcm).filter(v=>v===1).length;
   document.getElementById('sc').textContent=good+' / '+QCM.length;
   document.getElementById('scpts').textContent=pts.toFixed(2)+' pt';
-  document.getElementById('scans').textContent=ans+' répondue(s)';
+  document.getElementById('scans').textContent=ans+' answered';
   const n20 = QCM.length? (pts/QCM.length*20):0;
   document.getElementById('sc20').textContent=n20.toFixed(1)+' / 20';
 }
@@ -338,33 +338,33 @@ const g=id=>parseFloat(document.getElementById(id).value);
 function calcBL(){
   const A=g('bl_a'), e=g('bl_e'), l=g('bl_l');
   const o=document.getElementById('bl_out');
-  if([A,e,l].some(isNaN)||e<=0||l<=0){o.textContent='Renseignez A, ε et ℓ (valeurs > 0).';return;}
+  if([A,e,l].some(isNaN)||e<=0||l<=0){o.textContent='Enter A, ε and ℓ (values > 0).';return;}
   const c=A/(e*l);
   const T=Math.pow(10,-A)*100;
   const err=0.4343*0.005/(Math.pow(10,-A)*A)*100;
-  let v = (A<0.2)? '⚠ A < 0,2 : signal trop faible, concentrer ou allonger le trajet optique.'
-        : (A>0.8)? '⚠ A > 0,8 : diluer (facteur conseillé ≈ '+(A/0.5).toFixed(1)+'×).'
-        : '✓ A dans le domaine optimal 0,2–0,8.';
+  let v = (A<0.2)? '\u26a0 A < 0.2: signal too weak, concentrate or lengthen the optical path.'
+        : (A>0.8)? '\u26a0 A > 0.8: dilute (suggested factor \u2248 '+(A/0.5).toFixed(1)+'×).'
+        : '\u2713 A is within the optimal range 0.2\u20130.8.';
   o.textContent='c = A/(ε·ℓ) = '+c.toExponential(3)+' mol·L⁻¹  ('+(c*1e6).toFixed(2)+' µmol·L⁻¹)\\n'
-    +'T = '+T.toFixed(2)+' %   |   erreur relative estimée (ΔT = 0,5 %) : '+err.toFixed(2)+' %\\n'+v;
+    +'T = '+T.toFixed(2)+' %   |   estimated relative error (\u0394T = 0.5%): '+err.toFixed(2)+' %\\n'+v;
 }
 function calcADN(){
   const a260=g('d260'),a280=g('d280'),a230=g('d230'),a320=g('d320'),d=g('ddil');
   const f=parseFloat(document.getElementById('dtype').value);
   const o=document.getElementById('d_out');
-  if([a260,a280,a230,d].some(isNaN)){o.textContent='Renseignez au moins A260, A280, A230 et la dilution.';return;}
+  if([a260,a280,a230,d].some(isNaN)){o.textContent='Enter at least A260, A280, A230 and the dilution.';return;}
   const bg=isNaN(a320)?0:a320;
   const c260=a260-bg,c280=a280-bg,c230=a230-bg;
   const C=c260*f*d;
   const r1=c280?c260/c280:0, r2=c230?c260/c230:0;
   let msg='';
-  msg += (bg>0.02)?'⚠ A320 = '+bg.toFixed(3)+' > 0,02 : turbidité — centrifuger/filtrer.\\n':'✓ A320 conforme.\\n';
-  msg += (r1<1.7)?'⚠ A260/A280 = '+r1.toFixed(2)+' < 1,7 : protéines ou phénol résiduel.\\n'
-       : (r1>2.1)?'⚠ A260/A280 = '+r1.toFixed(2)+' > 2,1 : ARN / nucléotides libres.\\n'
-       : '✓ A260/A280 = '+r1.toFixed(2)+' conforme.\\n';
-  msg += (r2<1.8)?'⚠ A260/A230 = '+r2.toFixed(2)+' < 1,8 : sels, EDTA, guanidine, glucides.'
-       : (r2>2.3)?'⚠ A260/A230 = '+r2.toFixed(2)+' > 2,3 : blanc inadapté.'
-       : '✓ A260/A230 = '+r2.toFixed(2)+' conforme.';
+  msg += (bg>0.02)?'⚠ A320 = '+bg.toFixed(3)+' > 0.02: turbidity \u2014 centrifuge/filter.\\n':'\u2713 A320 compliant.\\n';
+  msg += (r1<1.7)?'⚠ A260/A280 = '+r1.toFixed(2)+' < 1.7: residual protein or phenol.\\n'
+       : (r1>2.1)?'⚠ A260/A280 = '+r1.toFixed(2)+' > 2.1: RNA / free nucleotides.\\n'
+       : '✓ A260/A280 = '+r1.toFixed(2)+' compliant.\\n';
+  msg += (r2<1.8)?'⚠ A260/A230 = '+r2.toFixed(2)+' < 1.8: salts, EDTA, guanidine, carbohydrates.'
+       : (r2>2.3)?'⚠ A260/A230 = '+r2.toFixed(2)+' > 2.3: unsuitable blank.'
+       : '✓ A260/A230 = '+r2.toFixed(2)+' compliant.';
   o.textContent='Concentration = '+C.toFixed(1)+' ng/µL  ('+(C/1000).toFixed(3)+' µg/µL)\\n'+msg;
 }
 function calcFRET(){
@@ -374,36 +374,36 @@ function calcFRET(){
   let E;
   if(mode==='tau'){
     const td=g('f_td'), tda=g('f_tda');
-    if([td,tda].some(isNaN)||td<=0){o.textContent='Renseignez τ_D et τ_DA.';return;}
+    if([td,tda].some(isNaN)||td<=0){o.textContent='Enter \u03c4_D and \u03c4_DA.';return;}
     E=1-tda/td;
   } else {
     E=g('f_e')/100;
-    if(isNaN(E)){o.textContent='Renseignez E (%).';return;}
+    if(isNaN(E)){o.textContent='Enter E (%).';return;}
   }
-  if(isNaN(R0)||R0<=0){o.textContent='Renseignez R₀.';return;}
-  if(E<=0||E>=1){o.textContent='E doit être strictement compris entre 0 et 1 (0–100 %).';return;}
+  if(isNaN(R0)||R0<=0){o.textContent='Enter R\u2080.';return;}
+  if(E<=0||E>=1){o.textContent='E must be strictly between 0 and 1 (0\u2013100%).';return;}
   const r=R0*Math.pow((1-E)/E,1/6);
-  o.textContent='Efficacité E = '+(E*100).toFixed(1)+' %\\n'
-    +'Distance r = R₀ · ((1−E)/E)^(1/6) = '+r.toFixed(2)+' nm\\n'
-    +(r>10?'⚠ r > 10 nm : hors fenêtre utile du FRET, signal dans le bruit.'
-          :'✓ Distance dans la fenêtre utile (2–10 nm).');
+  o.textContent='Efficiency E = '+(E*100).toFixed(1)+' %\\n'
+    +'Distance r = R\u2080 \u00b7 ((1\u2212E)/E)^(1/6) = '+r.toFixed(2)+' nm\\n'
+    +(r>10?'\u26a0 r > 10 nm: outside the useful FRET window, signal within the noise.'
+          :'\u2713 Distance within the useful window (2\u201310 nm).');
 }
 function calcSPR(){
   const kon=g('s_kon'), koff=g('s_koff'), C=g('s_c');
   const o=document.getElementById('s_out');
-  if([kon,koff].some(isNaN)||kon<=0||koff<=0){o.textContent='Renseignez kon et koff.';return;}
+  if([kon,koff].some(isNaN)||kon<=0||koff<=0){o.textContent='Enter kon and koff.';return;}
   const KD=koff/kon;
   const t12=Math.LN2/koff;
   let txt='K_D = k_off/k_on = '+KD.toExponential(3)+' M  ('+(KD*1e9).toFixed(3)+' nM)\\n'
-    +'t₁/₂ du complexe = ln2/k_off = '+t12.toFixed(1)+' s  ('+(t12/60).toFixed(1)+' min)\\n';
+    +'t\u2081/\u2082 of the complex = ln2/k_off = '+t12.toFixed(1)+' s  ('+(t12/60).toFixed(1)+' min)\\n';
   if(!isNaN(C)&&C>0){
     const kobs=kon*C*1e-9+koff;
-    txt+='À '+C+' nM : k_obs = '+kobs.toExponential(3)+' s⁻¹ → 95 % de l’équilibre en '
+    txt+='At '+C+' nM: k_obs = '+kobs.toExponential(3)+' s\u207b\u00b9 \u2192 95% of equilibrium in '
        +(3/kobs).toFixed(0)+' s\\n';
   }
-  txt += (KD<1e-9)?'Affinité très forte (sub-nanomolaire) — vérifier l’absence d’avidité.'
-       : (KD<1e-7)?'Affinité forte, typique anticorps-antigène.'
-       : 'Affinité modérée à faible — interaction transitoire.';
+  txt += (KD<1e-9)?'Very high affinity (sub-nanomolar) \u2014 check for the absence of avidity.'
+       : (KD<1e-7)?'High affinity, typical of an antibody\u2013antigen pair.'
+       : 'Moderate to low affinity \u2014 transient interaction.';
   o.textContent=txt;
 }
 
@@ -456,8 +456,8 @@ def render_bloc(kind, payload) -> str:
     if kind == "num":
         return "<ol>" + "".join(f"<li>{esc(x)}</li>" for x in payload) + "</ol>"
     if kind in ("cle", "protocole", "retenir", "attention"):
-        cls = {"cle": ("cle", "Points clés"), "protocole": ("prot", "Protocole"),
-               "retenir": ("ret", "À retenir"), "attention": ("att", "Attention")}[kind]
+        cls = {"cle": ("cle", "Key points"), "protocole": ("prot", "Protocol"),
+               "retenir": ("ret", "Take-home message"), "attention": ("att", "Caution")}[kind]
         return (f'<div class="box {cls[0]}"><span class="lab">{cls[1]}</span>{esc(payload)}</div>')
     if kind == "fig":
         return render_fig(payload)
@@ -474,26 +474,26 @@ def build(outdir: str) -> str:
     nav: list[str] = []
 
     # ---------------------------------------------------------- accueil
-    nav.append('<h3>Présentation</h3><a href="#accueil">Accueil et objectifs</a>')
+    nav.append('<h3>Overview</h3><a href="#accueil">Home and objectives</a>')
     obj = "".join(f"<li>{esc(o)}</li>" for o in META["objectifs"])
     comp = "".join(f"<li>{esc(c)}</li>" for c in META["competences"])
-    prog = render_tab("Progression pédagogique (30 h)", ["Séance", "Contenu", "Support"],
+    prog = render_tab("Teaching schedule (30 h)", ["Session", "Content", "Material"],
                       [[a, c, d] for a, c, d in PROGRESSION])
     parts.append(f"""
 <section id="accueil">
   <h2>{esc(META['module'])}</h2>
   <p><span class="pill">{esc(META['parcours'])}</span><span class="pill">{esc(META['semestre'])}</span>
      <span class="pill">{esc(META['volume'])}</span></p>
-  <div class="box cle"><span class="lab">Comment utiliser ce support</span>
-  Naviguez par le sommaire latéral, cochez les sections étudiées pour suivre votre progression
-  (sauvegardée dans votre navigateur), testez-vous avec le QCM auto-corrigé et utilisez les
-  quatre calculateurs interactifs. Un mode sombre et un mode impression sont disponibles.</div>
-  <h3 class="sub">Objectifs pédagogiques</h3><ol>{obj}</ol>
-  <h3 class="sub">Compétences visées</h3><ul>{comp}</ul>
-  <h3 class="sub">Prérequis</h3><p>{esc(META['prerequis'])}</p>
-  <div class="box ret"><span class="lab">Évaluation</span>{esc(META['evaluation'])}</div>
+  <div class="box cle"><span class="lab">How to use this material</span>
+  Navigate using the side contents, tick the sections you have studied to track your progress
+  (saved in your browser), test yourself with the self-marking MCQ and use the four interactive
+  calculators. A dark mode and a print mode are available.</div>
+  <h3 class="sub">Learning objectives</h3><ol>{obj}</ol>
+  <h3 class="sub">Target competencies</h3><ul>{comp}</ul>
+  <h3 class="sub">Prerequisites</h3><p>{esc(META['prerequis'])}</p>
+  <div class="box ret"><span class="lab">Assessment</span>{esc(META['evaluation'])}</div>
   {prog}
-  <label class="chk" data-id="accueil"><input type="checkbox"> Section étudiée</label>
+  <label class="chk" data-id="accueil"><input type="checkbox"> Section studied</label>
 </section>""")
 
     # ---------------------------------------------------------- chapitres
@@ -504,32 +504,32 @@ def build(outdir: str) -> str:
         body = "".join(render_bloc(k, p) for k, p in blocs)
         parts.append(f"""
 <section id="{sid}">
-  <h2>Chapitre {num} — {esc(titre)}</h2>
+  <h2>Chapter {num} — {esc(titre)}</h2>
   {body}
-  <label class="chk" data-id="{sid}"><input type="checkbox"> Chapitre étudié</label>
+  <label class="chk" data-id="{sid}"><input type="checkbox"> Chapter studied</label>
 </section>""")
 
     # ---------------------------------------------------------- calculateurs
     nav.append('<h3>Outils</h3><a href="#calc">Calculateurs interactifs</a>')
     parts.append("""
 <section id="calc">
-  <h2>Calculateurs interactifs</h2>
-  <p>Quatre outils reproduisant les calculs les plus fréquents du module. Les valeurs saisies ne
-  quittent pas votre navigateur.</p>
+  <h2>Interactive calculators</h2>
+  <p>Four tools reproducing the most frequent calculations of the module. The values you enter never
+  leave your browser.</p>
 
   <div class="calc">
-    <h4>1 · Loi de Beer-Lambert — concentration, transmittance et erreur</h4>
+    <h4>1 · Beer–Lambert law — concentration, transmittance and error</h4>
     <div class="row">
       <div class="fld"><label>Absorbance A</label><input id="bl_a" type="number" step="0.001" value="0.624"></div>
       <div class="fld"><label>ε (L·mol⁻¹·cm⁻¹)</label><input id="bl_e" type="number" step="1" value="6220"></div>
       <div class="fld"><label>ℓ (cm)</label><input id="bl_l" type="number" step="0.1" value="1"></div>
-      <button class="btn" onclick="calcBL()">Calculer</button>
+      <button class="btn" onclick="calcBL()">Calculate</button>
     </div>
-    <div class="out" id="bl_out">Exemple pré-rempli : NADH à 340 nm.</div>
+    <div class="out" id="bl_out">Pre-filled example: NADH at 340 nm.</div>
   </div>
 
   <div class="calc">
-    <h4>2 · Acides nucléiques — concentration et diagnostic des ratios</h4>
+    <h4>2 · Nucleic acids — concentration and ratio diagnosis</h4>
     <div class="row">
       <div class="fld"><label>A260</label><input id="d260" type="number" step="0.001" value="0.285"></div>
       <div class="fld"><label>A280</label><input id="d280" type="number" step="0.001" value="0.152"></div>
@@ -537,78 +537,78 @@ def build(outdir: str) -> str:
       <div class="fld"><label>A320</label><input id="d320" type="number" step="0.001" value="0.004"></div>
       <div class="fld"><label>Dilution</label><input id="ddil" type="number" step="1" value="50"></div>
       <div class="fld"><label>Type</label><select id="dtype">
-        <option value="50">ADN double brin (50)</option>
-        <option value="33">ADN simple brin / oligo (33)</option>
-        <option value="40">ARN (40)</option></select></div>
-      <button class="btn" onclick="calcADN()">Analyser</button>
+        <option value="50">Double-stranded DNA (50)</option>
+        <option value="33">Single-stranded DNA / oligo (33)</option>
+        <option value="40">RNA (40)</option></select></div>
+      <button class="btn" onclick="calcADN()">Analyse</button>
     </div>
-    <div class="out" id="d_out">Exemple pré-rempli : exercice 3 du fascicule de TD.</div>
+    <div class="out" id="d_out">Pre-filled example: exercise 3 of the tutorial handbook.</div>
   </div>
 
   <div class="calc">
-    <h4>3 · FRET — efficacité et distance donneur-accepteur</h4>
+    <h4>3 · FRET — efficiency and donor–acceptor distance</h4>
     <div class="row">
       <div class="fld"><label>R₀ (nm)</label><input id="f_r0" type="number" step="0.1" value="4.9"></div>
       <div class="fld"><label>Mode</label><select id="f_mode">
-        <option value="tau">durées de vie</option><option value="e">E connue</option></select></div>
+        <option value="tau">lifetimes</option><option value="e">E known</option></select></div>
       <div class="fld"><label>τ_D (ns)</label><input id="f_td" type="number" step="0.01" value="2.60"></div>
       <div class="fld"><label>τ_DA (ns)</label><input id="f_tda" type="number" step="0.01" value="1.45"></div>
-      <div class="fld"><label>ou E (%)</label><input id="f_e" type="number" step="0.1" value="44.2"></div>
-      <button class="btn" onclick="calcFRET()">Calculer</button>
+      <div class="fld"><label>or E (%)</label><input id="f_e" type="number" step="0.1" value="44.2"></div>
+      <button class="btn" onclick="calcFRET()">Calculate</button>
     </div>
-    <div class="out" id="f_out">Exemple pré-rempli : couple CFP/YFP de l'exercice 8.</div>
+    <div class="out" id="f_out">Pre-filled example: the CFP/YFP pair from exercise 8.</div>
   </div>
 
   <div class="calc">
-    <h4>4 · SPR — K<sub>D</sub>, demi-vie et temps d'équilibre</h4>
+    <h4>4 · SPR — K<sub>D</sub>, half-life and time to equilibrium</h4>
     <div class="row">
       <div class="fld"><label>k_on (M⁻¹s⁻¹)</label><input id="s_kon" type="number" step="1000" value="340000"></div>
       <div class="fld"><label>k_off (s⁻¹)</label><input id="s_koff" type="number" step="0.00001" value="0.00027"></div>
       <div class="fld"><label>[analyte] (nM)</label><input id="s_c" type="number" step="1" value="50"></div>
-      <button class="btn" onclick="calcSPR()">Calculer</button>
+      <button class="btn" onclick="calcSPR()">Calculate</button>
     </div>
-    <div class="out" id="s_out">Exemple pré-rempli : exercice 9 du fascicule de TD.</div>
+    <div class="out" id="s_out">Pre-filled example: exercise 9 of the tutorial handbook.</div>
   </div>
-  <label class="chk" data-id="calc"><input type="checkbox"> Outils explorés</label>
+  <label class="chk" data-id="calc"><input type="checkbox"> Tools explored</label>
 </section>""")
 
     # ---------------------------------------------------------- TD synthese
-    nav.append('<h3>Travaux dirigés</h3><a href="#td-synth">Questions de synthèse</a>')
+    nav.append('<h3>Tutorials</h3><a href="#td-synth">Synthesis questions</a>')
     items = ""
     for i, (q, r) in enumerate(TD_SYNTHESE, 1):
         items += (f"<details><summary>Question {i} — {esc(q[:96])}…</summary>"
                   f'<div><div class="enonce">{esc(q)}</div>'
-                  f'<div class="corr"><strong>Éléments de réponse attendus :</strong><br>{esc(r)}</div>'
+                  f'<div class="corr"><strong>Expected elements of the answer:</strong><br>{esc(r)}</div>'
                   f"</div></details>")
-    bar = render_tab("Barème du module de TD", ["Partie", "Décompte", "Total", "Critères"],
+    bar = render_tab("Tutorial module marking scheme", ["Partie", "Count", "Total", "Criteria"],
                      [[a, c, d, e] for a, c, d, e in BAREME_TD])
     parts.append(f"""
 <section id="td-synth">
-  <h2>Travaux dirigés — Partie A : questions de synthèse</h2>
+  <h2>Tutorials — Part A: synthesis questions</h2>
   {bar}
-  <p>Cliquez sur une question pour dérouler la correction détaillée. Rédigez votre réponse
-  <em>avant</em> de l'ouvrir.</p>
+  <p>Click a question to expand the detailed answer key. Write your own answer
+  <em>before</em> opening it.</p>
   {items}
-  <label class="chk" data-id="td-synth"><input type="checkbox"> Partie A travaillée</label>
+  <label class="chk" data-id="td-synth"><input type="checkbox"> Part A worked through</label>
 </section>""")
 
     # ---------------------------------------------------------- TD exos
-    nav.append('<a href="#td-exos">Exercices de calcul</a>')
+    nav.append('<a href="#td-exos">Calculation exercises</a>')
     items = ""
     for t, e, c in TD_EXOS:
         items += (f"<details><summary>{esc(t)}</summary><div>"
                   f'<div class="enonce">{esc(e)}</div>'
-                  f'<div class="corr"><strong>Correction détaillée :</strong><br>{esc(c)}</div>'
+                  f'<div class="corr"><strong>Detailed solution:</strong><br>{esc(c)}</div>'
                   f"</div></details>")
     parts.append(f"""
 <section id="td-exos">
-  <h2>Travaux dirigés — Partie B : exercices de calcul</h2>
-  <div class="box prot"><span class="lab">Consigne</span>
-  Chaque exercice est noté sur 4 points : formule littérale 1 pt · application numérique avec unités
-  1,5 pt · chiffres significatifs 0,5 pt · interprétation critique 1 pt. Toute valeur sans unité est
-  sanctionnée de 0,5 point.</div>
+  <h2>Tutorials — Part B: calculation exercises</h2>
+  <div class="box prot"><span class="lab">Instructions</span>
+  Each exercise is marked out of 4 points: symbolic formula 1 pt · numerical application with units
+  1.5 pt · significant figures 0.5 pt · critical interpretation 1 pt. Any value without a unit is
+  penalized by 0.5 point.</div>
   {items}
-  <label class="chk" data-id="td-exos"><input type="checkbox"> Partie B travaillée</label>
+  <label class="chk" data-id="td-exos"><input type="checkbox"> Part B worked through</label>
 </section>""")
 
     # ---------------------------------------------------------- QCM
@@ -621,42 +621,42 @@ def build(outdir: str) -> str:
             f"<strong>{letters[j]}.</strong> {esc(p)}</label>" for j, p in enumerate(props))
         blocks += (f'<div class="qcm" id="qcm{i}" data-locked="0">'
                    f'<div class="qh">{i+1}. {esc(q)}</div>{opts}'
-                   f'<div class="just"><strong>Réponse {letters[ok]}.</strong> {esc(just)}</div></div>')
+                   f'<div class="just"><strong>Answer {letters[ok]}.</strong> {esc(just)}</div></div>')
     parts.append(f"""
 <section id="qcm">
-  <h2>Travaux dirigés — Partie C : QCM auto-corrigé</h2>
-  <div class="box cle"><span class="lab">Barème</span>{esc(BAREME_QCM)}</div>
+  <h2>Tutorials — Part C: self-marking MCQ</h2>
+  <div class="box cle"><span class="lab">Marking scheme</span>{esc(BAREME_QCM)}</div>
   <div class="scorebar">
-    <span>Bonnes réponses : <b id="sc">0 / {len(QCM)}</b></span>
-    <span>Score : <b id="scpts">0.00 pt</b></span>
-    <span>Note : <b id="sc20">0.0 / 20</b></span>
-    <span id="scans">0 répondue(s)</span>
+    <span>Correct answers: <b id="sc">0 / {len(QCM)}</b></span>
+    <span>Score: <b id="scpts">0.00 pt</b></span>
+    <span>Mark: <b id="sc20">0.0 / 20</b></span>
+    <span id="scans">0 answered</span>
     <span style="flex:1"></span>
-    <button class="btn warn" onclick="resetQCM()">Réinitialiser</button>
-    <button class="btn sec" onclick="revealAll()">Tout corriger</button>
+    <button class="btn warn" onclick="resetQCM()">Reset</button>
+    <button class="btn sec" onclick="revealAll()">Reveal all</button>
   </div>
   {blocks}
-  <label class="chk" data-id="qcm"><input type="checkbox"> QCM réalisé</label>
+  <label class="chk" data-id="qcm"><input type="checkbox"> MCQ completed</label>
 </section>""")
 
     # ---------------------------------------------------------- TP
-    nav.append("<h3>Travaux pratiques</h3>")
+    nav.append("<h3>Laboratory sessions</h3>")
     for tp in TP:
         sid = f"tp{tp['num']}"
         nav.append(f'<a href="#{sid}">TP {tp["num"]} — {esc(tp["titre"][:38])}…</a>')
         obj = "".join(f"<li>{esc(o)}</li>" for o in tp["objectifs"])
-        mat = render_tab(f"Matériel — TP {tp['num']}", ["Équipement", "Dotation"],
+        mat = render_tab(f"Equipment — Lab {tp['num']}", ["Equipment", "Allocation"],
                          [[a, c] for a, c in tp["materiel_commun"]])
-        rea = render_tab(f"Réactifs pour 5 binômes — TP {tp['num']}",
-                         ["Réactif", "Par binôme", "Total"],
+        rea = render_tab(f"Reagents for 5 pairs — Lab {tp['num']}",
+                         ["Reagent", "Per pair", "Total"],
                          [[a, c, d] for a, c, d in tp["reactifs"]])
-        sec = "".join(f'<div class="box att"><span class="lab">Sécurité</span>{esc(s)}</div>'
+        sec = "".join(f'<div class="box att"><span class="lab">Safety</span>{esc(s)}</div>'
                       for s in tp["securite"])
         prot = ""
         for etape, actions in tp["protocole"]:
             li = "".join(f"<li>{esc(a)}</li>" for a in actions)
             prot += (f"<details open><summary>{esc(etape)}</summary>"
-                     f'<div><div class="box prot"><span class="lab">Mode opératoire</span>'
+                     f'<div><div class="box prot"><span class="lab">Procedure</span>'
                      f"<ol>{li}</ol></div></div></details>")
         res = "".join(f"<li>{esc(r)}</li>" for r in tp["resultats"])
         qs = "".join(f"<li>{esc(q)}</li>" for q in tp["questions"])
@@ -664,85 +664,85 @@ def build(outdir: str) -> str:
 <section id="{sid}">
   <h2>TP {tp['num']} — {esc(tp['titre'])}</h2>
   <div class="tp-meta"><span class="pill">{esc(tp['duree'])}</span>
-    <span class="pill">5 binômes · 10 étudiants</span>
-    <span class="pill">Salle de spectrophotométrie</span></div>
-  <h3 class="sub">1. Objectifs</h3><ol>{obj}</ol>
-  <h3 class="sub">2. Matériel de paillasse</h3>{mat}
-  <h3 class="sub">3. Réactifs et solutions</h3>{rea}
-  <h3 class="sub">4. Hygiène, sécurité et déchets</h3>{sec}
-  <h3 class="sub">5. Mode opératoire</h3>{prot}
-  <h3 class="sub">6. Résultats attendus</h3><ul>{res}</ul>
-  <h3 class="sub">7. Questions du compte rendu</h3><ol>{qs}</ol>
-  <h3 class="sub">8. Organisation de la séance</h3>
-  <div class="box cle"><span class="lab">Logistique pour 5 binômes</span>{esc(tp['organisation'])}</div>
-  <label class="chk" data-id="{sid}"><input type="checkbox"> TP préparé</label>
+    <span class="pill">5 pairs · 10 students</span>
+    <span class="pill">Spectrophotometry room</span></div>
+  <h3 class="sub">1. Objectives</h3><ol>{obj}</ol>
+  <h3 class="sub">2. Bench equipment</h3>{mat}
+  <h3 class="sub">3. Reagents and solutions</h3>{rea}
+  <h3 class="sub">4. Health, safety and waste</h3>{sec}
+  <h3 class="sub">5. Procedure</h3>{prot}
+  <h3 class="sub">6. Expected results</h3><ul>{res}</ul>
+  <h3 class="sub">7. Report questions</h3><ol>{qs}</ol>
+  <h3 class="sub">8. Organization of the session</h3>
+  <div class="box cle"><span class="lab">Logistics for 5 pairs</span>{esc(tp['organisation'])}</div>
+  <label class="chk" data-id="{sid}"><input type="checkbox"> Lab session prepared</label>
 </section>""")
 
-    grille = render_tab("Grille d'évaluation des TP (sur 20)", ["Critère", "Points"],
+    grille = render_tab("Lab assessment grid (out of 20)", ["Criterion", "Points"],
                         [[a, c] for a, c in GRILLE_TP])
     parts.append(f"""
 <section id="tp-eval">
-  <h2>Évaluation des travaux pratiques</h2>
+  <h2>Assessment of the laboratory sessions</h2>
   {grille}
-  <div class="box ret"><span class="lab">À retenir</span>
-  La note de TP compte pour 30 % de la note du module. Le compte rendu est rendu au format IMRaD
-  dans les huit jours, six pages maximum hors annexes.</div>
+  <div class="box ret"><span class="lab">Take-home message</span>
+  The lab mark counts for 30% of the module mark. The report is submitted in IMRaD format
+  within eight days, six pages maximum excluding appendices.</div>
 </section>""")
-    nav.append('<a href="#tp-eval">Grille d\'évaluation TP</a>')
+    nav.append('<a href="#tp-eval">Lab assessment grid</a>')
 
     # ---------------------------------------------------------- glossaire + biblio
     nav.append('<h3>Ressources</h3><a href="#glossaire">Glossaire</a><a href="#biblio">Bibliographie</a>')
-    gl = render_tab("Glossaire du module", ["Terme", "Définition"], [[a, d] for a, d in GLOSSAIRE])
+    gl = render_tab("Module glossary", ["Terme", "Definition"], [[a, d] for a, d in GLOSSAIRE])
     refs = "".join(f'<li style="margin-bottom:9px">{esc(r)}</li>' for r in BIBLIO)
     parts.append(f"""
 <section id="glossaire"><h2>Glossaire</h2>{gl}</section>
 <section id="biblio">
-  <h2>Bibliographie</h2>
-  <p>Références citées et recommandées, norme APA (7ᵉ édition).</p>
+  <h2>Bibliography</h2>
+  <p>References cited and recommended, APA style (7th edition).</p>
   <ol>{refs}</ol>
 </section>""")
 
     qcm_js = json.dumps([{"ok": ok} for _, _, ok, _ in QCM], ensure_ascii=False)
     page = f"""<!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Module 3 — Spectrophotométrie moléculaire | L3 Techniques de laboratoire</title>
-<meta name="description" content="Cours interactif L3 : spectrophotométrie moléculaire, Beer-Lambert,
-dosage ADN et protéines, fluorescence, FRET, dichroïsme circulaire, SPR.">
+<title>Module 3 — Molecular spectrophotometry | L3 Laboratory Techniques</title>
+<meta name="description" content="Interactive L3 course: molecular spectrophotometry, Beer-Lambert law,
+DNA and protein assays, fluorescence, FRET, circular dichroism, SPR.">
 <style>{CSS}</style>
 </head>
 <body>
 <header class="top">
   <button id="burger" class="btn" style="background:rgba(255,255,255,.18)">☰</button>
-  <div><h1>Module 3 — Spectrophotométrie moléculaire</h1>
-       <div class="sub">L3 Techniques de laboratoire en biochimie-génétique · 30 h</div></div>
+  <div><h1>Module 3 — Molecular spectrophotometry</h1>
+       <div class="sub">L3 Laboratory Techniques in Biochemistry–Genetics · 30 h</div></div>
   <div class="grow"></div>
-  <input id="q" type="search" placeholder="Rechercher dans le module…">
-  <button onclick="toggleDark()">🌓 Thème</button>
-  <button onclick="window.print()">🖨 Imprimer</button>
+  <input id="q" type="search" placeholder="Search the module…">
+  <button onclick="toggleDark()">🌓 Theme</button>
+  <button onclick="window.print()">🖨 Print</button>
 </header>
 <div class="wrap">
   <nav class="side">
     <div class="progwrap">
       <div class="progbar"><div></div></div>
-      <span id="ptxt">0 section validée</span>
+      <span id="ptxt">0 sections completed</span>
     </div>
     {''.join(nav)}
   </nav>
   <main>{''.join(parts)}
-    <footer>Support pédagogique généré automatiquement · {esc(META['etablissement'])} ·
-    Cours, TD et TP — Module 3</footer>
+    <footer>Automatically generated teaching material · {esc(META['etablissement'])} ·
+    Course, tutorials and lab work — Module 3</footer>
   </main>
 </div>
-<div id="lightbox"><img alt="agrandissement"></div>
+<div id="lightbox"><img alt="enlarged view"></div>
 <script>{JS.replace('__QCM__', qcm_js)}</script>
 </body>
 </html>"""
 
     os.makedirs(outdir, exist_ok=True)
-    out = os.path.join(outdir, "M3_Cours_Interactif.html")
+    out = os.path.join(outdir, "M3_Interactive_Course.html")
     with open(out, "w", encoding="utf-8") as f:
         f.write(page)
     print(f"  [OK] {os.path.basename(out)} — {len(page)/1024:.0f} Ko")
@@ -750,9 +750,9 @@ dosage ADN et protéines, fluorescence, FRET, dichroïsme circulaire, SPR.">
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description="Génération de la version HTML interactive du Module 3")
+    ap = argparse.ArgumentParser(description="Generation of the Module 3 interactive HTML version")
     ap.add_argument("--outdir", default=os.path.join(HERE, "..", "web"))
     a = ap.parse_args()
-    print("[Module 3] Génération de la version HTML interactive")
+    print("[Module 3] Generating the interactive HTML version")
     build(os.path.abspath(a.outdir))
-    print("[Module 3] Version web terminée.")
+    print("[Module 3] Web version completed.")

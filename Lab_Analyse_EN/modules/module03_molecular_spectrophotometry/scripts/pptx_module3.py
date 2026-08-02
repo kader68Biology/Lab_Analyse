@@ -1,22 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-=============================================================================
- MODULE 3 — SPECTROPHOTOMETRIE MOLECULAIRE  (L3 Techniques de laboratoire)
- Script 3/4 : GENERATEUR DE DIAPORAMA .PPTX
------------------------------------------------------------------------------
- Charte imposee :
-   * 16:9 (33,87 x 19,05 cm), fond blanc, barre de titre bleu marine #003366
-   * Calibri : titres 26-28 pt, corps 14-18 pt
-   * Maximum 10 lignes par diapositive
-   * Cadres positionnes sur une grille stricte : AUCUN chevauchement
-     (verification geometrique automatique en fin de generation)
-   * Diapositives « Question de reflexion » sur fond bleu clair
-   * Diapositives recapitulatives vertes en fin de chaque partie
- Sortie : M3_Diaporama_Spectrophotometrie.pptx
- Usage  : python3 pptx_module3.py [--outdir ../output]
-=============================================================================
-"""
+'\n=============================================================================\n MODULE 3 — MOLECULAR SPECTROPHOTOMETRY  (L3 Laboratory Techniques)\n Script 3/4 : .PPTX SLIDE DECK GENERATOR\n-----------------------------------------------------------------------------\n Required charter :\n   * 16:9 (33.87 x 19.05 cm), white background, navy title bar #003366\n   * Calibri : titles 26-28 pt, body 14-18 pt\n   * Maximum 10 lines per slide\n   * Frames placed on a strict grid : NO overlap\n     (automatic geometric check at the end of generation)\n   * "Discussion question" slides on a light blue background\n   * Green recap slides at the end of each part\n Output : M3_Slides_Spectrophotometry.pptx\n Usage  : python3 pptx_module3.py [--outdir ../output]\n=============================================================================\n'
 from __future__ import annotations
 
 import argparse
@@ -128,7 +112,7 @@ class Deck:
         p = tf.paragraphs[0]
         p.alignment = PP_ALIGN.RIGHT
         r = p.add_run()
-        r.text = txt or f"Module 3 — Spectrophotométrie moléculaire · diapositive {self.n}"
+        r.text = txt or 'Module 3 — Molecular spectrophotometry · slide '
         r.font.size = Pt(10)
         r.font.name = FONT
         r.font.color.rgb = GREY
@@ -320,22 +304,22 @@ class Deck:
                       "parc", PP_ALIGN.CENTER, RGBColor(0xCF, 0xE2, 0xF3), bullet=False)
         self._textbox(s, MARGIN, 4.6, CONTENT_W, 2.2, ["MODULE 3"], 44,
                       "m", PP_ALIGN.CENTER, WHITE, bullet=False)
-        self._textbox(s, MARGIN, 6.9, CONTENT_W, 1.8, ["SPECTROPHOTOMÉTRIE MOLÉCULAIRE"], 30,
+        self._textbox(s, MARGIN, 6.9, CONTENT_W, 1.8, ['MOLECULAR SPECTROPHOTOMETRY'], 30,
                       "st", PP_ALIGN.CENTER, RGBColor(0xFF, 0xD5, 0x4F), bullet=False)
-        self._card(s, MARGIN, 10.6, 15.4, 5.6, "CONTENU DU MODULE",
-                   ["Absorption UV-visible et loi de Beer-Lambert",
-                    "Architecture instrumentale et métrologie",
-                    "Dosage des acides nucléiques et des protéines",
-                    "Spectrofluorimétrie, FRET",
-                    "Dichroïsme circulaire, SPR",
-                    "Choix méthodologique et perspectives"], LBLUE, NAVY, 18, 14.5, "c1")
+        self._card(s, MARGIN, 10.6, 15.4, 5.6, "MODULE CONTENT",
+                   ['UV–visible absorption and the Beer–Lambert law',
+                    'Instrument architecture and metrology',
+                    'Nucleic acid and protein quantification',
+                    'Spectrofluorimetry, FRET',
+                    'Circular dichroism, SPR',
+                    'Methodological choice and outlook'], LBLUE, NAVY, 18, 14.5, "c1")
         self._card(s, MARGIN + 16.2, 10.6, 15.4, 5.6, "ORGANISATION",
                    [META["volume"], META["semestre"],
                     "9 chapitres · 13 planches figuratives",
-                    "TD : 10 synthèses · 10 calculs · 20 QCM",
-                    "TP : 3 séances de 3 h pour 5 binômes",
+                    'Tutorials: 10 syntheses · 10 calculations · 20 MCQ items',
+                    'Lab work: 3 sessions of 3 h for 5 pairs',
                     META["evaluation"]], LGREEN, GREEN, 18, 14.5, "c2")
-        self._footer(s, "Diapositive de titre")
+        self._footer(s, 'Title slide')
         return s
 
     def section_slide(self, numero: str, titre: str, points: list[str]):
@@ -344,9 +328,9 @@ class Deck:
                       "num", PP_ALIGN.CENTER, RGBColor(0xFF, 0xD5, 0x4F), bullet=False)
         self._textbox(s, MARGIN, 6.1, CONTENT_W, 3.2, [titre], 34,
                       "tit", PP_ALIGN.CENTER, WHITE, bullet=False)
-        self._card(s, 6.0, 10.0, W - 12.0, 6.2, "AU PROGRAMME DE CETTE PARTIE",
+        self._card(s, 6.0, 10.0, W - 12.0, 6.2, "IN THIS PART",
                    points, WHITE, RGBColor(0xFF, 0xD5, 0x4F), 18, 15.5, "prog")
-        self._footer(s, "Ouverture de partie")
+        self._footer(s, 'Part opening')
         return s
 
     def bullets_slide(self, titre, sur, lines, size=17, banner=None, bcolor=("amber",)):
@@ -373,7 +357,7 @@ class Deck:
         self._footer(s)
         return s
 
-    def figure_slide(self, titre, sur, key, caption, side_lines=None, side_title="LECTURE DE LA FIGURE"):
+    def figure_slide(self, titre, sur, key, caption, side_lines=None, side_title="READING THE FIGURE"):
         s = self._new()
         self._titlebar(s, titre, sur)
         if side_lines:
@@ -432,22 +416,22 @@ class Deck:
 
     def reflexion_slide(self, question, pistes, reponse=None):
         s = self._new(LBLUE)
-        self._titlebar(s, "Question de réflexion", "Échange en binôme — 3 minutes", NAVY)
+        self._titlebar(s, 'Discussion question', 'Discuss in pairs — 3 minutes', NAVY)
         self._banner(s, MARGIN, CONTENT_TOP, CONTENT_W, 3.4, question, WHITE, NAVY, 20)
         y = CONTENT_TOP + 3.8
         hh = (CONTENT_BOTTOM - y) if not reponse else (CONTENT_BOTTOM - y) * 0.45
-        self._card(s, MARGIN, y, CONTENT_W, hh, "PISTES DE RÉFLEXION", pistes,
+        self._card(s, MARGIN, y, CONTENT_W, hh, 'POINTS TO CONSIDER', pistes,
                    WHITE, BLUE, 18, 15.5, "pistes")
         if reponse:
             y2 = y + hh + 0.5
-            self._card(s, MARGIN, y2, CONTENT_W, CONTENT_BOTTOM - y2, "ÉLÉMENTS DE RÉPONSE",
+            self._card(s, MARGIN, y2, CONTENT_W, CONTENT_BOTTOM - y2, 'ELEMENTS OF AN ANSWER',
                        reponse, LGREEN, GREEN, 18, 15.5, "rep")
-        self._footer(s, "Question de réflexion")
+        self._footer(s, 'Discussion question')
         return s
 
     def recap_slide(self, titre, blocs, formule=None):
         s = self._new(LGREEN)
-        self._titlebar(s, titre, "Synthèse de fin de partie", GREEN)
+        self._titlebar(s, titre, 'End-of-part summary', GREEN)
         n = len(blocs)
         cw = (CONTENT_W - 0.7 * (n - 1)) / n
         ch = CONTENT_H - (2.1 if formule else 0)
@@ -457,19 +441,19 @@ class Deck:
         if formule:
             self._banner(s, MARGIN, CONTENT_TOP + ch + 0.4, CONTENT_W, 1.7, formule,
                          WHITE, GREEN, 18)
-        self._footer(s, "Récapitulatif de partie")
+        self._footer(s, 'Part recap')
         return s
 
     def qcm_slide(self, idx, question, props, ok, just):
         s = self._new()
-        self._titlebar(s, f"QCM {idx} — auto-évaluation", "Une seule réponse exacte")
+        self._titlebar(s, ' — self-assessment', 'Exactly one correct answer')
         self._banner(s, MARGIN, CONTENT_TOP, CONTENT_W, 2.2, question, LBLUE, NAVY, 17)
         y = CONTENT_TOP + 2.5
         letters = "ABCDE"
         lines = [f"{letters[j]}.  {p}" for j, p in enumerate(props)]
         self._textbox(s, MARGIN, y, CONTENT_W, 5.6, lines, 15, "props", bullet=False)
         self._banner(s, MARGIN, y + 5.9, CONTENT_W, 1.3,
-                     f"Réponse : {letters[ok]}", LGREEN, GREEN, 18)
+                     'Answer: ', LGREEN, GREEN, 18)
         self._textbox(s, MARGIN, y + 7.4, CONTENT_W, CONTENT_BOTTOM - (y + 7.4),
                       [just], 14, "just", bullet=False, color=GREY)
         self._footer(s)
@@ -477,7 +461,7 @@ class Deck:
 
     def save(self, path):
         self.prs.save(path)
-        print(f"  [OK] {os.path.basename(path)} — {self.n} diapositives")
+        print(f"  [OK] {os.path.basename(path)} — {self.n} slides")
 
 
 # ===========================================================================
@@ -500,15 +484,15 @@ def check_overlaps(tol: float = 0.05) -> int:
                 ox = min(x1 + w1, x2 + w2) - max(x1, x2)
                 oy = min(y1 + h1, y2 + h2) - max(y1, y2)
                 if ox > tol and oy > tol:
-                    print(f"  [!] Diapo {sl} : chevauchement {n1} / {n2} "
+                    print(f"  [!] Slide {sl}: overlap {n1} / {n2} "
                           f"({ox:.2f} × {oy:.2f} cm)")
                     issues += 1
     # depassements de cadre
     for sl, name, x, y, w, h in BOXES:
         if x < -0.01 or y < -0.01 or x + w > W + 0.01 or y + h > H + 0.01:
-            print(f"  [!] Diapo {sl} : {name} déborde de la diapositive")
+            print(f"  [!] Slide {sl}: {name} extends beyond the slide")
             issues += 1
-    print(f"  Contrôle géométrique : {len(BOXES)} cadres analysés, {issues} anomalie(s).")
+    print(f"  Geometric check: {len(BOXES)} frames analysed, {issues} anomaly/anomalies.")
     return issues
 
 
@@ -521,719 +505,658 @@ def build(outdir: str) -> str:
     # ------------------------------------------------------------ OUVERTURE
     d.title_slide()
 
-    d.bullets_slide("Objectifs pédagogiques du module", "Ce que vous saurez faire à l'issue des 30 heures",
+    d.bullets_slide('Learning objectives of the module', 'What you will be able to do at the end of the 30 hours',
                     [o for o in META["objectifs"][:8]], 15,
-                    banner="Évaluation : contrôle continu TD 20 % · comptes rendus de TP 30 % · "
-                           "examen terminal écrit 2 h 50 %", bcolor=("green",))
+                    banner='Assessment: tutorial continuous assessment 20% · lab reports 30% · written final exam, 2 h, 50%', bcolor=("green",))
 
-    d.table_slide("Progression pédagogique", "Répartition des 30 heures",
-                  ["Séance", "Contenu", "Support"],
-                  [["Séance 1 — CM 3 h", "Lumière, transitions, Beer-Lambert, appareillage", "Chap. 1–2"],
-                   ["Séance 2 — CM 3 h", "Dosages UV : acides nucléiques et protéines", "Chap. 3–4"],
-                   ["Séance 3 — CM 3 h", "Spectrofluorimétrie et FRET", "Chap. 5–6"],
-                   ["Séance 4 — CM 3 h", "CD, SPR, choix méthodologique, perspectives", "Chap. 7–9"],
-                   ["TD 1 à 3 — 9 h", "Synthèses, calculs, QCM commentés", "Fascicule TD"],
-                   ["TP 1 — 3 h", "Beer-Lambert et dosage Bradford", "Fascicule TP"],
-                   ["TP 2 — 3 h", "Quantification et qualité d'un ADN génomique", "Fascicule TP"],
-                   ["TP 3 — 3 h", "Spectrofluorimétrie, SYBR Green I et FRET", "Fascicule TP"]], 14)
+    d.table_slide('Teaching schedule', 'Distribution of the 30 hours',
+                  ['Session', "Content", "Support"],
+                  [['Session 1 — lecture 3 h', 'Light, transitions, Beer–Lambert, instrumentation', "Chap. 1–2"],
+                   ['Session 2 — lecture 3 h', 'UV assays: nucleic acids and proteins', "Chap. 3–4"],
+                   ['Session 3 — lecture 3 h', 'Spectrofluorimetry and FRET', "Chap. 5–6"],
+                   ['Session 4 — lecture 3 h', 'CD, SPR, methodological choice, outlook', "Chap. 7–9"],
+                   ['Tutorials 1 to 3 — 9 h', 'Syntheses, calculations, annotated MCQ', "Fascicule TD"],
+                   ["TP 1 — 3 h", 'Beer–Lambert and the Bradford assay', "Fascicule TP"],
+                   ["TP 2 — 3 h", 'Quantification and quality of a genomic DNA', "Fascicule TP"],
+                   ["TP 3 — 3 h", 'Spectrofluorimetry, SYBR Green I and FRET', "Fascicule TP"]], 14)
 
     # ====================================================== PARTIE 1
-    d.section_slide("PARTIE 1 — CHAPITRES 1 À 3",
-                    "Fondements physiques et instrumentation",
-                    ["Nature du rayonnement et transitions électroniques",
+    d.section_slide('PART 1 — CHAPTERS 1 TO 3',
+                    'Physical foundations and instrumentation',
+                    ['Nature of the radiation and electronic transitions',
                      "Transmittance, absorbance, chromophores",
-                     "Loi de Beer-Lambert : démonstration et validité",
-                     "Déviations chimiques, instrumentales et physiques",
-                     "Architecture du spectrophotomètre et métrologie"])
+                     'Beer–Lambert law: derivation and validity',
+                     'Chemical, instrumental and physical deviations',
+                     'Spectrophotometer architecture and metrology'])
 
-    d.bullets_slide("Définition et positionnement", "Chapitre 1.1",
-                    ["Mesure de l'interaction entre un rayonnement UV-visible (190–800 nm) et les "
-                     "molécules en solution",
-                     "Différence avec la spectrométrie atomique : bandes larges de 20 à 80 nm au lieu de "
-                     "raies fines",
-                     "Origine : couplage des transitions électroniques aux sous-niveaux vibrationnels et "
-                     "rotationnels",
-                     "Trois usages en biochimie-génétique :",
-                     "  Quantification — ADN, ARN, protéines, métabolites",
-                     "  Suivi cinétique — activités enzymatiques, DO₆₀₀, dénaturation",
-                     "  Caractérisation structurale — dichroïsme circulaire, fluorescence intrinsèque",
-                     "Atouts : non destructive, rapide, peu coûteuse, automatisable en microplaques",
-                     "Limite majeure : faible sélectivité intrinsèque"], 16.5,
-                    banner="Outil de première intention du laboratoire de biochimie — à confirmer par une "
-                           "méthode orthogonale quand l'enjeu est fort", bcolor=("amber",))
+    d.bullets_slide('Definition and positioning', "Section 1.1",
+                    ['Measurement of the interaction between UV–visible radiation (190–800 nm) and molecules in solution',
+                     'Difference from atomic spectrometry: broad bands of 20 to 80 nm instead of narrow lines',
+                     'Origin: coupling of the electronic transitions to vibrational and rotational sublevels',
+                     'Three uses in biochemistry and genetics:',
+                     '  Quantification — DNA, RNA, proteins, metabolites',
+                     '  Kinetic monitoring — enzyme activities, OD₆₀₀, denaturation',
+                     '  Structural characterization — circular dichroism, intrinsic fluorescence',
+                     'Strengths: non-destructive, fast, inexpensive, automatable in microplates',
+                     'Major limitation: low intrinsic selectivity'], 16.5,
+                    banner='The first-line tool of the biochemistry laboratory — to be confirmed by an orthogonal method when the stakes are high', bcolor=("amber",))
 
-    d.figure_slide("Spectre électromagnétique et transitions", "Chapitre 1.2 — figure 1",
+    d.figure_slide('Electromagnetic spectrum and transitions', "Section 1.2 — figure 1",
                    "fig01_spectre_em",
-                   "Figure 1 — Spectre électromagnétique, transitions électroniques et chromophores "
-                   "biologiques")
+                   'Figure 1 — Electromagnetic spectrum, electronic transitions and biological chromophores')
 
-    d.equation_slide("Énergie des photons", "Chapitre 1.2",
+    d.equation_slide('Photon energy', "Section 1.2",
                      ["E = h·ν = h·c / λ",
                       "E(260 nm) = N_A·h·c/λ ≈ 4,60 × 10⁵ J·mol⁻¹ = 460 kJ·mol⁻¹"],
-                     ["h = 6,626 070 15 × 10⁻³⁴ J·s : constante de Planck, valeur exacte depuis le SI 2019",
-                      "c = 2,997 924 58 × 10⁸ m·s⁻¹ : célérité de la lumière, valeur exacte",
+                     ['h = 6.626 070 15 × 10⁻³⁴ J·s: the Planck constant, an exact value since the 2019 SI',
+                      'c = 2.997 924 58 × 10⁸ m·s⁻¹: the speed of light, an exact value',
                       "N_A = 6,022 140 76 × 10²³ mol⁻¹ : constante d'Avogadro, valeur exacte",
-                      "Comparaison : liaison C–C ≈ 348 kJ·mol⁻¹ → l'UV est proche des énergies de liaison",
-                      "Conséquence pratique : limiter le temps d'exposition des échantillons biologiques"],
-                     note="Aucune incertitude sur h, c et N_A : les incertitudes proviennent uniquement de "
-                          "A, ℓ et ε")
+                      'For comparison: a C–C bond ≈ 348 kJ·mol⁻¹ → UV is close to bond energies',
+                      'Practical consequence: limit the exposure time of biological samples'],
+                     note='No uncertainty on h, c and N_A: uncertainties come only from A, ℓ and ε')
 
-    d.equation_slide("Transmittance et absorbance", "Chapitre 1.3",
+    d.equation_slide('Transmittance and absorbance', "Section 1.3",
                      ["T = I / I₀        A = −log₁₀ T = log₁₀ (I₀/I)",
                       "A_totale(λ) = Σᵢ εᵢ(λ) · ℓ · cᵢ"],
-                     ["T est sans dimension et comprise entre 0 et 1 ; %T = 100 × T",
-                      "A est sans dimension, appelée aussi densité optique (DO)",
-                      "Propriété fondamentale : l'absorbance est ADDITIVE pour des espèces indépendantes",
-                      "C'est cette additivité qui autorise la soustraction du blanc et l'analyse "
-                      "multicomposants"],
-                     note="A = 1 → 90 % de la lumière absorbée ; A = 2 → 99 % ; A = 3 → 99,9 %")
+                     ['T is dimensionless and lies between 0 and 1; %T = 100 × T',
+                      'A is dimensionless, also called optical density (OD)',
+                      'Fundamental property: absorbance is ADDITIVE for independent species',
+                      'It is this additivity that allows blank subtraction and multicomponent analysis'],
+                     note='A = 1 → 90% of the light absorbed; A = 2 → 99%; A = 3 → 99.9%')
 
-    d.table_slide("Correspondance %T ↔ A", "Chapitre 1.3 — tableau de lecture",
-                  ["%T", "A", "Lumière absorbée", "Interprétation analytique"],
+    d.table_slide("Correspondance %T ↔ A", 'Section 1.3 — reading table',
+                  ["%T", "A", 'Light absorbed', 'Analytical interpretation'],
                   [["100 %", "0,000", "0 %", "blanc parfait"],
-                   ["79,4 %", "0,100", "20,6 %", "signal faible, erreur relative élevée"],
-                   ["63,1 %", "0,200", "36,9 %", "borne inférieure recommandée"],
-                   ["36,8 %", "0,434", "63,2 %", "optimum photométrique"],
-                   ["15,8 %", "0,800", "84,2 %", "borne supérieure recommandée"],
-                   ["10,0 %", "1,000", "90,0 %", "dilution conseillée"],
-                   ["1,0 %", "2,000", "99,0 %", "lumière parasite dominante"],
-                   ["0,1 %", "3,000", "99,9 %", "hors capacité usuelle"]], 14)
+                   ["79,4 %", "0,100", "20,6 %", 'weak signal, high relative error'],
+                   ["63,1 %", "0,200", "36,9 %", 'recommended lower bound'],
+                   ["36,8 %", "0,434", "63,2 %", 'photometric optimum'],
+                   ["15,8 %", "0,800", "84,2 %", 'recommended upper bound'],
+                   ["10,0 %", "1,000", "90,0 %", 'dilution advised'],
+                   ["1,0 %", "2,000", "99,0 %", 'stray light dominant'],
+                   ["0,1 %", "3,000", "99,9 %", 'beyond usual capability']], 14)
 
-    d.twocol_slide("Chromophores et auxochromes", "Chapitre 1.4",
-                   ["C=C, C=O, N=N, NO₂ et cycles aromatiques",
-                    "Trp, Tyr, Phe → 280 nm (protéines)",
-                    "Bases puriques et pyrimidiques → 260 nm",
+    d.twocol_slide('Chromophores and auxochromes', "Section 1.4",
+                   ['C=C, C=O, N=N, NO₂ and aromatic rings',
+                    'Trp, Tyr, Phe → 280 nm (proteins)',
+                    'Purine and pyrimidine bases → 260 nm',
                     "Liaison peptidique → 190–220 nm",
-                    "Hème (Fe-porphyrine) → bande de Soret 410 nm",
+                    'Heme (Fe-porphyrin) → Soret band 410 nm',
                     "NAD(P)H → 340 nm : suivi enzymatique"],
-                   ["Bathochrome : déplacement vers le rouge (conjugaison, solvant polaire sur π→π*)",
-                    "Hypsochrome : déplacement vers le bleu (n→π* en solvant protique)",
-                    "Hyperchrome : augmentation de ε — fusion de l'ADN, +30 à 40 % à 260 nm",
-                    "Hypochrome : diminution de ε — empilement des bases dans l'ADN natif"],
+                   ['Bathochromic: red shift (conjugation, polar solvent on π→π*)',
+                    'Hypsochromic: blue shift (n→π* in protic solvent)',
+                    'Hyperchromic: increase in ε — DNA melting, +30 to 40% at 260 nm',
+                    'Hypochromic: decrease in ε — base stacking in native DNA'],
                    "CHROMOPHORES BIOLOGIQUES", "EFFETS SPECTRAUX", LBLUE, NAVY, LAMBER, AMBER, 15)
 
     d.reflexion_slide(
-        "Pourquoi un ADN partiellement dénaturé donne-t-il une concentration surestimée de 20 à 40 % "
-        "lors d'un dosage à 260 nm ?",
-        ["Que devient l'empilement des bases lors de la dénaturation ?",
-         "Comment le couplage des dipôles de transition affecte-t-il ε ?",
-         "Dans quel sens varie l'absorbance mesurée ?",
-         "Quelle précaution expérimentale en découle pour comparer plusieurs échantillons ?"],
-        ["Dans l'ADN natif, l'empilement (stacking) couple les dipôles de transition des bases et ABAISSE "
-         "l'absorbance : c'est l'hypochromicité.",
-         "La dénaturation supprime ce couplage : ε augmente de 30 à 40 % — effet hyperchrome.",
-         "Le facteur de conversion 50 µg/mL est établi pour de l'ADN double brin natif : appliqué à un ADN "
-         "dénaturé, il surestime la concentration.",
-         "Précaution : tous les échantillons doivent être dans le même état conformationnel et à la même "
-         "température."])
+        'Why does partially denatured DNA give a concentration overestimated by 20 to 40% in a 260 nm assay?',
+        ['What happens to base stacking upon denaturation?',
+         'How does coupling of the transition dipoles affect ε?',
+         'In which direction does the measured absorbance change?',
+         'What experimental precaution follows for comparing several samples?'],
+        ['In native DNA, base stacking couples the transition dipoles of the bases and LOWERS the absorbance: this is hypochromicity.',
+         'Denaturation removes this coupling: ε increases by 30 to 40% — the hyperchromic effect.',
+         'The conversion factor 50 µg/mL is established for native double-stranded DNA: applied to denatured DNA, it overestimates the concentration.',
+         'Precaution: all samples must be in the same conformational state and at the same temperature.'])
 
     # ------------------------------------------------------------- Beer-Lambert
-    d.equation_slide("Loi de Beer-Lambert : démonstration", "Chapitre 2.1",
+    d.equation_slide('Beer–Lambert law: derivation', "Section 2.1",
                      ["dI = −σ·N·I·dx   ⟹   ln(I/I₀) = −σ·N·ℓ",
                       "A = log₁₀(I₀/I) = (σ·N_A / 2,303)·ℓ·c = ε·ℓ·c"],
-                     ["σ : section efficace de capture d'une particule absorbante (cm²)",
-                      "N : nombre de particules par unité de volume, N = N_A · c",
-                      "ε est donc proportionnel à la section efficace moléculaire",
-                      "ε dépend de λ, du solvant, du pH et de la température — jamais de c ni de ℓ"],
-                     note="Trois conditions de validité : monochromaticité · milieu homogène non diffusant · "
-                          "détecteur linéaire")
+                     ['σ: capture cross-section of an absorbing particle (cm²)',
+                      'N: number of particles per unit volume, N = N_A · c',
+                      'ε is therefore proportional to the molecular cross-section',
+                      'ε depends on λ, solvent, pH and temperature — never on c or ℓ'],
+                     note='Three validity conditions: monochromaticity · homogeneous non-scattering medium · linear detector')
 
-    d.figure_slide("Linéarité et optimum photométrique", "Chapitre 2.2 — figure 3",
+    d.figure_slide('Linearity and photometric optimum', "Section 2.2 — figure 3",
                    "fig03_beer_lambert",
-                   "Figure 3 — Atténuation, domaine de linéarité et erreur photométrique",
-                   ["(a) L'atténuation dépend du produit ε·ℓ·c",
+                   'Figure 3 — Attenuation, linear range and photometric error',
+                   ['(a) Attenuation depends on the product ε·ℓ·c',
                     "(b) Zone verte : 0,2 < A < 0,8",
-                    "En dessous : bruit du détecteur dominant",
-                    "Au-dessus : lumière parasite, saturation, agrégation",
-                    "(c) L'erreur relative Δc/c passe par un minimum à A = 0,434",
+                    'Below: detector noise dominant',
+                    'Above: stray light, saturation, aggregation',
+                    '(c) The relative error Δc/c passes through a minimum at A = 0.434',
                     "→ T = 36,8 %, soit 1/e",
-                    "→ Δc/c ≈ 1,15 % pour ΔT = 0,5 %"])
+                    '→ Δc/c ≈ 1.15% for ΔT = 0.5%'])
 
-    d.equation_slide("Justification du domaine 0,2 < A < 0,8", "Chapitre 2.2 — métrologie",
+    d.equation_slide('Justification of the 0.2 < A < 0.8 range', 'Section 2.2 — metrology',
                      ["Δc/c = ΔA/A = 0,4343 · ΔT / (T · A)",
                       "d(Δc/c)/dA = 0   ⟹   A = 1/ln 10 = 0,4343   (T = 36,8 %)"],
-                     ["A < 0,2 : le signal utile devient comparable au bruit du détecteur et à la dérive de "
-                      "ligne de base — l'erreur relative atteint 4,9 % à A = 0,05",
-                      "A > 0,8 : la lumière parasite plafonne l'absorbance mesurable (0,1 % de stray light "
-                      "limite A à 3,0) et les déviations chimiques apparaissent",
-                      "Conduite à tenir : diluer si A > 0,8 · concentrer ou allonger ℓ si A < 0,2"],
-                     note="Le domaine [0,2 ; 0,8] est celui où l'erreur reste inférieure à environ 1,5 fois "
-                          "l'erreur minimale")
+                     ['A < 0.2: the useful signal becomes comparable to detector noise and baseline drift — the relative error reaches 4.9% at A = 0.05',
+                      'A > 0.8: stray light caps the measurable absorbance (0.1% stray light limits A to 3.0) and chemical deviations appear',
+                      'Course of action: dilute if A > 0.8 · concentrate or lengthen ℓ if A < 0.2'],
+                     note='The range [0.2, 0.8] is where the error stays below about 1.5 times the minimum error')
 
-    d.table_slide("Erreur photométrique en pratique", "Chapitre 2.2 — ΔT = 0,5 %",
-                  ["A", "T (%)", "Δc/c (%)", "Verdict opérationnel"],
+    d.table_slide('Photometric error in practice', "Section 2.2 — ΔT = 0.5%",
+                  ["A", "T (%)", "Δc/c (%)", 'Operational verdict'],
                   [["0,050", "89,1", "4,88", "inacceptable — concentrer"],
-                   ["0,100", "79,4", "2,74", "médiocre"],
+                   ["0,100", "79,4", "2,74", 'poor'],
                    ["0,200", "63,1", "1,72", "acceptable — borne basse"],
-                   ["0,434", "36,8", "1,15", "optimum photométrique"],
+                   ["0,434", "36,8", "1,15", 'photometric optimum'],
                    ["0,600", "25,1", "1,20", "excellent"],
                    ["0,800", "15,8", "1,37", "acceptable — borne haute"],
-                   ["1,000", "10,0", "1,63", "dégradé"],
+                   ["1,000", "10,0", "1,63", 'degraded'],
                    ["1,500", "3,16", "3,05", "mauvais — diluer"],
                    ["2,000", "1,00", "6,51", "non exploitable"]], 14)
 
-    d.twocol_slide("Les trois familles de déviations", "Chapitre 2.3",
-                   ["CHIMIQUES (réelles)",
-                    "  Dimérisation, agrégation à forte concentration",
-                    "  Équilibres acido-basiques (dichromate/chromate)",
-                    "  Variation de ε avec la force ionique",
-                    "  Remède : tamponner, diluer, force ionique constante",
+    d.twocol_slide('The three families of deviations', "Section 2.3",
+                   ['CHEMICAL (true)',
+                    '  Dimerization, aggregation at high concentration',
+                    '  Acid–base equilibria (dichromate/chromate)',
+                    '  Variation of ε with ionic strength',
+                    '  Remedy: buffer, dilute, constant ionic strength',
                     "PHYSIQUES",
-                    "  Diffusion Rayleigh en λ⁻⁴, turbidité, bulles",
-                    "  Fluorescence de l'échantillon",
-                    "  Remède : filtration 0,22 µm, correction à 320 nm"],
+                    '  Rayleigh scattering in λ⁻⁴, turbidity, bubbles',
+                    '  Fluorescence of the sample',
+                    '  Remedy: 0.22 µm filtration, correction at 320 nm'],
                    ["INSTRUMENTALES",
-                    "  Lumière polychromatique : SBW trop large",
-                    "  Règle : SBW ≤ 1/10 de la largeur à mi-hauteur du pic",
-                    "  Lumière parasite (ordres supérieurs, réflexions)",
-                    "  Non-linéarité du détecteur",
-                    "CORRECTION DE TURBIDITÉ",
+                    '  Polychromatic light: SBW too wide',
+                    '  Rule: SBW ≤ 1/10 of the peak width at half maximum',
+                    '  Stray light (higher orders, reflections)',
+                    '  Detector non-linearity',
+                    'TURBIDITY CORRECTION',
                     "  A_corr(λ) = A_mes(λ) − A(320 nm)",
-                    "  Valable si la diffusion varie peu sur l'intervalle"],
-                   "DÉVIATIONS CHIMIQUES ET PHYSIQUES", "DÉVIATIONS INSTRUMENTALES",
+                    '  Valid if scattering varies little across the interval'],
+                   'CHEMICAL AND PHYSICAL DEVIATIONS', 'INSTRUMENTAL DEVIATIONS',
                    LRED, RED, LAMBER, AMBER, 14.5)
 
-    d.equation_slide("Analyse multicomposants", "Chapitre 2.4",
+    d.equation_slide("Multicomponent analysis", "Section 2.4",
                      ["A(λ₁) = ε_X(λ₁)·ℓ·c_X + ε_Y(λ₁)·ℓ·c_Y",
                       "A(λ₂) = ε_X(λ₂)·ℓ·c_X + ε_Y(λ₂)·ℓ·c_Y",
-                      "Warburg-Christian : [Protéine] (mg/mL) = 1,55 × A₂₈₀ − 0,76 × A₂₆₀"],
-                     ["Système linéaire n×n résolu par la méthode de Cramer",
-                      "Condition : spectres suffisamment distincts (déterminant non voisin de zéro)",
-                      "Règle pratique : choisir les longueurs d'onde aux maxima respectifs",
-                      "Un système mal conditionné amplifie fortement les erreurs de mesure"])
+                      'Warburg–Christian: [Protein] (mg/mL) = 1.55 × A₂₈₀ − 0.76 × A₂₆₀'],
+                     ["n×n linear system solved by Cramer's rule",
+                      'Condition: sufficiently distinct spectra (determinant not close to zero)',
+                      'Practical rule: choose the wavelengths at the respective maxima',
+                      'An ill-conditioned system strongly amplifies measurement errors'])
 
     # ------------------------------------------------------------ instrumentation
-    d.figure_slide("Architecture instrumentale", "Chapitre 3.1 — figure 2",
+    d.figure_slide("Instrument architecture", "Section 3.1 — figure 2",
                    "fig02_architecture",
-                   "Figure 2 — Montages monofaisceau et double faisceau")
+                   'Figure 2 — Single-beam and double-beam layouts')
 
-    d.table_slide("Sources lumineuses", "Chapitre 3.2",
-                  ["Source", "Domaine", "Durée de vie", "Caractéristiques"],
-                  [["Deutérium D₂", "190–400 nm", "≈ 1 000 h", "spectre continu, fenêtre silice, "
-                    "commutation vers 330–350 nm"],
-                   ["Halogène tungstène", "330–1 100 nm", "≈ 2 000 h", "corps noir ≈ 3 000 K, cycle halogène"],
-                   ["Xénon pulsé", "190–1 100 nm", "> 10⁹ éclairs", "forte intensité, source unique, "
-                    "spectrofluorimétrie"],
-                   ["LED", "raie étroite", "> 50 000 h", "photomètres dédiés, lecteurs de plaques, terrain"],
-                   ["Laser", "monochromatique", "variable", "SPR, DLS, cytométrie en flux"]], 14)
+    d.table_slide("Light sources", "Section 3.2",
+                  ["Source", "Domaine", 'Lifetime', 'Characteristics'],
+                  [['Deuterium D₂', "190–400 nm", "≈ 1 000 h", 'continuum, silica window, switchover around 330–350 nm'],
+                   ['Tungsten halogen', "330–1 100 nm", "≈ 2 000 h", 'black body ≈ 3 000 K, halogen cycle'],
+                   ['Pulsed xenon', "190–1 100 nm", '> 10⁹ flashes', 'high intensity, single source, spectrofluorimetry'],
+                   ["LED", 'narrow line', "> 50 000 h", 'dedicated photometers, plate readers, field use'],
+                   ["Laser", "monochromatique", "variable", 'SPR, DLS, flow cytometry']], 14)
 
-    d.bullets_slide("Monochromateur et résolution", "Chapitre 3.3",
-                    ["Montage Czerny-Turner : fente d'entrée → collimateur → réseau → focalisation → "
-                     "fente de sortie",
-                     "Réseau holographique gravé : 1 200 à 2 400 traits par millimètre",
-                     "Relation du réseau : m·λ = d·(sin i + sin θ)",
-                     "Bande passante spectrale (SBW) proportionnelle à la largeur de fente",
-                     "  Appareil de paillasse : SBW fixe de 2 nm",
-                     "  Appareil de recherche : 0,1 à 5 nm réglables",
-                     "Compromis : réduire la SBW améliore la résolution mais dégrade le rapport signal/bruit"],
+    d.bullets_slide('Monochromator and resolution', "Section 3.3",
+                    ['Czerny–Turner layout: entrance slit → collimator → grating → focusing → exit slit',
+                     'Holographic ruled grating: 1 200 to 2 400 lines per millimetre',
+                     'Grating equation: m·λ = d·(sin i + sin θ)',
+                     'Spectral bandwidth (SBW) proportional to the slit width',
+                     '  Benchtop instrument: fixed SBW of 2 nm',
+                     '  Research instrument: 0.1 to 5 nm, adjustable',
+                     'Trade-off: reducing the SBW improves resolution but degrades the signal-to-noise ratio'],
                     17,
-                    banner="Un filtre passe-haut est indispensable au-delà de 350 nm : sans lui, le second "
-                           "ordre de 300 nm contamine la mesure à 600 nm", bcolor=("red",))
+                    banner='A high-pass filter is essential above 350 nm: without it, the second order of 300 nm contaminates the measurement at 600 nm', bcolor=("red",))
 
-    d.table_slide("Choix de la cuve", "Chapitre 3.4 — matériaux et domaines",
-                  ["Matériau", "Transparence", "Volume", "Usage"],
-                  [["Quartz Suprasil", "190–2 500 nm", "50 µL – 3,5 mL", "obligatoire en UV, réutilisable"],
+    d.table_slide('Choice of cuvette', 'Section 3.4 — materials and ranges',
+                  ['Material', "Transparence", "Volume", "Usage"],
+                  [["Quartz Suprasil", "190–2 500 nm", "50 µL – 3,5 mL", 'mandatory in the UV, reusable'],
                    ["Verre optique", "340–2 500 nm", "1–3,5 mL", "visible uniquement"],
-                   ["Polystyrène", "340–800 nm", "1,5–3 mL", "jetable, Bradford et BCA"],
+                   ['Polystyrene', "340–800 nm", "1,5–3 mL", 'disposable, Bradford and BCA'],
                    ["PMMA acrylique", "285–800 nm", "1,5–3 mL", "jetable, utilisable vers 300 nm"],
-                   ["Microcuve quartz", "190–2 500 nm", "5–70 µL", "échantillons précieux"],
-                   ["Microplaque PS", "340–800 nm", "100–300 µL", "haut débit, ℓ variable"],
-                   ["Microplaque UV-Star®", "220–800 nm", "100–300 µL", "dosage UV en plaque"]], 14,
-                  note="En microplaque, ℓ dépend du volume : 200 µL dans un puits de 0,32 cm² → ℓ ≈ 0,62 cm. "
-                       "Utiliser la correction automatique de trajet optique (bandes de l'eau 977 / 900 nm).")
+                   ["Microcuve quartz", "190–2 500 nm", "5–70 µL", 'precious samples'],
+                   ["Microplaque PS", "340–800 nm", "100–300 µL", 'high throughput, variable ℓ'],
+                   ["UV-Star® microplate", "220–800 nm", "100–300 µL", "UV assay in plate format"]], 14,
+                  note='In a microplate, ℓ depends on the volume: 200 µL in a 0.32 cm² well → ℓ ≈ 0.62 cm. Use the automatic pathlength correction (water bands at 977 / 900 nm).')
 
-    d.table_slide("Plan de contrôle qualité", "Chapitre 3.6 — métrologie de l'instrument",
-                  ["Paramètre", "Étalon / méthode", "Critère", "Périodicité"],
+    d.table_slide('Quality control plan', 'Section 3.6 — instrument metrology',
+                  ['Parameter', 'Standard / method', 'Criterion', 'Frequency'],
                   [["Exactitude en λ", "filtre holmium (241,5 / 287,2 / 361,3 / 536,4 nm)", "± 1 nm",
                     "trimestrielle"],
-                   ["Exactitude photométrique", "K₂Cr₂O₇ 60 mg/L, A₂₅₇ = 0,865", "± 1 %", "trimestrielle"],
-                   ["Lumière parasite", "NaNO₂ 50 g/L à 340 nm", "A > 2,0", "semestrielle"],
-                   ["Bruit et dérive", "balayage à blanc 200–800 nm", "bruit < 0,001 A", "mensuelle"],
-                   ["Résolution", "toluène/hexane, A₂₆₉/A₂₆₆", "> 1,5 (SBW 2 nm)", "annuelle"],
-                   ["Cuves appariées", "eau ultrapure, mesure croisée", "ΔA < 0,005", "chaque série"]], 13.5)
+                   ['Photometric accuracy', "K₂Cr₂O₇ 60 mg/L, A₂₅₇ = 0,865", "± 1 %", "trimestrielle"],
+                   ['Stray light', 'NaNO₂ 50 g/L at 340 nm', "A > 2,0", "semestrielle"],
+                   ['Noise and drift', 'blank scan 200–800 nm', "bruit < 0,001 A", "mensuelle"],
+                   ['Resolution', 'toluene/hexane, A₂₆₉/A₂₆₆', "> 1,5 (SBW 2 nm)", "annuelle"],
+                   ['Matched cuvettes', 'ultrapure water, cross measurement', "ΔA < 0,005", 'every run']], 13.5)
 
-    d.bullets_slide("Séquence opératoire standard", "Chapitre 3.6 — bonnes pratiques",
-                    ["Allumer et stabiliser 15 à 20 min (30 min pour la lampe D₂)",
-                     "Sélectionner la longueur d'onde et la bande passante",
-                     "Réaliser l'autozéro sur un blanc de matrice STRICTEMENT identique",
-                     "Rincer la cuve trois fois avec la solution à mesurer",
-                     "Essuyer les faces optiques au papier non pelucheux, vérifier l'absence de bulles",
-                     "Orienter la cuve toujours dans le même sens (repère gravé)",
-                     "Mesurer en triplicat et éliminer la première lecture"], 17.5,
-                    banner="Toute anomalie analytique doit d'abord être recherchée dans la chaîne "
-                           "instrumentale avant d'être attribuée à l'échantillon", bcolor=("blue",))
+    d.bullets_slide('Standard operating sequence', "Section 3.6 — good practice",
+                    ['Switch on and stabilize for 15 to 20 min (30 min for the D₂ lamp)',
+                     'Select the wavelength and the bandwidth',
+                     'Auto-zero on a STRICTLY identical matrix blank',
+                     'Rinse the cuvette three times with the solution to be measured',
+                     'Wipe the optical faces with lint-free paper, check for bubbles',
+                     'Always orient the cuvette the same way (engraved mark)',
+                     'Measure in triplicate and discard the first reading'], 17.5,
+                    banner='Any analytical anomaly must first be sought in the instrumental chain before being attributed to the sample', bcolor=("blue",))
 
     d.reflexion_slide(
-        "Une droite d'étalonnage parfaitement linéaire jusqu'à A = 0,9 se courbe brutalement vers le bas "
-        "au-delà. Trois hypothèses, et comment les départager expérimentalement ?",
-        ["La courbure est-elle due à l'échantillon ou à l'instrument ?",
-         "Que se passe-t-il si vous diluez le point aberrant d'un facteur 2 ?",
-         "Que donne un contrôle de lumière parasite au NaNO₂ ?",
-         "Quel rôle peut jouer la bande passante spectrale ?"],
-        ["Hypothèse 1 — lumière parasite : tester avec NaNO₂ 50 g/L à 340 nm ; si A < 2,0 l'instrument est "
-         "en cause.",
-         "Hypothèse 2 — déviation chimique (agrégation, équilibre) : diluer le point d'un facteur 2 ; si "
-         "2 × A_dilué > A_direct, la déviation est réelle.",
-         "Hypothèse 3 — bande passante trop large : réduire la SBW de 2 à 0,5 nm et refaire la mesure ; "
-         "une amélioration de la linéarité confirme.",
-         "Démarche générale : isoler une variable à la fois, en commençant par l'instrument."])
+        'A calibration line that is perfectly linear up to A = 0.9 curves sharply downwards beyond. Three hypotheses, and how would you distinguish them experimentally?',
+        ['Is the curvature due to the sample or to the instrument?',
+         'What happens if you dilute the outlying point twofold?',
+         'What does a NaNO₂ stray-light check give?',
+         'What role can the spectral bandwidth play?'],
+        ['Hypothesis 1 — stray light: test with NaNO₂ 50 g/L at 340 nm; if A < 2.0 the instrument is at fault.',
+         'Hypothesis 2 — chemical deviation (aggregation, equilibrium): dilute the point twofold; if 2 × A_diluted > A_direct, the deviation is real.',
+         'Hypothesis 3 — bandwidth too wide: reduce the SBW from 2 to 0.5 nm and repeat the measurement; an improvement in linearity confirms it.',
+         'General approach: isolate one variable at a time, starting with the instrument.'])
 
-    d.recap_slide("Récapitulatif — Partie 1",
-                  [("PHYSIQUE", ["E = hc/λ, condition de résonance",
+    d.recap_slide('Recap — Part 1',
+                  [("PHYSIQUE", ['E = hc/λ, the resonance condition',
                                  "Bandes larges 20–80 nm",
-                                 "Chromophores : 260 nm ADN, 280 nm protéines",
-                                 "Hyper/hypochromicité de l'ADN"]),
-                   ("LOI ET VALIDITÉ", ["A = ε·ℓ·c, absorbance additive",
-                                        "Optimum à A = 0,434 (T = 36,8 %)",
-                                        "Domaine de travail 0,2 < A < 0,8",
-                                        "Déviations : chimiques, instrumentales, physiques"]),
-                   ("INSTRUMENT", ["Source · monochromateur · cuve · détecteur",
-                                   "Double faisceau = immunité à la dérive",
+                                 'Chromophores: 260 nm DNA, 280 nm proteins',
+                                 'Hyper/hypochromicity of DNA']),
+                   ('LAW AND VALIDITY', ["A = ε·ℓ·c, absorbance additive",
+                                        'Optimum at A = 0.434 (T = 36.8%)',
+                                        'Working range 0.2 < A < 0.8',
+                                        'Deviations: chemical, instrumental, physical']),
+                   ("INSTRUMENT", ['Source · monochromator · cuvette · detector',
+                                   'Double beam = immunity to drift',
                                    "Quartz obligatoire sous 340 nm",
                                    "CQ : holmium, dichromate, NaNO₂"])],
-                  formule="A = ε · ℓ · c     avec     0,2 < A < 0,8")
+                  formule='A = ε · ℓ · c     with     0.2 < A < 0.8')
 
     # ====================================================== PARTIE 2
-    d.section_slide("PARTIE 2 — CHAPITRES 4 ET 5",
-                    "Dosages quantitatifs : acides nucléiques et protéines",
-                    ["Absorption des bases nucléiques à 260 nm",
-                     "Facteurs de conversion et calcul de concentration",
-                     "Ratios A₂₆₀/A₂₈₀ et A₂₆₀/A₂₃₀ : diagnostic des contaminants",
-                     "Dosage protéique : A₂₈₀, Bradford, Lowry, BCA",
-                     "Étalonnage, régression, limites de détection et de quantification"])
+    d.section_slide("PART 2 — CHAPTERS 4 AND 5",
+                    'Quantitative assays: nucleic acids and proteins',
+                    ['Absorption of nucleic bases at 260 nm',
+                     'Conversion factors and concentration calculation',
+                     'A₂₆₀/A₂₈₀ and A₂₆₀/A₂₃₀ ratios: diagnosing contaminants',
+                     'Protein assay: A₂₈₀, Bradford, Lowry, BCA',
+                     'Calibration, regression, limits of detection and quantification'])
 
-    d.bullets_slide("Pourquoi 260 nm ?", "Chapitre 4.1",
-                    ["Bases puriques (A, G) et pyrimidiques (C, T, U) : hétérocycles aromatiques",
-                     "Transitions π→π* culminant entre 253 et 271 nm",
-                     "La somme pondérée place le maximum de l'ADN et de l'ARN à 260 nm",
-                     "Le squelette phosphodiester et le désoxyribose n'absorbent pas au-delà de 230 nm",
-                     "ε₂₆₀ des nucléotides : dAMP 15 400 · dGMP 11 500 · dTMP 8 700 · dCMP 7 400 "
-                     "L·mol⁻¹·cm⁻¹"], 17,
-                    banner="Pour un oligonucléotide de séquence connue, préférer le calcul exact par la "
-                           "méthode du plus proche voisin au facteur empirique 33", bcolor=("amber",))
+    d.bullets_slide("Why 260 nm?", "Section 4.1",
+                    ['Purine (A, G) and pyrimidine (C, T, U) bases: aromatic heterocycles',
+                     'π→π* transitions peaking between 253 and 271 nm',
+                     'The weighted sum places the maximum of DNA and RNA at 260 nm',
+                     'The phosphodiester backbone and deoxyribose do not absorb above 230 nm',
+                     'ε₂₆₀ of the nucleotides: dAMP 15 400 · dGMP 11 500 · dTMP 8 700 · dCMP 7 400 L·mol⁻¹·cm⁻¹'], 17,
+                    banner='For an oligonucleotide of known sequence, prefer the exact nearest-neighbour calculation to the empirical factor 33', bcolor=("amber",))
 
-    d.equation_slide("Calcul de concentration", "Chapitre 4.2",
+    d.equation_slide('Concentration calculation', "Section 4.2",
                      ["C (µg/mL) = A₂₆₀ × F × d",
                       "F = 50 (ADN db) · 33 (ADN sb, oligo) · 40 (ARN)"],
-                     ["A₂₆₀ : absorbance corrigée de la ligne de base à 320 nm",
-                      "F : facteur de conversion pour A = 1 sur un trajet de 1 cm",
-                      "d : facteur de dilution appliqué avant la mesure",
+                     ['A₂₆₀: absorbance corrected for the baseline at 320 nm',
+                      'F: conversion factor for A = 1 over a 1 cm path',
+                      'd: dilution factor applied before the measurement',
                       "Exemple : A₂₆₀ = 0,281, dilution 1/50 → C = 0,281 × 50 × 50 = 702,5 ng/µL"],
-                     note="Corriger systématiquement : A_corr = A_mesuré − A₃₂₀")
+                     note='Always correct: A_corr = A_measured − A₃₂₀')
 
-    d.figure_slide("Spectres et ratios de pureté", "Chapitre 4.3 — figure 5",
+    d.figure_slide('Spectra and purity ratios', "Section 4.3 — figure 5",
                    "fig05_adn",
-                   "Figure 5 — Spectres UV et grille d'interprétation des ratios")
+                   'Figure 5 — UV spectra and ratio interpretation chart')
 
-    d.table_slide("Interprétation des ratios", "Chapitre 4.3 — diagnostic et conduite à tenir",
-                  ["Observation", "Cause probable", "Conséquence", "Action"],
+    d.table_slide('Interpretation of the ratios', 'Section 4.3 — diagnosis and course of action',
+                  ["Observation", "Cause probable", 'Consequence', "Action"],
                   [["A₂₆₀/A₂₈₀ ≈ 1,8", "ADN pur", "aucune", "poursuivre"],
                    ["A₂₆₀/A₂₈₀ ≈ 2,0", "ARN pur", "aucune", "poursuivre"],
-                   ["A₂₆₀/A₂₈₀ < 1,7", "protéines, phénol", "inhibition PCR et enzymes",
-                    "protéinase K, colonne"],
-                   ["A₂₆₀/A₂₈₀ > 2,1", "ARN, nucléotides libres", "surestimation", "RNase A puis purification"],
-                   ["A₂₆₀/A₂₃₀ = 2,0–2,2", "pas de sels ni solvants", "aucune", "poursuivre"],
-                   ["A₂₆₀/A₂₃₀ < 1,8", "guanidine, EDTA, glucides", "inhibition ligases et polymérases",
-                    "précipitation, lavage éthanol 70 %"],
-                   ["A₃₂₀ > 0,02", "turbidité, particules", "surestimation globale",
+                   ["A₂₆₀/A₂₈₀ < 1,7", 'proteins, phenol', 'inhibition of PCR and enzymes',
+                    'proteinase K, spin column'],
+                   ["A₂₆₀/A₂₈₀ > 2,1", 'RNA, free nucleotides', "surestimation", "RNase A puis purification"],
+                   ["A₂₆₀/A₂₃₀ = 2,0–2,2", 'no salts or solvents', "aucune", "poursuivre"],
+                   ["A₂₆₀/A₂₃₀ < 1,8", "guanidine, EDTA, glucides", 'inhibition of ligases and polymerases',
+                    'precipitation, 70% ethanol wash'],
+                   ["A₃₂₀ > 0,02", 'turbidity, particles', "surestimation globale",
                     "centrifugation 12 000 g, filtration"]], 13,
-                  note="Les ratios qualifient la PURETÉ, jamais la quantité ni l'intégrité : un ADN "
-                       "totalement fragmenté peut afficher un ratio parfait de 1,80.")
+                  note='The ratios qualify PURITY, never quantity or integrity: completely fragmented DNA can display a perfect ratio of 1.80.')
 
-    d.table_slide("UV, fluorimétrie ou qPCR ?", "Chapitre 4.5 — comparaison des méthodes",
-                  ["Critère", "UV A₂₆₀", "Fluorimétrie", "qPCR"],
+    d.table_slide('UV, fluorimetry or qPCR?', 'Section 4.5 — comparison of methods',
+                  ['Criterion', "UV A₂₆₀", 'Fluorimetry', "qPCR"],
                   [["Gamme", "2–15 000 ng/µL", "0,01–120 ng/µL", "10⁻⁵–10² ng/µL"],
-                   ["Spécificité", "faible (nucléotides inclus)", "élevée (dsDNA, ssDNA, ARN)",
-                    "très élevée (séquence)"],
-                   ["Contaminants", "sensible", "peu sensible", "sensible aux inhibiteurs"],
-                   ["Info. de pureté", "oui (ratios)", "non", "non"],
-                   ["Durée (10 éch.)", "≈ 5 min", "≈ 20 min", "≈ 90 min"],
-                   ["Coût / échantillon", "négligeable", "1–2 €", "2–5 €"]], 14,
-                  note="Toute quantification destinée au NGS doit être confirmée par fluorimétrie, "
-                       "spécifique de l'ADN double brin.")
+                   ['Specificity', 'low (free nucleotides included)', 'high (dsDNA, ssDNA, RNA)',
+                    'very high (sequence)'],
+                   ["Contaminants", "sensible", "peu sensible", 'sensitive to inhibitors'],
+                   ['Purity info.', "oui (ratios)", "non", "non"],
+                   ['Time (10 samples)', "≈ 5 min", "≈ 20 min", "≈ 90 min"],
+                   ['Cost / sample', 'negligible', "1–2 €", "2–5 €"]], 14,
+                  note='Any quantification intended for NGS must be confirmed by fluorimetry, which is specific for double-stranded DNA.')
 
     d.reflexion_slide(
-        "A₂₆₀ = 0,412 · A₂₈₀ = 0,271 · A₂₃₀ = 0,340 · A₃₂₀ = 0,035. Que concluez-vous et que faites-vous ?",
-        ["Quelle est la première opération à effectuer sur ces valeurs ?",
-         "Calculez les deux ratios APRÈS correction.",
-         "Quel type de contaminant chaque ratio révèle-t-il ?",
-         "La concentration calculée est-elle fiable ?"],
-        ["A₃₂₀ = 0,035 > 0,02 : turbidité anormale → corriger. A₂₆₀ = 0,377 ; A₂₈₀ = 0,236 ; A₂₃₀ = 0,305.",
-         "A₂₆₀/A₂₈₀ = 1,60 (< 1,7) → protéines ou phénol résiduel.",
+        'A₂₆₀ = 0.412 · A₂₈₀ = 0.271 · A₂₃₀ = 0.340 · A₃₂₀ = 0.035. What do you conclude and what do you do?',
+        ['What is the first operation to perform on these values?',
+         'Calculate both ratios AFTER correction.',
+         'Which type of contaminant does each ratio reveal?',
+         'Is the calculated concentration reliable?'],
+        ['A₃₂₀ = 0.035 > 0.02: abnormal turbidity → correct. A₂₆₀ = 0.377; A₂₈₀ = 0.236; A₂₃₀ = 0.305.',
+         'A₂₆₀/A₂₈₀ = 1.60 (< 1.7) → residual protein or phenol.',
          "A₂₆₀/A₂₃₀ = 1,24 (< 1,8) → sels chaotropiques, EDTA ou glucides.",
-         "C apparente = 18,9 µg/mL mais peu fiable : les contaminants absorbent aussi à 260 nm. "
-         "Centrifuger, repurifier par précipitation éthanolique, refaire le spectre, confirmer par "
-         "fluorimétrie et contrôler l'intégrité sur gel."])
+         'Apparent C = 18.9 µg/mL but unreliable: the contaminants also absorb at 260 nm. Centrifuge, repurify by ethanol precipitation, record the spectrum again, confirm by fluorimetry and check integrity on a gel.'])
 
     # --------------------------------------------------------- proteines
-    d.equation_slide("Dosage par A₂₈₀ : relation d'Edelhoch", "Chapitre 5.1",
+    d.equation_slide('A₂₈₀ assay: the Edelhoch relation', "Section 5.1",
                      ["ε₂₈₀ = n_Trp × 5 500 + n_Tyr × 1 490 + n_Cystine × 125",
                       "A¹%₁cm = ε₂₈₀ × 10 / M"],
-                     ["Le tryptophane domine largement la réponse : ε = 5 500 L·mol⁻¹·cm⁻¹",
-                      "La tyrosine contribue pour 1 490, la cystine seulement pour 125",
+                     ['Tryptophan dominates the response by far: ε = 5 500 L·mol⁻¹·cm⁻¹',
+                      'Tyrosine contributes 1 490, cystine only 125',
                       "Exemple BSA (66 430 g/mol, 2 Trp, 20 Tyr, 17 S-S) : ε₂₈₀ = 43 824 → A¹%₁cm = 6,6",
-                      "Méthode non destructive : l'échantillon est intégralement récupéré"],
-                     note="Une protéine dépourvue de Trp et de Tyr est INVISIBLE à 280 nm : le dosage A₂₈₀ "
-                          "n'est pas universel et suppose de connaître la séquence")
+                      'Non-destructive method: the sample is recovered in full'],
+                     note='A protein devoid of Trp and Tyr is INVISIBLE at 280 nm: the A₂₈₀ assay is not universal and presupposes knowledge of the sequence')
 
-    d.figure_slide("Comparaison des dosages protéiques", "Chapitre 5.2 à 5.4 — figure 6",
+    d.figure_slide('Comparison of protein assays', 'Sections 5.2 to 5.4 — figure 6',
                    "fig06_proteines",
-                   "Figure 6 — Gammes, chimies et linéarité de A₂₈₀, Bradford, Lowry et BCA")
+                   'Figure 6 — Ranges, chemistries and linearity of A₂₈₀, Bradford, Lowry and BCA')
 
-    d.twocol_slide("Bradford et Lowry", "Chapitres 5.2 et 5.3",
+    d.twocol_slide('Bradford and Lowry', 'Sections 5.2 and 5.3',
                    ["Coomassie G-250 : forme cationique rouge (470 nm) → forme anionique bleue (595 nm)",
-                    "Liaison aux résidus Arg, Lys, His et aromatiques",
-                    "5 min à 20 °C · gamme 20–1 500 µg/mL (micro : 1–25)",
-                    "+ rapide, simple, peu coûteux, compatible DTT et EDTA",
-                    "− variabilité inter-protéines ±30 %, incompatible détergents, réponse non linéaire"],
-                   ["Étape 1 : biuret — Cu²⁺ + liaisons peptidiques → Cu⁺ en milieu alcalin",
-                    "Étape 2 : réduction du Folin-Ciocalteu → bleu de molybdène, lu à 750 nm",
-                    "40 min en deux étapes chronométrées · gamme 10–1 000 µg/mL",
-                    "+ sensibilité, variabilité modérée ±15 %",
-                    "− très nombreuses interférences (Tris, EDTA, sucres, thiols), coloration instable"],
+                    'Binding to Arg, Lys, His and aromatic residues',
+                    '5 min at 20 °C · range 20–1 500 µg/mL (micro: 1–25)',
+                    '+ fast, simple, inexpensive, compatible with DTT and EDTA',
+                    '− protein-to-protein variability ±30%, incompatible with detergents, non-linear response'],
+                   ['Step 1: biuret — Cu²⁺ + peptide bonds → Cu⁺ in alkaline medium',
+                    'Step 2: reduction of Folin–Ciocalteu → molybdenum blue, read at 750 nm',
+                    '40 min in two timed steps · range 10–1 000 µg/mL',
+                    '+ sensitivity, moderate variability ±15%',
+                    '− very numerous interferences (Tris, EDTA, sugars, thiols), unstable colour'],
                    "BRADFORD (595 nm)", "LOWRY (750 nm)", LBLUE, NAVY, LAMBER, AMBER, 14.5)
 
-    d.bullets_slide("Méthode BCA (Smith, 1985)", "Chapitre 5.4",
-                    ["Étape 1 : réaction du biuret — les protéines réduisent Cu²⁺ en Cu⁺ en milieu alcalin",
-                     "Étape 2 : 2 BCA + Cu⁺ → chélate pourpre très stable, lu à 562 nm",
-                     "Conditions : 30 min à 37 °C (standard) ou 2 h à 37 °C (micro, 0,5–20 µg/mL)",
+    d.bullets_slide('BCA method (Smith, 1985)', "Section 5.4",
+                    ['Step 1: biuret reaction — proteins reduce Cu²⁺ to Cu⁺ in alkaline medium',
+                     'Step 2: 2 BCA + Cu⁺ → very stable purple chelate, read at 562 nm',
+                     'Conditions: 30 min at 37 °C (standard) or 2 h at 37 °C (micro, 0.5–20 µg/mL)',
                      "Avantages :",
-                     "  Compatible SDS 5 %, Triton X-100, NP-40, urée 6 M, guanidine 4 M",
-                     "  Réponse quasi linéaire, faible variabilité inter-protéines (±10 %)",
-                     "Inconvénients :",
-                     "  Sensible aux réducteurs (DTT > 1 mM, β-mercaptoéthanol) et aux sucres réducteurs",
-                     "  Dépendance thermique : traiter étalons et échantillons rigoureusement à l'identique"],
+                     '  Compatible with 5% SDS, Triton X-100, NP-40, 6 M urea, 4 M guanidine',
+                     '  Near-linear response, low protein-to-protein variability (±10%)',
+                     'Drawbacks:',
+                     '  Sensitive to reducing agents (DTT > 1 mM, β-mercaptoethanol) and reducing sugars',
+                     '  Temperature dependence: treat standards and samples strictly identically'],
                     16,
-                    banner="Méthode de référence pour les lysats cellulaires en tampon complexe",
+                    banner='Reference method for cell lysates in complex buffers',
                     bcolor=("green",))
 
-    d.table_slide("Tableau décisionnel des dosages protéiques", "Chapitre 5.5",
-                  ["Critère", "A₂₈₀", "Bradford", "Lowry", "BCA"],
-                  [["λ de lecture", "280 nm", "595 nm", "750 nm", "562 nm"],
+    d.table_slide('Decision table for protein assays', "Section 5.5",
+                  ['Criterion', "A₂₈₀", "Bradford", "Lowry", "BCA"],
+                  [['Reading λ', "280 nm", "595 nm", "750 nm", "562 nm"],
                    ["Gamme (µg/mL)", "50–3 000", "20–1 500", "10–1 000", "20–2 000"],
-                   ["Durée", "1 min", "10 min", "45 min", "35 min"],
-                   ["Échantillon récupérable", "oui", "non", "non", "non"],
-                   ["Variabilité", "très élevée", "±30 %", "±15 %", "±10 %"],
-                   ["Détergents", "gênants", "interfèrent", "interfèrent", "compatibles"],
-                   ["Réducteurs", "sans effet", "compatibles", "interfèrent", "interfèrent"],
-                   ["Acides nucléiques", "interfèrent", "peu", "peu", "peu"],
-                   ["Usage type", "protéine pure", "criblage rapide", "historique", "lysats complexes"]], 13)
+                   ['Duration', "1 min", "10 min", "45 min", "35 min"],
+                   ['Sample recoverable', "oui", "non", "non", "non"],
+                   ['Variability', 'very high', "±30 %", "±15 %", "±10 %"],
+                   ['Detergents', 'problematic', 'interfere', 'interfere', "compatibles"],
+                   ['Reducing agents', "sans effet", "compatibles", 'interfere', 'interfere'],
+                   ['Nucleic acids', 'interfere', "peu", "peu", "peu"],
+                   ["Usage type", 'pure protein', "criblage rapide", "historique", "lysats complexes"]], 13)
 
-    d.figure_slide("Étalonnage : régression, résidus, LD et LQ", "Chapitre 5.5 — figure 4",
+    d.figure_slide('Calibration: regression, residuals, LOD and LOQ', "Section 5.5 — figure 4",
                    "fig04_etalonnage",
-                   "Figure 4 — Droite d'étalonnage BSA, analyse des résidus et limites",
+                   'Figure 4 — BSA calibration line, residual analysis and limits',
                    ["Cinq points minimum encadrant l'inconnu",
-                    "Trois répétitions INDÉPENDANTES par point",
+                    'Three INDEPENDENT replicates per point',
                     "R² ≥ 0,995 attendu",
-                    "Résidus distribués aléatoirement = modèle valide",
+                    'Randomly distributed residuals = valid model',
                     "LD = 3,3 × s(y/x) / pente",
                     "LQ = 10 × s(y/x) / pente",
                     "Extrapolation hors gamme : PROSCRITE"])
 
     d.reflexion_slide(
-        "Vous devez doser un lysat contenant 1 % de Triton X-100 et 5 mM de DTT. Quelle méthode, et "
-        "pourquoi les trois méthodes classiques échouent-elles telles quelles ?",
-        ["Quel effet le Triton a-t-il sur le Coomassie ?",
-         "Que fait le DTT au Cu²⁺ ?",
-         "Peut-on éliminer les interférents avant le dosage ?",
-         "Comment préparer la gamme d'étalons ?"],
-        ["Bradford : le Triton se lie au Coomassie → coloration parasite (mais tolère le DTT).",
-         "BCA : tolère le Triton jusqu'à 5 % mais le DTT réduit directement le Cu²⁺ → faux positif majeur.",
-         "Lowry : cumule les deux interférences.",
-         "Solutions : trousse BCA « reducing agent compatible » ; ou précipitation TCA 10 %, reprise en "
-         "NaOH 0,1 M puis BCA — c'est l'option la plus robuste ; ou dilution au 1/20 si la protéine reste "
-         "dosable. Dans tous les cas : gamme préparée dans le tampon exact (matrix matching) et blanc "
-         "matrice sans protéine."])
+        'You must assay a lysate containing 1% Triton X-100 and 5 mM DTT. Which method, and why do the three classical methods fail as they stand?',
+        ['What effect does Triton have on Coomassie?',
+         'What does DTT do to Cu²⁺?',
+         'Can the interferents be removed before the assay?',
+         'How should the standard series be prepared?'],
+        ['Bradford: Triton binds Coomassie → spurious colour (but tolerates DTT).',
+         'BCA: tolerates Triton up to 5% but DTT directly reduces Cu²⁺ → major false positive.',
+         'Lowry: suffers from both interferences.',
+         'Solutions: a "reducing agent compatible" BCA kit; or 10% TCA precipitation, resuspension in 0.1 M NaOH then BCA — the most robust option; or a 1/20 dilution if the protein remains measurable. In every case: standards prepared in the exact buffer (matrix matching) and a protein-free matrix blank.'])
 
-    d.recap_slide("Récapitulatif — Partie 2",
-                  [("ACIDES NUCLÉIQUES", ["A₂₆₀ quantifie · ratios qualifient · A₃₂₀ contrôle",
+    d.recap_slide('Recap — Part 2',
+                  [('NUCLEIC ACIDS', ['A₂₆₀ quantifies · ratios qualify · A₃₂₀ controls',
                                           "F = 50 (dsDNA), 33 (ssDNA), 40 (ARN)",
-                                          "A₂₆₀/A₂₈₀ ≈ 1,8 (ADN) et 2,0 (ARN)",
+                                          'A₂₆₀/A₂₈₀ ≈ 1.8 (DNA) and 2.0 (RNA)',
                                           "A₂₆₀/A₂₃₀ = 2,0–2,2"]),
-                   ("PROTÉINES", ["A₂₈₀ : non destructif, ε par Edelhoch",
-                                  "Bradford : rapide, ±30 %, pas de détergents",
-                                  "Lowry : historique, très interférable",
+                   ('PROTEINS', ['A₂₈₀: non-destructive, ε from Edelhoch',
+                                  'Bradford: fast, ±30%, no detergents',
+                                  'Lowry: historical, highly prone to interference',
                                   "BCA : lysats complexes, ±10 %"]),
-                   ("BONNES PRATIQUES", ["Gamme dans le tampon de l'échantillon",
-                                         "Triplicats indépendants",
-                                         "R² ≥ 0,995, résidus aléatoires",
-                                         "Toujours citer méthode ET étalon"])],
-                  formule="« 0,84 mg/mL, BCA, étalon BSA » — les valeurs ne sont pas transposables d'une "
-                          "méthode à l'autre")
+                   ("BONNES PRATIQUES", ['Standard series in the sample buffer',
+                                         'Independent triplicates',
+                                         'R² ≥ 0.995, random residuals',
+                                         'Always state both method AND standard'])],
+                  formule='"0.84 mg/mL, BCA, BSA standard" — values are not transferable from one method to another')
 
     # ====================================================== PARTIE 3
-    d.section_slide("PARTIE 3 — CHAPITRES 6 ET 7",
-                    "Spectrofluorimétrie et FRET",
-                    ["Diagramme de Jablonski et règle de Kasha",
-                     "Décalage de Stokes et rendement quantique",
-                     "Instrumentation en géométrie orthogonale",
-                     "Quenching et effet de filtre interne",
-                     "Marqueurs fluorescents et transfert d'énergie de Förster"])
+    d.section_slide("PART 3 — CHAPTERS 6 AND 7",
+                    'Spectrofluorimetry and FRET',
+                    ["Jablonski diagram and Kasha's rule",
+                     'Stokes shift and quantum yield',
+                     'Instrumentation in orthogonal geometry',
+                     'Quenching and the inner filter effect',
+                     'Fluorescent labels and Förster resonance energy transfer'])
 
-    d.figure_slide("Diagramme de Jablonski", "Chapitre 6.1 — figure 7",
+    d.figure_slide('Jablonski diagram', "Section 6.1 — figure 7",
                    "fig07_jablonski",
-                   "Figure 7 — Diagramme de Jablonski et décalage de Stokes")
+                   'Figure 7 — Jablonski diagram and Stokes shift')
 
-    d.equation_slide("Rendement quantique et intensité", "Chapitre 6.2",
+    d.equation_slide('Quantum yield and intensity', "Section 6.2",
                      ["Φ_F = k_r / (k_r + k_nr)        τ = 1 / (k_r + k_nr)",
                       "F ≈ 2,303 · k · Φ_F · I₀ · ε · ℓ · c      si A < 0,05"],
-                     ["Φ_F : nombre de photons émis rapporté au nombre de photons absorbés",
-                      "τ : durée de vie de l'état excité, de l'ordre de la nanoseconde",
-                      "La proportionnalité F ∝ c n'est valable que pour A < 0,05",
-                      "Au-delà : effet de filtre interne primaire puis secondaire → courbure puis chute"],
-                     note="Une baisse de fluorescence quand la concentration augmente signe un effet de "
-                          "filtre interne : DILUER et vérifier la proportionnalité")
+                     ['Φ_F: number of photons emitted relative to the number absorbed',
+                      'τ: excited-state lifetime, of the order of a nanosecond',
+                      'The proportionality F ∝ c holds only for A < 0.05',
+                      'Beyond: primary then secondary inner filter effect → curvature then decline'],
+                     note='A drop in fluorescence as concentration increases signals an inner filter effect: DILUTE and verify proportionality')
 
-    d.twocol_slide("Deux règles fondamentales", "Chapitre 6.1",
-                   ["L'émission provient TOUJOURS du niveau vibrationnel le plus bas de S₁",
-                    "Quelle que soit la longueur d'onde d'excitation choisie",
-                    "Conséquence : le spectre d'émission ne change pas de forme ni de position quand on "
-                    "modifie λ_ex",
-                    "Seule son INTENSITÉ varie",
-                    "Vérification expérimentale simple (TP 3, étape 1)"],
-                   ["λ_em > λ_ex : l'émission est toujours décalée vers le rouge",
-                    "Origine : énergie perdue par relaxation vibrationnelle avant l'émission",
+    d.twocol_slide('Two fundamental rules', "Section 6.1",
+                   ['Emission ALWAYS originates from the lowest vibrational level of S₁',
+                    'Whatever excitation wavelength is chosen',
+                    'Consequence: the emission spectrum changes neither shape nor position when λ_ex is modified',
+                    'Only its INTENSITY varies',
+                    'Simple experimental check (Lab 3, step 1)'],
+                   ['λ_em > λ_ex: emission is always red-shifted',
+                    'Origin: energy lost by vibrational relaxation before emission',
                     "Δλ = λ_em − λ_ex, ou Δν̄ = 1/λ_ex − 1/λ_em en cm⁻¹",
-                    "Un grand décalage facilite la séparation optique par filtres",
+                    'A large shift makes optical separation by filters easier',
                     "Exemples : DAPI 103 nm · FITC 24 nm · EtBr 87 nm"],
-                   "RÈGLE DE KASHA", "RÈGLE DE STOKES", LBLUE, NAVY, LAMBER, AMBER, 15)
+                   "KASHA'S RULE", "STOKES' RULE", LBLUE, NAVY, LAMBER, AMBER, 15)
 
-    d.bullets_slide("Le spectrofluorimètre", "Chapitre 6.3 — architecture",
-                    ["Différence clé : détection à 90° du faisceau d'excitation → mesure sur fond noir",
-                     "Gain de sensibilité : 100 à 1 000 fois par rapport à l'absorption",
-                     "Deux monochromateurs indépendants : excitation et émission",
-                     "Source xénon de forte intensité, détecteur photomultiplicateur (gain 10⁶)",
-                     "Spectre d'excitation : λ_em fixée, balayage de λ_ex — superposable à l'absorption",
-                     "Spectre d'émission : λ_ex fixée, balayage de λ_em — image quasi miroir",
-                     "Cuve en quartz à QUATRE faces polies obligatoire",
-                     "Fentes réglables 2 à 10 nm : compromis sensibilité / résolution"], 16.5)
+    d.bullets_slide('The spectrofluorimeter', "Section 6.3 — architecture",
+                    ['Key difference: detection at 90° to the excitation beam → measurement against a dark background',
+                     'Sensitivity gain: 100 to 1 000 times that of absorption',
+                     'Two independent monochromators: excitation and emission',
+                     'High-intensity xenon source, photomultiplier detector (gain 10⁶)',
+                     'Excitation spectrum: λ_em fixed, λ_ex scanned — superimposable on the absorption',
+                     'Emission spectrum: λ_ex fixed, λ_em scanned — a near mirror image',
+                     'A quartz cuvette with FOUR polished faces is mandatory',
+                     'Adjustable slits, 2 to 10 nm: sensitivity / resolution trade-off'], 16.5)
 
-    d.table_slide("Mécanismes d'extinction (quenching)", "Chapitre 6.4",
-                  ["Mécanisme", "Description", "Loi", "Exploitation"],
-                  [["Dynamique (collisionnel)", "collision avec O₂, I⁻, acrylamide",
-                    "F₀/F = 1 + K_SV[Q] ; τ₀/τ = F₀/F", "accessibilité au solvant d'un Trp"],
-                   ["Statique", "complexe non fluorescent à l'état fondamental",
-                    "F₀/F = 1 + K_a[Q] ; τ inchangé", "constante d'association"],
-                   ["Photoblanchiment", "destruction photochimique irréversible",
-                    "décroissance exponentielle", "à minimiser : obturateur, faible puissance"],
-                   ["FRET", "transfert non radiatif vers un accepteur", "E = R₀⁶/(R₀⁶+r⁶)",
-                    "mesure de distance"],
-                   ["Filtre interne", "atténuation optique de l'échantillon",
+    d.table_slide('Quenching mechanisms', "Section 6.4",
+                  ['Mechanism', "Description", "Loi", "Exploitation"],
+                  [["Dynamique (collisionnel)", 'collision with O₂, I⁻, acrylamide',
+                    "F₀/F = 1 + K_SV[Q] ; τ₀/τ = F₀/F", 'solvent accessibility of a Trp'],
+                   ["Statique", 'non-fluorescent ground-state complex',
+                    'F₀/F = 1 + K_a[Q]; τ unchanged', "constante d'association"],
+                   ["Photoblanchiment", 'irreversible photochemical destruction',
+                    'exponential decay', 'to be minimized: shutter, low power'],
+                   ["FRET", 'non-radiative transfer to an acceptor', "E = R₀⁶/(R₀⁶+r⁶)",
+                    'distance measurement'],
+                   ["Filtre interne", 'optical attenuation by the sample',
                     "F_corr = F × 10^((A_ex+A_em)/2)", "diluer ou corriger"]], 13)
 
-    d.figure_slide("Marqueurs fluorescents usuels", "Chapitre 6.5 — figure 8",
+    d.figure_slide("Common fluorescent labels", "Section 6.5 — figure 8",
                    "fig08_fluorophores",
-                   "Figure 8 — Spectres et caractéristiques des fluorophores usuels")
+                   'Figure 8 — Spectra and characteristics of common fluorophores')
 
-    d.bullets_slide("Choisir un fluorophore", "Chapitre 6.5 — cinq critères hiérarchisés",
-                    ["Compatibilité de λ_ex avec les sources disponibles (laser 488 nm, LED, lampe xénon)",
-                     "Brillance = ε × Φ_F : c'est le produit qui compte, pas Φ_F seul",
-                     "Photostabilité : Alexa Fluor 488 remplace avantageusement le FITC",
-                     "Décalage de Stokes suffisant pour séparer optiquement excitation et émission",
-                     "Compatibilité biologique : perméabilité, cytotoxicité, sensibilité au pH",
-                     "  DAPI non perméant ↔ Hoechst 33342 perméant (cellules vivantes)",
-                     "  SYBR Green I : 25 fois plus brillant que le bromure d'éthidium",
-                     "  GFP : chromophore auto-catalytique, marquage génétiquement encodé"], 16.5,
-                    banner="Le bromure d'éthidium, fortement mutagène, est aujourd'hui proscrit par la "
-                           "plupart des comités d'hygiène et de sécurité", bcolor=("red",))
+    d.bullets_slide('Choosing a fluorophore', 'Section 6.5 — five ranked criteria',
+                    ['Compatibility of λ_ex with the available sources (488 nm laser, LED, xenon lamp)',
+                     'Brightness = ε × Φ_F: it is the product that counts, not Φ_F alone',
+                     'Photostability: Alexa Fluor 488 advantageously replaces FITC',
+                     'A Stokes shift large enough to separate excitation and emission optically',
+                     'Biological compatibility: permeability, cytotoxicity, pH sensitivity',
+                     '  DAPI not cell-permeant ↔ Hoechst 33342 permeant (live cells)',
+                     '  SYBR Green I: 25 times brighter than ethidium bromide',
+                     '  GFP: autocatalytic chromophore, genetically encoded labelling'], 16.5,
+                    banner='Ethidium bromide, strongly mutagenic, is now banned by most health and safety committees', bcolor=("red",))
 
-    d.figure_slide("FRET : théorie de Förster", "Chapitre 7 — figure 9",
+    d.figure_slide('FRET: Förster theory', "Section 7 — figure 9",
                    "fig09_fret",
-                   "Figure 9 — Principe, loi en r⁻⁶ et couples donneur/accepteur")
+                   'Figure 9 — Principle, r⁻⁶ law and donor/acceptor pairs')
 
-    d.equation_slide("Formalisme du FRET", "Chapitre 7.2",
+    d.equation_slide('FRET formalism', "Section 7.2",
                      ["E = R₀⁶ / (R₀⁶ + r⁶)",
                       "R₀⁶ = 8,79 × 10⁻⁵ × κ² · n⁻⁴ · Φ_D · J(λ)",
                       "E = 1 − F_DA/F_D = 1 − τ_DA/τ_D"],
-                     ["R₀ (rayon de Förster) : distance pour laquelle E = 50 %, typiquement 2 à 9 nm",
-                      "κ² : facteur d'orientation, de 0 à 4 ; vaut 2/3 en régime isotrope rapide",
-                      "J(λ) : intégrale de recouvrement des spectres donneur/accepteur",
-                      "Dépendance en r⁻⁶ : +50 % de distance divise E par plus de dix"],
-                     note="« Règle moléculaire du nanomètre » — fenêtre utile 2 à 10 nm")
+                     ['R₀ (Förster radius): the distance at which E = 50%, typically 2 to 9 nm',
+                      'κ²: orientation factor, from 0 to 4; equals 2/3 in the fast isotropic regime',
+                      'J(λ): overlap integral of the donor/acceptor spectra',
+                      'r⁻⁶ dependence: a 50% increase in distance divides E by more than ten'],
+                     note='The "molecular nanometre ruler" — useful window 2 to 10 nm')
 
-    d.bullets_slide("Les quatre conditions du FRET", "Chapitre 7.1",
-                    ["Recouvrement spectral : l'émission du donneur doit recouvrir l'absorption de "
-                     "l'accepteur — quantifié par J(λ)",
-                     "Proximité : r < 10 nm, typiquement 2 à 8 nm",
-                     "Orientation : les dipôles de transition ne doivent pas être perpendiculaires (κ² ≠ 0)",
-                     "Rendement quantique du donneur suffisant et durée de vie compatible",
-                     "Transfert NON RADIATIF : aucun photon n'est émis puis réabsorbé",
-                     "Mécanisme : couplage dipôle-dipôle entre donneur excité et accepteur"], 17,
-                    banner="Un signal FRET prouve une proximité < 10 nm, PAS nécessairement une "
-                           "interaction directe : deux protéines peuvent appartenir au même complexe sans "
-                           "se toucher", bcolor=("red",))
+    d.bullets_slide('The four conditions for FRET', "Section 7.1",
+                    ['Spectral overlap: the donor emission must overlap the acceptor absorption — quantified by J(λ)',
+                     'Proximity: r < 10 nm, typically 2 to 8 nm',
+                     'Orientation: the transition dipoles must not be perpendicular (κ² ≠ 0)',
+                     'Sufficient donor quantum yield and compatible lifetime',
+                     'NON-RADIATIVE transfer: no photon is emitted and then re-absorbed',
+                     'Mechanism: dipole–dipole coupling between the excited donor and the acceptor'], 17,
+                    banner='A FRET signal proves proximity < 10 nm, NOT necessarily a direct interaction: two proteins can belong to the same complex without touching', bcolor=("red",))
 
-    d.table_slide("Comment mesurer le FRET ?", "Chapitre 7.3 — modalités expérimentales",
-                  ["Méthode", "Principe", "Avantage", "Limite"],
-                  [["Ratio d'émission", "I_accepteur / I_donneur", "simple, temps réel, cellules vivantes",
-                    "trois corrections de diaphonie"],
-                   ["Photoblanchiment accepteur", "restauration de l'émission du donneur",
-                    "robuste, peu de contrôles", "destructif, point final"],
-                   ["FLIM-FRET", "durée de vie τ_D avec/sans accepteur",
-                    "indépendant des concentrations", "instrumentation coûteuse"],
-                   ["smFRET", "TIRF sur molécules uniques", "révèle les sous-populations",
-                    "préparation exigeante"],
-                   ["TR-FRET / HTRF®", "donneur lanthanide, lecture retardée",
-                    "élimine l'autofluorescence, HTS", "réactifs coûteux"]], 13)
+    d.table_slide('How is FRET measured?', 'Section 7.3 — experimental approaches',
+                  ['Method', "Principe", "Avantage", "Limite"],
+                  [['Emission ratio', "I_accepteur / I_donneur", 'simple, real time, live cells',
+                    'three bleed-through corrections'],
+                   ["Photoblanchiment accepteur", 'recovery of donor emission',
+                    'robust, few controls', "destructif, point final"],
+                   ["FLIM-FRET", 'lifetime τ_D with/without acceptor',
+                    'independent of concentrations', 'expensive instrumentation'],
+                   ["smFRET", 'TIRF on single molecules', 'reveals subpopulations',
+                    'demanding preparation'],
+                   ["TR-FRET / HTRF®", 'lanthanide donor, time-gated readout',
+                    'eliminates autofluorescence, HTS', 'expensive reagents']], 13)
 
-    d.bullets_slide("Applications du FRET", "Chapitre 7.4 — biochimie-génétique",
-                    ["Interactions protéine-protéine in cellulo : fusions CFP/YFP ou EGFP/mCherry",
-                     "Biosenseurs conformationnels : caméléons calciques, rapporteurs d'activité kinase",
-                     "qPCR TaqMan : sonde FAM (donneur) / BHQ-1 (quencher) hydrolysée par la Taq",
-                     "Balises moléculaires : épingle à cheveux maintenant fluorophore et quencher à < 2 nm",
-                     "Dosages homogènes TR-FRET : sans lavage, format 384 ou 1 536 puits",
-                     "Contrôles indispensables : donneur seul · accepteur seul · fusion D-A (positif) · "
-                     "paire non interagissante (négatif) · titration D/A"], 16.5)
+    d.bullets_slide('Applications of FRET', 'Section 7.4 — biochemistry and genetics',
+                    ['Protein–protein interactions in cellulo: CFP/YFP or EGFP/mCherry fusions',
+                     'Conformational biosensors: calcium cameleons, kinase activity reporters',
+                     'TaqMan qPCR: FAM (donor) / BHQ-1 (quencher) probe hydrolysed by Taq',
+                     'Molecular beacons: hairpin holding fluorophore and quencher < 2 nm apart',
+                     'Homogeneous TR-FRET assays: wash-free, 384- or 1 536-well format',
+                     'Essential controls: donor alone · acceptor alone · D–A fusion (positive) · non-interacting pair (negative) · D/A titration'], 16.5)
 
     d.reflexion_slide(
-        "τ_D = 2,60 ns et τ_DA = 1,45 ns pour un couple CFP/YFP (R₀ = 4,9 nm). Quelle distance sépare les "
-        "deux fluorophores ?",
-        ["Quelle formule relie E aux durées de vie ?",
+        'τ_D = 2.60 ns and τ_DA = 1.45 ns for a CFP/YFP pair (R₀ = 4.9 nm). What distance separates the two fluorophores?',
+        ['Which formula relates E to the lifetimes?',
          "Comment inverser E = R₀⁶/(R₀⁶ + r⁶) ?",
-         "Pourquoi la mesure par durée de vie est-elle plus fiable que par intensité ?"],
+         'Why is lifetime measurement more reliable than intensity measurement?'],
         ["E = 1 − τ_DA/τ_D = 1 − 1,45/2,60 = 0,442, soit 44,2 %.",
          "r = R₀ × ((1−E)/E)^(1/6) = 4,9 × (0,558/0,442)^(1/6) = 4,9 × 1,0397 = 5,09 nm.",
-         "La mesure par durée de vie (FLIM) est indépendante des concentrations locales, de "
-         "l'épaisseur de l'échantillon et de la diaphonie spectrale : c'est la méthode de référence.",
-         "À 10 nm, E ne vaudrait que 1,4 % — dans le bruit : d'où la limite communément retenue."])
+         'Lifetime measurement (FLIM) is independent of local concentrations, sample thickness and spectral bleed-through: it is the reference method.',
+         'At 10 nm, E would be only 1.4% — within the noise: hence the commonly accepted limit.'])
 
-    d.recap_slide("Récapitulatif — Partie 3",
+    d.recap_slide('Recap — Part 3',
                   [("FLUORESCENCE", ["Jablonski : absorption 10⁻¹⁵ s, fluorescence 10⁻⁹ s",
-                                     "Kasha : émission depuis S₁ v=0",
+                                     'Kasha: emission from S₁ v=0',
                                      "Stokes : λ_em > λ_ex",
                                      "Φ_F = k_r/(k_r+k_nr) ; F ∝ c si A < 0,05"]),
-                   ("INSTRUMENT ET PIÈGES", ["Détection à 90° → fond noir → ×100 à ×1000",
+                   ('INSTRUMENT AND PITFALLS', ['Detection at 90° → dark background → ×100 to ×1000',
                                              "Cuve quartz 4 faces polies",
-                                             "Effet de filtre interne au-delà de A = 0,05",
+                                             'Inner filter effect beyond A = 0.05',
                                              "Quenching, photoblanchiment, O₂ dissous"]),
-                   ("FRET", ["E = R₀⁶/(R₀⁶+r⁶), fenêtre 2–10 nm",
+                   ("FRET", ['E = R₀⁶/(R₀⁶+r⁶), 2–10 nm window',
                              "R₀ : E = 50 %, typiquement 2–9 nm",
                              "4 conditions : J(λ), r, κ², Φ_D",
-                             "Contrôles D seul, A seul, fusion, paire négative"])],
+                             'Controls: D alone, A alone, fusion, negative pair'])],
                   formule="E = R₀⁶ / (R₀⁶ + r⁶)     ·     E = 1 − τ_DA / τ_D")
 
     # ====================================================== PARTIE 4
-    d.section_slide("PARTIE 4 — CHAPITRES 8 ET 9",
-                    "Dichroïsme circulaire, SPR et choix méthodologique",
-                    ["Principe du dichroïsme circulaire et ellipticité molaire",
-                     "Signatures α-hélice, feuillet β et pelote statistique",
-                     "Détermination du Tm et thermodynamique du dépliement",
-                     "Résonance plasmonique de surface : kon, koff, KD",
-                     "Arbre décisionnel et perspectives instrumentales"])
+    d.section_slide("PART 4 — CHAPTERS 8 AND 9",
+                    'Circular dichroism, SPR and methodological choice',
+                    ['Principle of circular dichroism and molar ellipticity',
+                     'α-helix, β-sheet and random coil signatures',
+                     'Determination of the Tm and thermodynamics of unfolding',
+                     'Surface plasmon resonance: kon, koff, KD',
+                     'Decision tree and instrumental outlook'])
 
-    d.equation_slide("Dichroïsme circulaire : grandeurs", "Chapitre 8.1",
+    d.equation_slide('Circular dichroism: quantities', "Section 8.1",
                      ["ΔA = A_G − A_D = Δε · ℓ · c        θ (mdeg) = 32 982 × ΔA",
-                      "[θ]_MRW = θ × MRW / (10 × ℓ × c)      avec MRW ≈ 110 g·mol⁻¹"],
-                     ["Une lumière polarisée rectilignement se décompose en composantes circulaires "
-                      "gauche et droite",
-                      "Un chromophore en environnement chiral les absorbe différemment",
-                      "Chromophore sondé dans l'UV lointain : la liaison peptidique (n→π* 220 nm, "
-                      "π→π* 190 nm)",
-                      "Le couplage excitonique des liaisons peptidiques ordonnées crée la signature"],
-                     note="MRW = M/(n_résidus − 1), soit environ 110 g·mol⁻¹ pour une protéine moyenne")
+                      '[θ]_MRW = θ × MRW / (10 × ℓ × c)      with MRW ≈ 110 g·mol⁻¹'],
+                     ['Linearly polarized light decomposes into left- and right-handed circular components',
+                      'A chromophore in a chiral environment absorbs them differently',
+                      'Chromophore probed in the far UV: the peptide bond (n→π* 220 nm, π→π* 190 nm)',
+                      'Excitonic coupling of the ordered peptide bonds creates the signature'],
+                     note='MRW = M/(n_residues − 1), i.e. about 110 g·mol⁻¹ for an average protein')
 
-    d.figure_slide("Signatures structurales et Tm", "Chapitre 8.2 et 8.3 — figure 10",
+    d.figure_slide('Structural signatures and Tm', 'Sections 8.2 and 8.3 — figure 10',
                    "fig10_cd",
-                   "Figure 10 — Signatures CD, courbe de fusion et conditions opératoires")
+                   'Figure 10 — CD signatures, melting curve and operating conditions')
 
-    d.table_slide("Signatures de dichroïsme circulaire", "Chapitre 8.2 — UV lointain",
-                  ["Structure", "Minima", "Maximum", "[θ] caractéristique"],
-                  [["α-hélice", "208 et 222 nm (doublet)", "191–193 nm",
-                    "≈ −33 000 aux deux minima ; +62 000 à 192 nm"],
-                   ["Feuillet β antiparallèle", "216–218 nm", "195–198 nm",
-                    "≈ −18 000 à 218 nm ; +32 000 à 195 nm"],
+    d.table_slide('Circular dichroism signatures', "Section 8.2 — far UV",
+                  ["Structure", "Minima", "Maximum", 'Characteristic [θ]'],
+                  [['α-helix', '208 and 222 nm (doublet)', "191–193 nm",
+                    '≈ −33 000 at both minima; +62 000 at 192 nm'],
+                   ['Antiparallel β-sheet', "216–218 nm", "195–198 nm",
+                    '≈ −18 000 at 218 nm; +32 000 at 195 nm'],
                    ["Coude β", "220–230 nm (faible)", "200–205 nm", "variable, faible amplitude"],
-                   ["Pelote statistique", "195–200 nm", "220 nm (très faible)", "≈ −38 000 à 197 nm"],
-                   ["Polyproline II", "206 nm", "226 nm (faible)", "≈ −20 000 à 206 nm"]], 14,
-                  note="Indicateur rapide : [θ]₂₂₂/[θ]₂₀₈ ≈ 1,0 → superhélice (coiled-coil) ; < 0,9 → "
-                       "hélices isolées. % hélice ≈ ([θ]₂₂₂ / −33 000) × 100")
+                   ["Pelote statistique", "195–200 nm", '220 nm (very weak)', '≈ −38 000 at 197 nm'],
+                   ["Polyproline II", "206 nm", "226 nm (faible)", '≈ −20 000 at 206 nm']], 14,
+                  note='Quick indicator: [θ]₂₂₂/[θ]₂₀₈ ≈ 1.0 → coiled coil; < 0.9 → isolated helices. % helix ≈ ([θ]₂₂₂ / −33 000) × 100')
 
-    d.equation_slide("Détermination du Tm", "Chapitre 8.3 — thermodynamique",
+    d.equation_slide('Determination of the Tm', "Section 8.3 — thermodynamics",
                      ["f_U = ([θ]_obs − [θ]_N) / ([θ]_U − [θ]_N)",
                       "K = f_U / (1 − f_U)        ΔG° = −RT · ln K",
                       "Au Tm : f_U = 0,5 · K = 1 · ΔG° = 0"],
-                     ["Suivi de [θ]₂₂₂ de 20 à 95 °C, rampe de 1 °C/min, cuve de 1 mm scellée",
-                      "Normalisation entre les lignes de base native et dépliée",
-                      "Ajustement d'une sigmoïde à deux états, puis analyse de van 't Hoff pour ΔH_vH",
-                      "Applications : ingénierie de protéines, thermal shift, formulation biopharmaceutique"],
-                     note="Vérifier systématiquement la RÉVERSIBILITÉ par un cycle de refroidissement : une "
-                          "agrégation invalide l'exploitation thermodynamique")
+                     ['[θ]₂₂₂ followed from 20 to 95 °C, 1 °C/min ramp, sealed 1 mm cuvette',
+                      'Normalization between the native and unfolded baselines',
+                      "Fit of a two-state sigmoid, then van 't Hoff analysis for ΔH_vH",
+                      'Applications: protein engineering, thermal shift, biopharmaceutical formulation'],
+                     note='Always check REVERSIBILITY with a cooling cycle: aggregation invalidates the thermodynamic treatment')
 
-    d.bullets_slide("Dichroïsme circulaire : pièges opératoires", "Chapitre 8.4",
-                    ["Tampons à PROSCRIRE : Tris, HEPES concentré, DTT, imidazole, Cl⁻ > 50 mM, détergents",
-                     "Tampon de référence : phosphate de sodium 5 à 20 mM ; utiliser NaF plutôt que NaCl",
-                     "Tension du photomultiplicateur (HT) < 600 V sur toute la plage — au-delà, données "
-                     "non exploitables",
-                     "Purge à l'azote 3 à 5 L/min pendant 20 min avant allumage de la lampe",
-                     "Concentration 0,1–0,5 mg/mL en UV lointain, cuve 0,1 à 1 mm",
-                     "3 à 5 accumulations, pas de 1 nm, 20 à 50 nm/min",
-                     "Déconvolution : CDSSTR, SELCON3 ou CONTIN/LL (serveur DichroWeb)"], 16.5,
-                    banner="Le CD donne une composition globale en structures secondaires, JAMAIS une "
-                           "structure à résolution atomique", bcolor=("red",))
+    d.bullets_slide('Circular dichroism: operational pitfalls', "Section 8.4",
+                    ['Buffers to AVOID: Tris, concentrated HEPES, DTT, imidazole, Cl⁻ > 50 mM, detergents',
+                     'Reference buffer: 5 to 20 mM sodium phosphate; use NaF rather than NaCl',
+                     'Photomultiplier voltage (HT) < 600 V across the whole range — above that, the data are unusable',
+                     'Nitrogen purge at 3 to 5 L/min for 20 min before switching on the lamp',
+                     'Concentration 0.1–0.5 mg/mL in the far UV, 0.1 to 1 mm cuvette',
+                     '3 to 5 accumulations, 1 nm step, 20 to 50 nm/min',
+                     'Deconvolution: CDSSTR, SELCON3 or CONTIN/LL (DichroWeb server)'], 16.5,
+                    banner='CD gives an overall secondary-structure composition, NEVER an atomic-resolution structure', bcolor=("red",))
 
-    d.figure_slide("SPR : dispositif et sensorgramme", "Chapitre 9.1 — figure 11",
+    d.figure_slide('SPR: setup and sensorgram', "Section 9.1 — figure 11",
                    "fig11_spr",
-                   "Figure 11 — Configuration de Kretschmann et titration cinétique")
+                   'Figure 11 — Kretschmann configuration and kinetic titration')
 
-    d.equation_slide("Modèle cinétique de Langmuir 1:1", "Chapitre 9.2",
+    d.equation_slide('1:1 Langmuir kinetic model', "Section 9.2",
                      ["Association : R(t) = R_eq · (1 − e^(−(k_on·C + k_off)·t))",
                       "Dissociation : R(t) = R₀ · e^(−k_off·(t − t₀))",
                       "K_D = k_off / k_on        t₁/₂ = ln 2 / k_off"],
-                     ["1 RU ≈ 10⁻⁶ unité d'indice ≈ 1 pg·mm⁻² de matière fixée",
-                      "R_max théorique = (M_analyte/M_ligand) × R_ligand × stœchiométrie",
-                      "Analyse globale : ajustement simultané de toutes les concentrations",
-                      "Qualité : χ² < 10 % de R_max et résidus sans structure systématique"],
-                     note="Viser R_max < 100 RU pour éviter la limitation par transport de masse")
+                     ['1 RU ≈ 10⁻⁶ refractive index unit ≈ 1 pg·mm⁻² of bound material',
+                      'Theoretical R_max = (M_analyte/M_ligand) × R_ligand × stoichiometry',
+                      'Global analysis: simultaneous fitting of all concentrations',
+                      'Quality: χ² < 10% of R_max and residuals without systematic structure'],
+                     note='Aim for R_max < 100 RU to avoid mass transport limitation')
 
-    d.table_slide("Ordres de grandeur cinétiques", "Chapitre 9.2 — repères biologiques",
-                  ["Système", "k_on (M⁻¹s⁻¹)", "k_off (s⁻¹)", "K_D"],
-                  [["Anticorps-antigène (haute affinité)", "10⁵–10⁶", "10⁻⁴–10⁻⁵", "0,1–10 nM"],
-                   ["Anticorps IgM (faible affinité)", "10⁴–10⁵", "10⁻²", "0,1–1 µM"],
-                   ["Facteur de transcription-ADN", "10⁶–10⁸", "10⁻³–10⁻¹", "1 pM–10 nM"],
+    d.table_slide('Kinetic orders of magnitude', 'Section 9.2 — biological benchmarks',
+                  ['System', "k_on (M⁻¹s⁻¹)", "k_off (s⁻¹)", "K_D"],
+                  [['Antibody–antigen (high affinity)', "10⁵–10⁶", "10⁻⁴–10⁻⁵", "0,1–10 nM"],
+                   ['IgM antibody (low affinity)', "10⁴–10⁵", "10⁻²", "0,1–1 µM"],
+                   ['Transcription factor–DNA', "10⁶–10⁸", "10⁻³–10⁻¹", "1 pM–10 nM"],
                    ["Biotine-streptavidine", "10⁷", "10⁻⁶", "≈ 10⁻¹⁴ M"],
-                   ["Enzyme-inhibiteur compétitif", "10⁵–10⁷", "10⁻³–1", "nM–µM"],
-                   ["Protéine-protéine transitoire", "10⁵", "10⁻¹–1", "µM"]], 14,
-                  note="Trois artefacts classiques : effet de masse (bulk shift) · limitation par transport "
-                       "de masse · avidité d'un analyte multivalent")
+                   ['Enzyme–competitive inhibitor', "10⁵–10⁷", "10⁻³–1", "nM–µM"],
+                   ['Transient protein–protein', "10⁵", "10⁻¹–1", "µM"]], 14,
+                  note='Three classic artefacts: bulk shift · mass transport limitation · avidity of a multivalent analyte')
 
-    d.figure_slide("Arbre décisionnel : analyte → technique", "Chapitre 9.3 — figure 12",
+    d.figure_slide('Decision tree: analyte → technique', "Section 9.3 — figure 12",
                    "fig12_arbre",
-                   "Figure 12 — Du problème analytique à la technique spectrale")
+                   'Figure 12 — From the analytical problem to the spectral technique')
 
-    d.figure_slide("Synthèse critique des méthodes", "Chapitre 9.3 — figure 13",
+    d.figure_slide('Critical synthesis of the methods', "Section 9.3 — figure 13",
                    "fig13_synthese",
-                   "Figure 13 — Profil comparatif et tableau de synthèse opérationnelle")
+                   'Figure 13 — Comparative profile and operational summary table')
 
-    d.bullets_slide("Perspectives instrumentales", "Chapitre 9.4",
-                    ["Micro-volume sans cuve : 0,5 à 2 µL, trajets 0,03 à 1 mm, cinq décades sans dilution",
-                     "Lecteurs multimodes : absorbance, fluorescence, luminescence, polarisation, TR-FRET, "
-                     "format 96 à 1 536 puits",
-                     "UHPLC-DAD : colonnes sub-2 µm, 1 000 à 1 500 bar, spectres à 100 Hz, pureté de pic",
-                     "Orbitrap : R > 240 000, exactitude < 2 ppm — protéomique",
-                     "HR-ICP-MS : métaux traces au sub-ppt, résolution des interférences polyatomiques",
-                     "BLI (Octet®) : alternative à la SPR sans microfluidique, format plaque",
-                     "Nano-DSF et MST : stabilité et affinités sur quelques microlitres"], 16.5,
-                    banner="Ces techniques ne remplacent pas la spectrophotométrie : elles la complètent. "
-                           "A₂₆₀ reste le contrôle de première intention avant tout séquençage.",
+    d.bullets_slide("Instrumental outlook", "Section 9.4",
+                    ['Cuvette-free micro-volume: 0.5 to 2 µL, paths 0.03 to 1 mm, five decades without dilution',
+                     'Multimode readers: absorbance, fluorescence, luminescence, polarization, TR-FRET, 96- to 1 536-well format',
+                     'UHPLC-DAD: sub-2 µm columns, 1 000 to 1 500 bar, spectra at 100 Hz, peak purity',
+                     'Orbitrap: R > 240 000, accuracy < 2 ppm — proteomics',
+                     'HR-ICP-MS: trace metals at sub-ppt, resolution of polyatomic interferences',
+                     'BLI (Octet®): alternative to SPR without microfluidics, plate format',
+                     'Nano-DSF and MST: stability and affinities on a few microlitres'], 16.5,
+                    banner='These techniques do not replace spectrophotometry: they complement it. A₂₆₀ remains the first-line check before any sequencing.',
                     bcolor=("green",))
 
     d.reflexion_slide(
-        "Un sensorgramme montre une dissociation quasi nulle et une régénération impossible. Trois "
-        "hypothèses et leurs solutions ?",
-        ["Que vaut k_off si la ligne reste plate pendant 240 s ?",
-         "Un analyte bivalent se comporte-t-il comme un analyte monovalent ?",
-         "Comment tester une liaison non spécifique à la matrice ?"],
-        ["Affinité réellement très forte (k_off < 10⁻⁵ s⁻¹, t₁/₂ > 19 h) : passer en titration à "
-         "l'équilibre pour estimer K_D.",
-         "Artefact d'AVIDITÉ : analyte multivalent fixé sur plusieurs ligands. Solutions : inverser "
-         "l'orientation, utiliser un Fab monovalent, réduire la densité (R_max < 50 RU).",
-         "Liaison NON SPÉCIFIQUE : ajouter 0,05 % de P20, augmenter la force ionique, bloquer à "
-         "l'éthanolamine, soustraire le canal de référence.",
-         "Régénération : tester par paliers glycine pH 2,5 → 2,0 → 1,5, NaOH 10–50 mM, NaCl 1–2 M, en "
-         "vérifiant > 90 % de capacité conservée. Sinon : cinétique en cycle unique."])
+        'A sensorgram shows near-zero dissociation and impossible regeneration. Three hypotheses and their solutions?',
+        ['What is k_off if the trace stays flat for 240 s?',
+         'Does a bivalent analyte behave like a monovalent one?',
+         'How can non-specific binding to the matrix be tested?'],
+        ['Genuinely very high affinity (k_off < 10⁻⁵ s⁻¹, t₁/₂ > 19 h): switch to equilibrium titration to estimate K_D.',
+         'AVIDITY artefact: a multivalent analyte bound to several ligands. Solutions: reverse the orientation, use a monovalent Fab, reduce the density (R_max < 50 RU).',
+         'NON-SPECIFIC binding: add 0.05% P20, increase the ionic strength, block with ethanolamine, subtract the reference channel.',
+         'Regeneration: test stepwise with glycine pH 2.5 → 2.0 → 1.5, NaOH 10–50 mM, NaCl 1–2 M, checking that > 90% of the capacity is retained. Otherwise: single-cycle kinetics.'])
 
-    d.recap_slide("Récapitulatif — Partie 4",
-                  [("DICHROÏSME CIRCULAIRE", ["α-hélice : 208 et 222 nm, +192 nm",
+    d.recap_slide('Recap — Part 4',
+                  [("DICHROÏSME CIRCULAIRE", ['α-helix: 208 and 222 nm, +192 nm',
                                               "Feuillet β : 217–218 nm",
                                               "Pelote : 197 nm",
                                               "Tm : f_U = 0,5, K = 1, ΔG° = 0",
@@ -1242,43 +1165,42 @@ def build(outdir: str) -> str:
                             "K_D = k_off/k_on",
                             "t₁/₂ = ln2/k_off",
                             "R_max < 100 RU",
-                            "Double référence obligatoire"]),
-                   ("CHOIX MÉTHODOLOGIQUE", ["Nature de l'analyte ?",
-                                             "Grandeur recherchée ?",
-                                             "Matrice et interférents ?",
+                            'Double referencing is mandatory']),
+                   ('METHODOLOGICAL CHOICE', ['Nature of the analyte?',
+                                             'Quantity sought?',
+                                             'Matrix and interferents?',
                                              "Exactitude requise ?",
-                                             "Méthodes orthogonales = fiabilité"])],
-                  formule="Aucune technique n'est universelle — le professionnel choisit, justifie et "
-                          "documente")
+                                             'Orthogonal methods = reliability'])],
+                  formule='No technique is universal — the professional chooses, justifies and documents')
 
     # ====================================================== TD / TP
-    d.section_slide("TRAVAUX DIRIGÉS ET PRATIQUES",
+    d.section_slide('TUTORIALS AND LABORATORY WORK',
                     "Mise en application — 18 heures",
-                    ["TD : 10 questions de synthèse (20 pts)",
-                     "TD : 10 exercices de calcul corrigés (40 pts)",
-                     "TD : 20 QCM avec justification (20 pts)",
-                     "TP 1 : Beer-Lambert et dosage Bradford",
-                     "TP 2 : quantification et qualité d'un ADN génomique",
-                     "TP 3 : spectrofluorimétrie, SYBR Green I et FRET"])
+                    ['Tutorials: 10 synthesis questions (20 pts)',
+                     'Tutorials: 10 worked calculation exercises (40 pts)',
+                     'Tutorials: 20 MCQ items with justification (20 pts)',
+                     'Lab 1: Beer–Lambert and the Bradford assay',
+                     'Lab 2: quantification and quality of a genomic DNA',
+                     'Lab 3: spectrofluorimetry, SYBR Green I and FRET'])
 
-    d.table_slide("Barème des travaux dirigés", "Répartition des 80 points",
-                  ["Partie", "Décompte", "Total", "Critères"],
+    d.table_slide('Tutorial marking scheme', 'Distribution of the 80 points',
+                  ["Part", 'Count', "Total", 'Criteria'],
                   [[a, c, dd, e] for a, c, dd, e in [
-                      ("Questions de synthèse", "10 × 2 pts", "20 pts",
-                       "exactitude 50 % · argumentation 30 % · unités SI 20 %"),
-                      ("Exercices de calcul", "10 × 4 pts", "40 pts",
-                       "formule 1 · application 1,5 · chiffres significatifs 0,5 · interprétation 1"),
-                      ("QCM", "20 × 1 pt (−0,25 si faux)", "20 pts", "correction automatisée"),
-                      ("Total", "—", "80 pts → /20", "20 % de la note du module")]], 14,
-                  note="QCM : 30 minutes, soit 90 secondes par question. Note plancher fixée à 0.")
+                      ('Synthesis questions', "10 × 2 pts", "20 pts",
+                       'accuracy 50% · argumentation 30% · SI units 20%'),
+                      ('Calculation exercises', "10 × 4 pts", "40 pts",
+                       'formula 1 · application 1.5 · significant figures 0.5 · interpretation 1'),
+                      ("QCM", "20 × 1 pt (−0,25 si faux)", "20 pts", 'automated marking'),
+                      ("Total", "—", "80 pts → /20", '20% of the module mark')]], 14,
+                  note='MCQ: 30 minutes, i.e. 90 seconds per question. Floor mark set at 0.')
 
     for tp in TP:
         d.twocol_slide(f"TP {tp['num']} — {tp['titre'][:58]}",
-                       f"{tp['duree']} · 5 binômes",
+                       ' · 5 pairs',
                        tp["objectifs"],
                        [f"{e.split('—')[0].strip()} : {e.split('—')[1].split('(')[0].strip()}"
                         for e, _ in tp["protocole"]],
-                       "OBJECTIFS PÉDAGOGIQUES", "DÉROULÉ DE LA SÉANCE",
+                       'LEARNING OBJECTIVES', 'SESSION OUTLINE',
                        LBLUE, NAVY, LAMBER, AMBER, 15)
 
     # QCM d'auto-evaluation (8 items projetes)
@@ -1287,54 +1209,54 @@ def build(outdir: str) -> str:
         d.qcm_slide(k + 1, q, props, ok, just)
 
     # ------------------------------------------------------------ CLOTURE
-    d.recap_slide("Synthèse générale du module 3",
-                  [("À MAÎTRISER ABSOLUMENT",
-                    ["A = ε·ℓ·c et le domaine 0,2 < A < 0,8",
-                     "Facteurs 50 / 33 / 40 et les deux ratios",
-                     "Choisir entre A₂₈₀, Bradford, Lowry et BCA",
-                     "E = R₀⁶/(R₀⁶+r⁶) et la fenêtre 2–10 nm",
-                     "Signatures CD 208/222 et 218 nm",
+    d.recap_slide('Overall summary of module 3',
+                  [('MUST BE MASTERED',
+                    ['A = ε·ℓ·c and the range 0.2 < A < 0.8',
+                     'Factors 50 / 33 / 40 and the two ratios',
+                     'Choosing between A₂₈₀, Bradford, Lowry and BCA',
+                     'E = R₀⁶/(R₀⁶+r⁶) and the 2–10 nm window',
+                     'CD signatures at 208/222 and 218 nm',
                      "K_D = k_off/k_on"]),
-                   ("RÉFLEXES PROFESSIONNELS",
-                    ["Blanc de matrice identique à l'échantillon",
-                     "Diluer pour rentrer dans le domaine",
-                     "Gamme encadrant l'inconnu, triplicats indépendants",
-                     "Contrôler A₃₂₀ et la propreté des cuves",
-                     "Citer méthode ET étalon dans tout résultat",
-                     "Confirmer par une méthode orthogonale"]),
-                   ("POUR ALLER PLUS LOIN",
+                   ('PROFESSIONAL REFLEXES',
+                    ['Matrix blank identical to the sample',
+                     'Dilute to get back into the range',
+                     'Range bracketing the unknown, independent triplicates',
+                     'Check A₃₂₀ and the cleanliness of the cuvettes',
+                     'State both method AND standard in every result',
+                     'Confirm with an orthogonal method']),
+                   ("FURTHER READING",
                     ["Skoog, Holler & Crouch (2018)",
                      "Wilson & Walker (2018)",
                      "Lakowicz (2006) — fluorescence",
                      "Greenfield (2006) — CD",
-                     "Pace et al. (1995) — ε des protéines",
-                     "Bradford (1976), Smith et al. (1985)"])],
-                  formule="Mesurer, c'est comparer — et toute mesure sans incertitude n'est pas un résultat")
+                     'Pace et al. (1995) — ε of proteins',
+                     'Bradford (1976), Smith et al. (1985)'])],
+                  formule='To measure is to compare — and any measurement without an uncertainty is not a result')
 
     s = d._new(NAVY)
-    d._textbox(s, MARGIN, 6.0, CONTENT_W, 3.0, ["FIN DU MODULE 3"], 40, "fin",
+    d._textbox(s, MARGIN, 6.0, CONTENT_W, 3.0, ["END OF MODULE 3"], 40, "fin",
                PP_ALIGN.CENTER, WHITE, bullet=False)
-    d._textbox(s, MARGIN, 9.2, CONTENT_W, 2.0, ["Spectrophotométrie moléculaire"], 24, "fin2",
+    d._textbox(s, MARGIN, 9.2, CONTENT_W, 2.0, ['Molecular spectrophotometry'], 24, "fin2",
                PP_ALIGN.CENTER, RGBColor(0xFF, 0xD5, 0x4F), bullet=False)
     d._textbox(s, MARGIN, 11.8, CONTENT_W, 3.6,
-               ["Prochaine étape : fascicule de travaux dirigés et préparation du TP 1",
-                "Documents disponibles sur le serveur pédagogique :",
-                "polycopié de cours · fascicule TD corrigé · fascicule TP · version HTML interactive"],
+               ['Next step: tutorial handbook and preparation for Lab 1',
+                'Documents available on the teaching server:',
+                'course handbook · tutorial handbook with answers · laboratory manual · interactive HTML version'],
                16, "fin3", PP_ALIGN.CENTER, RGBColor(0xCF, 0xE2, 0xF3), bullet=False)
-    d._footer(s, "Fin de présentation")
+    d._footer(s, 'End of presentation')
 
     os.makedirs(outdir, exist_ok=True)
-    out = os.path.join(outdir, "M3_Diaporama_Spectrophotometrie.pptx")
+    out = os.path.join(outdir, "M3_Slides_Spectrophotometry.pptx")
     d.save(out)
-    print("  Contrôle anti-chevauchement…")
+    print('  Overlap check…')
     check_overlaps()
     return out
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description="Génération du diaporama PPTX du Module 3")
+    ap = argparse.ArgumentParser(description='Generation of the Module 3 PPTX slide deck')
     ap.add_argument("--outdir", default=os.path.join(HERE, "..", "output"))
     a = ap.parse_args()
-    print("[Module 3] Génération du diaporama PowerPoint")
+    print('[Module 3] Generating the PowerPoint slide deck')
     build(os.path.abspath(a.outdir))
-    print("[Module 3] Diaporama terminé.")
+    print('[Module 3] Slide deck completed.')

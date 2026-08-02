@@ -1,80 +1,80 @@
-# Module 3 — Spectrophotométrie moléculaire (30 h)
+# Module 3 — Molecular spectrophotometry (30 h)
 
-**L3 Techniques de laboratoire en biochimie-génétique** — Semestre 5, UEF 3.1, 3 crédits ECTS
-Volume : 12 h CM · 9 h TD · 9 h TP
+**L3 Laboratory Techniques in Biochemistry–Genetics** — Semester 5, UEF 3.1, 3 ECTS credits
+Hours: 12 h lectures · 9 h tutorials · 9 h laboratory work
 
-Chaîne de production entièrement scriptée : un référentiel de contenu unique alimente les
-polycopiés Word, le diaporama, la version web interactive et l'audit.
+Fully scripted production chain: a single content reference feeds the Word handbooks, the slide
+deck, the interactive web version and the audit.
 
 ---
 
-## Génération
+## Generation
 
 ```bash
 pip install python-docx python-pptx matplotlib numpy pillow
 cd scripts
-python3 build_all.py          # tout régénérer (~25 s)
+python3 build_all.py          # regenerate everything (~25 s)
 ```
 
-Ou étape par étape :
+Or step by step:
 
-| Ordre | Script | Produit |
+| Order | Script | Produces |
 |---|---|---|
-| 0 | `content_module3.py` | référentiel de contenu (aucune sortie, importé par les autres) |
-| 1 | `figures_module3.py` | `figures/` — 13 planches PNG 300 dpi + SVG |
-| 2 | `docx_module3.py` | `output/` — 3 polycopiés `.docx` |
-| 3 | `pptx_module3.py` | `output/` — diaporama `.pptx` 84 diapositives |
-| 4 | `html_module3.py` | `web/` — page HTML autonome |
-| 5 | `audit_module3.py` | `audit/` — audit technique + audit oral transcrit |
+| 0 | `content_module3.py` | content reference (no output, imported by the others) |
+| 1 | `figures_module3.py` | `figures/` — 13 plates, PNG 300 dpi + SVG |
+| 2 | `docx_module3.py` | `output/` — 3 `.docx` handbooks |
+| 3 | `pptx_module3.py` | `output/` — 84-slide `.pptx` deck |
+| 4 | `html_module3.py` | `web/` — self-contained HTML page |
+| 5 | `audit_module3.py` | `audit/` — technical audit + transcribed spoken audit |
 
 ---
 
-## Livrables
+## Deliverables
 
 ### `output/`
-| Fichier | Contenu |
+| File | Content |
 |---|---|
-| `M3_Cours_Spectrophotometrie.docx` | 9 chapitres, 13 figures, 44 tableaux/encadrés, glossaire, bibliographie APA (15 réf.) |
-| `M3_TD_Spectrophotometrie.docx` | 10 questions de synthèse, 10 exercices de calcul, 20 QCM — énoncés puis corrigés détaillés, barème |
-| `M3_TP_Spectrophotometrie.docx` | 3 TP de 3 h dimensionnés pour 5 binômes : matériel, réactifs chiffrés, sécurité, mode opératoire, grille de notation |
-| `M3_Diaporama_Spectrophotometrie.pptx` | 84 diapositives 16:9, barre de titre #003366, Calibri, ≤ 10 lignes/cadre, 0 chevauchement |
+| `M3_Course_Spectrophotometry.docx` | 9 chapters, 13 figures, 44 tables/callouts, glossary, APA bibliography (15 refs.) |
+| `M3_Tutorials_Spectrophotometry.docx` | 10 synthesis questions, 10 calculation exercises, 20 MCQ items — statements then detailed answer keys, marking scheme |
+| `M3_LabManual_Spectrophotometry.docx` | 3 lab sessions of 3 h sized for 5 pairs: equipment, quantified reagents, safety, procedure, marking grid |
+| `M3_Slides_Spectrophotometry.pptx` | 84 slides in 16:9, #003366 title bar, Calibri, ≤ 10 lines/frame, 0 overlaps |
 
-### `web/M3_Cours_Interactif.html`
-Fichier unique autonome (figures en base64) : navigation latérale, recherche plein texte,
-QCM auto-corrigé avec barème −0,25, corrections repliables, **4 calculateurs**
-(Beer-Lambert · ratios ADN · FRET · SPR), suivi de progression `localStorage`,
-mode sombre, mode impression.
+### `web/M3_Interactive_Course.html`
+A single self-contained file (base64 figures): side navigation, full-text search, self-marking MCQ
+with the −0.25 penalty, collapsible answer keys, **4 calculators**
+(Beer–Lambert · DNA ratios · FRET · SPR), `localStorage` progress tracking, dark mode, print mode.
 
 ### `audit/`
-`M3_Audit_Oral_Transcrit.docx` / `.md` — deux parties :
-1. **Audit technique** : inspection programmatique des fichiers réellement produits
-   (marges, polices, interligne, hiérarchie de titres, en-têtes #003366, encadrés,
-   ratio 16:9, densité de texte, chevauchements) → **44/44 critères conformes**.
-2. **Audit oral transcrit** : narration mot à mot, chapitre par chapitre et bloc de
-   diapositives par bloc (~45 min de lecture), utilisable en voix off ou en accessibilité.
+`M3_Audit_Oral_Transcript.docx` / `.md` — two parts:
+1. **Technical audit**: programmatic inspection of the files actually produced
+   (margins, fonts, line spacing, heading hierarchy, #003366 headers, callouts,
+   16:9 ratio, text density, overlaps) → **44/44 criteria compliant**.
+2. **Transcribed spoken audit**: word-for-word narration, chapter by chapter and slide block by
+   slide block (~45 min of reading), usable as a voice-over or for accessibility.
 
 ---
 
-## Contenu scientifique
+## Scientific content
 
-1. Définition, principes physiques et grandeurs fondamentales
-2. Loi de Beer-Lambert : démonstration, validité `0,2 < A < 0,8`, déviations
-3. Architecture instrumentale et métrologie
-4. Dosage des acides nucléiques : A₂₆₀, ratios A₂₆₀/A₂₈₀ et A₂₆₀/A₂₃₀
-5. Dosage des protéines : A₂₈₀, Bradford, Lowry, BCA
-6. Spectrofluorimétrie : Jablonski, Stokes, marqueurs (SYBR, DAPI, FITC, GFP)
-7. FRET : théorie de Förster, `E = R₀⁶/(R₀⁶+r⁶)`, interactions protéine-protéine
-8. Dichroïsme circulaire : signatures 208/222 nm et 218 nm, Tm
-9. SPR (kon/koff/KD), arbre décisionnel, perspectives (UHPLC-DAD, Orbitrap, HR-ICP-MS, BLI)
+1. Definition, physical principles and fundamental quantities
+2. Beer–Lambert law: derivation, validity `0.2 < A < 0.8`, deviations
+3. Instrument architecture and metrology
+4. Nucleic acid quantification: A₂₆₀, A₂₆₀/A₂₈₀ and A₂₆₀/A₂₃₀ ratios
+5. Protein quantification: A₂₈₀, Bradford, Lowry, BCA
+6. Spectrofluorimetry: Jablonski, Stokes, labels (SYBR, DAPI, FITC, GFP)
+7. FRET: Förster theory, `E = R₀⁶/(R₀⁶+r⁶)`, protein–protein interactions
+8. Circular dichroism: 208/222 nm and 218 nm signatures, Tm
+9. SPR (kon/koff/KD), decision tree, outlook (UHPLC-DAD, Orbitrap, HR-ICP-MS, BLI)
 
-**TP 1** Beer-Lambert + Bradford · **TP 2** ADN génomique (spectres, ratios, repurification,
-fluorimétrie, gel) · **TP 3** spectrofluorimétrie (Stokes, filtre interne, SYBR, Stern-Volmer, FRET FAM/BHQ)
+**Lab 1** Beer–Lambert + Bradford · **Lab 2** genomic DNA (spectra, ratios, repurification,
+fluorimetry, gel) · **Lab 3** spectrofluorimetry (Stokes, inner filter, SYBR, Stern–Volmer,
+FAM/BHQ FRET)
 
 ---
 
-## Personnalisation
+## Customization
 
-Tout le contenu rédactionnel est centralisé dans **`scripts/content_module3.py`**
+All the written content is centralized in **`scripts/content_module3.py`**
 (`COURS`, `TD_SYNTHESE`, `TD_EXOS`, `QCM`, `TP`, `BIBLIO`, `META`).
-Modifier ce seul fichier puis relancer `build_all.py` met à jour les quatre formats
-simultanément — aucune ressaisie.
+Editing this single file and re-running `build_all.py` updates all four formats
+simultaneously — no re-keying.

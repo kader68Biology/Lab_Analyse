@@ -45,15 +45,16 @@ Evaluation sources: `*_Sujet.md` → `*_Paper.md`, `*_Corrige.md` → `*_Solutio
 - [x] Translate `module02_basic_separation/README.md` (planned module)
 - [x] Port release helper scripts with English paths
 
-### Stage 1 — Module 3 · Molecular spectrophotometry (30 h, 3 ECTS)
-- [ ] `content_module3.py` — metadata, schedule, 9 chapters, TD, TP, MCQ, glossary, bibliography
-- [ ] `figures_module3.py` — 13 plates, all matplotlib labels in English
-- [ ] `docx_module3.py` — Course / Tutorial / Lab manual strings
-- [ ] `pptx_module3.py` — slide deck strings
-- [ ] `html_module3.py` — interactive web version strings
-- [ ] `audit_module3.py` — audit criteria and transcript
-- [ ] `build_all.py` green, audit **44/44**
-- [ ] Commit `M3` + PR opened and merged
+### Stage 1 — Module 3 · Molecular spectrophotometry (30 h, 3 ECTS) — DONE
+- [x] `content_module3.py` — metadata, schedule, 9 chapters, tutorials, labs, MCQ, glossary, bibliography
+- [x] `figures_module3.py` — 13 plates, all matplotlib labels in English
+- [x] `docx_module3.py` — Course / Tutorial / Lab manual strings
+- [x] `pptx_module3.py` — slide deck strings (84 slides, 0 overlaps)
+- [x] `html_module3.py` — interactive web version strings
+- [x] `audit_module3.py` — audit criteria and full spoken transcript
+- [x] `build_all.py` green, audit **44/44**
+- [x] Module `README.md` translated
+- [x] Commit `M3` + PR opened and merged
 
 ### Stage 2 — Module 4 · Atomic spectroscopy (16 h, 2 ECTS)
 - [ ] `content_module4.py`
