@@ -82,8 +82,42 @@ Evaluation sources: `*_Sujet.md` → `*_Paper.md`, `*_Corrige.md` → `*_Solutio
 
 ### Stage 5 — Publication
 - [ ] Push standalone `kader68Biology/Lab_Analyse_EN` repository
+      **BLOCKED** — the repository exists on GitHub, but the Arena GitHub App installation
+      does not grant write access to it (`403: Permission to kader68Biology/Lab_Analyse_EN.git
+      denied`). The tree is complete and commit-ready here under `Lab_Analyse_EN/`; it can be
+      pushed as the repository root as soon as the app is granted access to that repository.
 - [ ] Releases `v1.0-en` … with regenerated English evaluation PDFs
-      (`attach_all_assets.sh` adapted to the English paths)
+      (`attach_all_assets.sh` adapted to the English paths). Depends on the step above.
+
+## Current state (end of this session)
+
+| Module | Content | Figures | DOCX | PPTX | HTML | Audit | Eval PDFs |
+|---|---|---|---|---|---|---|---|
+| M1 lab safety | README only (planned upstream) | — | — | — | — | — | — |
+| M2 basic separation | README only (planned upstream) | — | — | — | — | — | — |
+| **M3 molecular spectrophotometry** | **done** | **13/13** | **3/3** | **84 sl., 0 overlap** | **done** | **44/44** | n/a upstream |
+| M4 atomic spectroscopy | to do (~1 570 lines + ~850 strings) | | | | | | n/a upstream |
+| M5 chromatography | to do (~3 300 lines + strings) | | | | | | 24/24 to redo |
+| M6 electrophoresis | to do (~3 950 lines + strings) | | | | | | 24/24 to redo |
+
+### Method to reuse for M4 → M6
+
+The M3 pass established a repeatable, low-risk procedure:
+
+1. Extract every French string constant from the module's scripts with an AST walk
+   (`ast.Constant` of type `str`), which avoids touching code identifiers.
+2. Write an explicit `{french: english}` mapping and apply it by byte offset
+   (UTF-8 offsets, replacing from the end of the file backwards) so that non-ASCII
+   characters cannot corrupt the source.
+3. Re-scan for accent-free French (`Chapitre`, `Partie`, `Contenu`, `TP`, …) and for
+   f-strings, which the AST pass flattens and which must be restored by hand.
+4. Rename the produced artifacts (`M*_Cours_*` → `M*_Course_*`, etc.) **in the audit script
+   too**, otherwise the audit cannot find the files and fails.
+5. Run `build_all.py`, then re-read the generated DOCX/PPTX/HTML programmatically and grep
+   the extracted text for residual French.
+6. Inspect the figures visually: English labels are longer than French ones and can overflow
+   their boxes, so box heights and font sizes sometimes need adjusting (this happened for
+   figure 6 of M3).
 
 ## Resuming work
 
