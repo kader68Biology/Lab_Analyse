@@ -380,18 +380,18 @@ def fig06_proteines(outdir):
     ax.set_title('(a) Comparison of working ranges', color=NAVY, fontsize=10.5)
     ax.grid(axis="x", alpha=0.3, ls=":")
 
-    # (b) chimie
+    # (b) chemistry
     ax2 = fig.add_subplot(gs[1, 0]); ax2.axis("off"); ax2.set_xlim(0, 10); ax2.set_ylim(0, 10)
-    ax2.set_title("(b) Bases chimiques", color=NAVY, fontsize=10.5, loc="left")
-    _box(ax2, 0.2, 7.4, 9.6, 2.2,
+    ax2.set_title("(b) Chemical bases", color=NAVY, fontsize=10.5, loc="left")
+    _box(ax2, 0.2, 7.5, 9.6, 2.4,
          'BRADFORD  (λ = 595 nm, 5 min, 20 °C)\nCoomassie Blue G-250: red cationic form (470 nm)\n→ blue anionic form (595 nm) upon binding Arg/Lys/aromatics\nInterferences: detergents (SDS > 0.01%), Triton X-100',
-         LBLUE, fs=7.8)
-    _box(ax2, 0.2, 4.2, 9.6, 2.8,
-         'LOWRY  (λ = 750 nm, 40 min)\nStep 1: biuret — Cu$^{2+}$ + peptide bonds (alkaline medium) → Cu$^{+}$\nStep 2: reduction of the Folin–Ciocalteu reagent (phosphomolybdotungstate)\nby Tyr, Trp, Cys and the Cu$^{+}$–peptide complex → molybdenum blue\nInterferences: reducing agents, EDTA, Tris, detergents, sugars',
-         LAMBER, fs=7.8)
-    _box(ax2, 0.2, 0.9, 9.6, 2.9,
-         'BCA  (λ = 562 nm, 30 min at 37 °C)\nStep 1: biuret — Cu$^{2+}$ → Cu$^{+}$ (proteins, alkaline medium)\nStep 2: 2 BCA + Cu$^{+}$ → purple chelate (high $\\varepsilon_{562}$, very stable)\nCompatible with 5% SDS, Triton, 6 M urea; sensitive to reducing agents (DTT, β-ME) and to glucose',
-         LGREEN, fs=7.8)
+         LBLUE, fs=7.2)
+    _box(ax2, 0.2, 3.5, 9.6, 3.6,
+         'LOWRY  (λ = 750 nm, 40 min)\nStep 1: biuret — Cu$^{2+}$ + peptide bonds (alkaline medium) → Cu$^{+}$\nStep 2: reduction of the Folin–Ciocalteu reagent (phosphomolybdotungstate)\nby Tyr, Trp, Cys and the Cu$^{+}$–peptide complex → molybdenum blue\nInterferences: reducing agents, EDTA, Tris,\ndetergents, sugars',
+         LAMBER, fs=7.2)
+    _box(ax2, 0.2, -0.2, 9.6, 3.2,
+         'BCA  (λ = 562 nm, 30 min at 37 °C)\nStep 1: biuret — Cu$^{2+}$ → Cu$^{+}$ (proteins, alkaline medium)\nStep 2: 2 BCA + Cu$^{+}$ → purple chelate (high $\\varepsilon_{562}$, very stable)\nCompatible with 5% SDS, Triton, 6 M urea;\nsensitive to reducing agents (DTT, β-ME) and glucose',
+         LGREEN, fs=7.2)
 
     # (c) response curves
     ax3 = fig.add_subplot(gs[1, 1])
@@ -402,8 +402,8 @@ def fig06_proteines(outdir):
     ax3.set_xlabel('[Protein] (µg·mL$^{-1}$)'); ax3.set_ylabel("Absorbance")
     ax3.legend(fontsize=8); ax3.grid(alpha=0.25, ls=":")
     ax3.set_title('(c) Linearity of the response', color=NAVY, fontsize=10.5)
-    ax3.text(0.98, 0.06, 'Protein-to-protein variability:\nBradford ±30% · Lowry ±15% · BCA ±10%',
-             transform=ax3.transAxes, ha="right", va="bottom", fontsize=7.8,
+    ax3.text(0.02, 0.97, 'Protein-to-protein variability:\nBradford ±30% · Lowry ±15% · BCA ±10%',
+             transform=ax3.transAxes, ha="left", va="top", fontsize=7.2,
              bbox=dict(fc=LRED, ec=RED))
     fig.suptitle('Figure 6 — Protein quantification: A$_{280}$, Bradford, Lowry and BCA',
                  fontsize=12, fontweight="bold", color=NAVY, y=0.985)
